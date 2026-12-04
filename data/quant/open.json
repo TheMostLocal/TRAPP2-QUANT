@@ -193,9 +193,9 @@
  },
  "lastExit": {
   "etf_arb|XLE": 1796412480.5845816,
-  "etf_arb|XLC": 1796413320.1871421,
+  "etf_arb|XLC": 1796414280.4789042,
   "sector_reversion|EXC": 1796396814.0643816,
-  "etf_arb|XLV": 1796413020.2289767,
+  "etf_arb|XLV": 1796414280.4789042,
   "etf_arb|XLRE": 1796413440.5669293,
   "sector_reversion|RIVN": 1796395352.1067169,
   "sector_reversion|PHG": 1796395380.1616094,
@@ -348,7 +348,8 @@
   "sector_reversion|DNOW": 1796413080.4321787,
   "sector_reversion|JHX": 1796413140.6433043,
   "sector_reversion|RLJ": 1796413500.7594576,
-  "sector_reversion|APLE": 1796413627.2172885
+  "sector_reversion|APLE": 1796413627.2172885,
+  "sector_reversion|FIS": 1796414229.3957915
  },
  "positions": [
   {
@@ -1142,41 +1143,6 @@
    }
   },
   {
-   "id": "2026-12-04-sec-fc34c604",
-   "strategy": "sector_reversion",
-   "symbol": "FIS",
-   "side": "long",
-   "qty": 190,
-   "entry_px": 26.252625,
-   "entry_mid": 26.244999999999997,
-   "entry_spread_bps": 3.8102495713475193,
-   "entry_ts": 1796413380.377451,
-   "stop_bps": 31.48,
-   "target_bps": 26.98,
-   "max_hold_min": 30,
-   "mode": "shadow",
-   "reason": "residual z -2.86 vs XLK (beta 0.30)",
-   "meta": {
-    "etf": "XLK",
-    "z": -2.857,
-    "variant": "default",
-    "tags": {
-     "liq": "large",
-     "tod": "late",
-     "side": "long",
-     "sector": "XLK",
-     "kind": "stock",
-     "mkt": "selloff",
-     "mktRun": 1,
-     "spx": "dn",
-     "spxBps": -128.5,
-     "mktNow": "sell-off",
-     "flowNow": "mega-cap selling",
-     "gammaNow": "neg"
-    }
-   }
-  },
-  {
    "id": "2026-12-04-sec-299b929b",
    "strategy": "sector_reversion",
    "symbol": "EPD",
@@ -1205,6 +1171,108 @@
      "mktRun": 1,
      "spx": "dn",
      "spxBps": -129.7,
+     "mktNow": "sell-off",
+     "flowNow": "mega-cap selling",
+     "gammaNow": "neg"
+    }
+   }
+  },
+  {
+   "id": "2026-12-04-etf-6c2312b0",
+   "strategy": "etf_arb",
+   "symbol": "XLE",
+   "side": "long",
+   "qty": 79,
+   "entry_px": 62.846284,
+   "entry_mid": 62.835,
+   "entry_spread_bps": 1.5914697222893477,
+   "entry_ts": 1796414160.2549238,
+   "stop_bps": 35.67,
+   "target_bps": 17.84,
+   "max_hold_min": 10,
+   "mode": "shadow",
+   "reason": "basket +29.7 bps vs XLE over 5 min (99% of the fund priced)",
+   "meta": {
+    "gap": 29.73,
+    "variant": "default",
+    "tags": {
+     "liq": "mega",
+     "tod": "late",
+     "side": "long",
+     "sector": "XLE",
+     "kind": "fund",
+     "mkt": "selloff",
+     "mktRun": 1,
+     "spx": "dn",
+     "spxBps": -134.5,
+     "mktNow": "sell-off",
+     "flowNow": "mega-cap selling",
+     "gammaNow": "neg"
+    }
+   }
+  },
+  {
+   "id": "2026-12-04-etf-9cd8feb1",
+   "strategy": "etf_arb",
+   "symbol": "XLI",
+   "side": "short",
+   "qty": 29,
+   "entry_px": 170.962902,
+   "entry_mid": 170.99,
+   "entry_spread_bps": 1.169659044389159,
+   "entry_ts": 1796414160.2549238,
+   "stop_bps": 28.26,
+   "target_bps": 14.13,
+   "max_hold_min": 10,
+   "mode": "shadow",
+   "reason": "basket -23.6 bps vs XLI over 5 min (63% of the fund priced)",
+   "meta": {
+    "gap": -23.55,
+    "variant": "default",
+    "tags": {
+     "liq": "mega",
+     "tod": "late",
+     "side": "short",
+     "sector": "XLI",
+     "kind": "fund",
+     "mkt": "selloff",
+     "mktRun": 1,
+     "spx": "dn",
+     "spxBps": -134.5,
+     "mktNow": "sell-off",
+     "flowNow": "mega-cap selling",
+     "gammaNow": "neg"
+    }
+   }
+  },
+  {
+   "id": "2026-12-04-etf-30035824",
+   "strategy": "etf_arb",
+   "symbol": "XLU",
+   "side": "long",
+   "qty": 112,
+   "entry_px": 44.384438,
+   "entry_mid": 44.375,
+   "entry_spread_bps": 2.2535211267617163,
+   "entry_ts": 1796414220.363531,
+   "stop_bps": 22.14,
+   "target_bps": 11.07,
+   "max_hold_min": 10,
+   "mode": "shadow",
+   "reason": "basket +18.4 bps vs XLU over 5 min (93% of the fund priced)",
+   "meta": {
+    "gap": 18.45,
+    "variant": "default",
+    "tags": {
+     "liq": "mega",
+     "tod": "late",
+     "side": "long",
+     "sector": "XLU",
+     "kind": "fund",
+     "mkt": "selloff",
+     "mktRun": 1,
+     "spx": "dn",
+     "spxBps": -143.5,
      "mktNow": "sell-off",
      "flowNow": "mega-cap selling",
      "gammaNow": "neg"
