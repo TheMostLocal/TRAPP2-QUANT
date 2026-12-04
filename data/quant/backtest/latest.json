@@ -1,7 +1,6 @@
 {
- "asOf": "2026-12-03T23:53:28+00:00",
+ "asOf": "2026-12-04T11:47:06+00:00",
  "days": [
-  "2026-11-18",
   "2026-11-19",
   "2026-11-20",
   "2026-11-23",
@@ -10,47 +9,48 @@
   "2026-11-27",
   "2026-11-30",
   "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ],
- "trades": 2102,
+ "trades": 2260,
  "strategies": {
   "sector_reversion": {
    "pass": false,
-   "n": 1666,
-   "winRate": 0.4711,
+   "n": 1829,
+   "winRate": 0.4608,
    "winRateCI95": [
-    0.4472,
-    0.4952
+    0.4381,
+    0.4837
    ],
-   "expectancyBps": -5.047,
-   "tStat": -5.23,
-   "profitFactor": 0.676,
-   "pBeatsBenchmark": 0.9986
+   "expectancyBps": -5.707,
+   "tStat": -6.46,
+   "profitFactor": 0.631,
+   "pBeatsBenchmark": 1.0
   },
   "etf_arb": {
    "pass": false,
-   "n": 2,
-   "winRate": 0.5,
+   "n": 1,
+   "winRate": 1.0,
    "winRateCI95": [
-    0.0945,
-    0.9055
+    0.2065,
+    1.0
    ],
-   "expectancyBps": 0.385,
-   "tStat": 0.09,
-   "profitFactor": 1.209,
-   "pBeatsBenchmark": 0.7574
+   "expectancyBps": 4.411,
+   "tStat": null,
+   "profitFactor": null,
+   "pBeatsBenchmark": 0.5075
   },
   "opening_range": {
    "pass": false,
-   "n": 434,
-   "winRate": 0.3894,
+   "n": 430,
+   "winRate": 0.3907,
    "winRateCI95": [
-    0.3447,
-    0.4361
+    0.3457,
+    0.4376
    ],
-   "expectancyBps": -2.742,
-   "tStat": -0.35,
-   "profitFactor": 0.961,
+   "expectancyBps": -4.437,
+   "tStat": -0.56,
+   "profitFactor": 0.937,
    "pBeatsBenchmark": 1.0
   }
  },
