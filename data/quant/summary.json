@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-04T19:15:32+00:00",
+ "asOf": "2026-12-04T19:30:33+00:00",
  "benchmarkWinRate": 0.5075,
  "live": {
   "n": 14,
@@ -25,26 +25,26 @@
   "diagnosis": "no signal"
  },
  "shadow": {
-  "n": 11930,
-  "wins": 3151,
-  "losses": 8673,
-  "winRate": 0.2665,
+  "n": 11951,
+  "wins": 3156,
+  "losses": 8689,
+  "winRate": 0.2664,
   "winRateCI95": [
    0.2586,
    0.2745
   ],
   "pBeatsBenchmark": 1.0,
   "benchmark": 0.5075,
-  "expectancyBps": -14.631,
-  "sdBps": 91.668,
-  "tStat": -17.43,
+  "expectancyBps": -14.669,
+  "sdBps": 91.743,
+  "tStat": -17.48,
   "avgWinBps": 23.47,
-  "avgLossBps": -28.65,
-  "profitFactor": 0.298,
-  "sharpePerTrade": -0.1596,
-  "signalBps": -1.608,
-  "signalT": -2.86,
-  "costBps": 13.023,
+  "avgLossBps": -28.7,
+  "profitFactor": 0.297,
+  "sharpePerTrade": -0.1599,
+  "signalBps": -1.614,
+  "signalT": -2.87,
+  "costBps": 13.055,
   "diagnosis": "no signal"
  },
  "byStrategy": {
@@ -53,24 +53,24 @@
     "n": 0
    },
    "shadow": {
-    "n": 7927,
+    "n": 7938,
     "wins": 1659,
-    "losses": 6163,
-    "winRate": 0.2121,
+    "losses": 6174,
+    "winRate": 0.2118,
     "winRateCI95": [
-     0.2032,
-     0.2213
+     0.2029,
+     0.221
     ],
     "pBeatsBenchmark": 1.0,
     "benchmark": 0.5075,
-    "expectancyBps": -4.083,
-    "sdBps": 7.521,
-    "tStat": -48.34,
+    "expectancyBps": -4.082,
+    "sdBps": 7.516,
+    "tStat": -48.39,
     "avgWinBps": 5.89,
-    "avgLossBps": -6.84,
+    "avgLossBps": -6.83,
     "profitFactor": 0.232,
-    "sharpePerTrade": -0.543,
-    "signalBps": -0.035,
+    "sharpePerTrade": -0.5432,
+    "signalBps": -0.034,
     "signalT": -0.41,
     "costBps": 4.048,
     "diagnosis": "no signal"
@@ -101,26 +101,26 @@
     "diagnosis": "no signal"
    },
    "shadow": {
-    "n": 1530,
+    "n": 1531,
     "wins": 532,
-    "losses": 997,
-    "winRate": 0.3479,
+    "losses": 998,
+    "winRate": 0.3477,
     "winRateCI95": [
-     0.3245,
-     0.3722
+     0.3243,
+     0.3719
     ],
     "pBeatsBenchmark": 1.0,
     "benchmark": 0.5075,
-    "expectancyBps": -47.376,
-    "sdBps": 185.299,
-    "tStat": -10.0,
+    "expectancyBps": -47.46,
+    "sdBps": 185.268,
+    "tStat": -10.02,
     "avgWinBps": 89.43,
-    "avgLossBps": -120.42,
+    "avgLossBps": -120.48,
     "profitFactor": 0.396,
-    "sharpePerTrade": -0.2557,
-    "signalBps": -8.243,
-    "signalT": -2.25,
-    "costBps": 39.133,
+    "sharpePerTrade": -0.2562,
+    "signalBps": -8.347,
+    "signalT": -2.28,
+    "costBps": 39.114,
     "diagnosis": "no signal"
    }
   },
@@ -129,26 +129,26 @@
     "n": 0
    },
    "shadow": {
-    "n": 2473,
-    "wins": 960,
-    "losses": 1513,
-    "winRate": 0.3882,
+    "n": 2482,
+    "wins": 965,
+    "losses": 1517,
+    "winRate": 0.3888,
     "winRateCI95": [
-     0.3692,
-     0.4076
+     0.3698,
+     0.4081
     ],
     "pBeatsBenchmark": 1.0,
     "benchmark": 0.5075,
-    "expectancyBps": -28.184,
-    "sdBps": 133.891,
-    "tStat": -10.47,
-    "avgWinBps": 17.31,
-    "avgLossBps": -57.05,
+    "expectancyBps": -28.3,
+    "sdBps": 134.106,
+    "tStat": -10.51,
+    "avgWinBps": 17.32,
+    "avgLossBps": -57.32,
     "profitFactor": 0.192,
-    "sharpePerTrade": -0.2105,
-    "signalBps": -2.547,
-    "signalT": -1.74,
-    "costBps": 25.637,
+    "sharpePerTrade": -0.211,
+    "signalBps": -2.515,
+    "signalT": -1.72,
+    "costBps": 25.785,
     "diagnosis": "no signal"
    }
   }
@@ -257,7 +257,7 @@
    "pnl": 0
   }
  },
- "trades": 11944,
+ "trades": 11965,
  "curve": [
   [
    "2026-11-02T14:49",
@@ -4680,35 +4680,40 @@
    -86096.09
   ],
   [
-   "2026-12-04T19:13",
+   "2026-12-04T19:19",
    -58.49,
-   -86105.09
+   -86122.7
+  ],
+  [
+   "2026-12-04T19:29",
+   -58.49,
+   -86474.69
   ]
  ],
  "byMarket": {
   "mkt": {
    "selloff": {
     "shadow": {
-     "n": 2833,
-     "wins": 769,
-     "losses": 2049,
-     "winRate": 0.2729,
+     "n": 2854,
+     "wins": 774,
+     "losses": 2065,
+     "winRate": 0.2726,
      "winRateCI95": [
-      0.2568,
-      0.2896
+      0.2566,
+      0.2893
      ],
      "pBeatsBenchmark": 1.0,
      "benchmark": 0.5075,
-     "expectancyBps": -25.101,
-     "sdBps": 125.502,
-     "tStat": -10.65,
-     "avgWinBps": 24.52,
-     "avgLossBps": -43.91,
-     "profitFactor": 0.21,
-     "sharpePerTrade": -0.2,
-     "signalBps": -4.791,
-     "signalT": -3.56,
-     "costBps": 20.31,
+     "expectancyBps": -25.181,
+     "sdBps": 125.507,
+     "tStat": -10.72,
+     "avgWinBps": 24.5,
+     "avgLossBps": -43.98,
+     "profitFactor": 0.209,
+     "sharpePerTrade": -0.2006,
+     "signalBps": -4.793,
+     "signalT": -3.57,
+     "costBps": 20.389,
      "diagnosis": "no signal"
     }
    }
@@ -4716,26 +4721,26 @@
   "spx": {
    "dn": {
     "shadow": {
-     "n": 286,
-     "wins": 50,
-     "losses": 234,
-     "winRate": 0.1761,
+     "n": 307,
+     "wins": 55,
+     "losses": 250,
+     "winRate": 0.1803,
      "winRateCI95": [
-      0.1362,
-      0.2246
+      0.1412,
+      0.2274
      ],
      "pBeatsBenchmark": 1.0,
      "benchmark": 0.5075,
-     "expectancyBps": -33.405,
-     "sdBps": 137.811,
-     "tStat": -4.1,
-     "avgWinBps": 14.52,
-     "avgLossBps": -43.93,
-     "profitFactor": 0.071,
-     "sharpePerTrade": -0.2424,
-     "signalBps": -16.362,
-     "signalT": -3.66,
-     "costBps": 17.043,
+     "expectancyBps": -33.585,
+     "sdBps": 137.018,
+     "tStat": -4.29,
+     "avgWinBps": 15.03,
+     "avgLossBps": -44.55,
+     "profitFactor": 0.074,
+     "sharpePerTrade": -0.2451,
+     "signalBps": -15.589,
+     "signalT": -3.55,
+     "costBps": 17.996,
      "diagnosis": "no signal"
     }
    },
@@ -4793,13 +4798,13 @@
  },
  "byKind": {
   "etf_arb": {
-   "fund": 7927
+   "fund": 7938
   },
   "sector_reversion": {
-   "stock": 2473
+   "stock": 2482
   },
   "opening_range": {
-   "stock": 1097,
+   "stock": 1098,
    "fund": 447
   }
  }
