@@ -67,6 +67,7 @@
    "IBN",
    "INFY",
    "ING",
+   "INVH",
    "IVV",
    "IVZ",
    "JBS",
@@ -78,6 +79,7 @@
    "PR",
    "PRMB",
    "RELX",
+   "RF",
    "SIRI",
    "SNN",
    "SOFI",
@@ -93,28 +95,28 @@
   ]
  },
  "lastExit": {
-  "etf_arb|XLY": 1796657820.2912307,
-  "etf_arb|XLF": 1796657460.8533778,
-  "etf_arb|XLI": 1796657640.819567,
+  "etf_arb|XLY": 1796658900.9731724,
+  "etf_arb|XLF": 1796658780.3248277,
+  "etf_arb|XLI": 1796658660.7112882,
   "sector_reversion|SMFG": 1796654460.7834923,
   "sector_reversion|STM": 1796654460.7834923,
-  "etf_arb|XLK": 1796658120.4116457,
+  "etf_arb|XLK": 1796659175.2987144,
   "sector_reversion|RELX": 1796654520.0014684,
   "sector_reversion|GSK": 1796654520.0014684,
-  "etf_arb|XLP": 1796657940.945747,
+  "etf_arb|XLP": 1796658960.069004,
   "sector_reversion|JD": 1796654580.224781,
   "etf_arb|XLRE": 1796658360.1798716,
-  "etf_arb|XLC": 1796658060.0870633,
-  "etf_arb|XLB": 1796658240.0514688,
+  "etf_arb|XLC": 1796659080.6971264,
+  "etf_arb|XLB": 1796659440.6260989,
   "sector_reversion|CPNG": 1796654707.4772055,
   "sector_reversion|ENB": 1796654707.4772055,
   "sector_reversion|CDE": 1796654711.4855006,
   "sector_reversion|USB": 1796654755.5827398,
-  "etf_arb|XLE": 1796657820.2912307,
+  "etf_arb|XLE": 1796658840.6433234,
   "etf_arb|XLV": 1796658540.1290526,
   "sector_reversion|PHG": 1796654820.8886096,
   "sector_reversion|PFE": 1796654820.8886096,
-  "etf_arb|XLU": 1796657640.819567,
+  "etf_arb|XLU": 1796658960.069004,
   "sector_reversion|PPL": 1796654880.1950135,
   "opening_range|SOFI": 1796654907.4326975,
   "sector_reversion|ET": 1796655000.8097708,
@@ -145,7 +147,8 @@
   "sector_reversion|FIS": 1796658360.1798716,
   "opening_range|STM": 1796658415.4818952,
   "opening_range|HMY": 1796658479.8079865,
-  "opening_range|AEO": 1796658567.3696532
+  "opening_range|AEO": 1796658567.3696532,
+  "opening_range|EPRT": 1796659320.0046976
  },
  "positions": [
   {
@@ -989,38 +992,6 @@
    }
   },
   {
-   "id": "2026-12-07-ope-7851c718",
-   "strategy": "opening_range",
-   "symbol": "EPRT",
-   "side": "short",
-   "qty": 173,
-   "entry_px": 28.757124,
-   "entry_mid": 28.765,
-   "entry_spread_bps": 3.476447071092651,
-   "entry_ts": 1796657460.8533778,
-   "stop_bps": 46.06,
-   "target_bps": 92.13,
-   "max_hold_min": 324,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 28.79-29.01 (78 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLRE",
-     "kind": "stock",
-     "mkt": "selloff",
-     "mktRun": -1,
-     "spx": "flat",
-     "spxBps": -68.7,
-     "mktNow": "sell-off",
-     "gammaNow": "neg"
-    }
-   }
-  },
-  {
    "id": "2026-12-07-ope-cc2eb32b",
    "strategy": "opening_range",
    "symbol": "PRMB",
@@ -1085,39 +1056,6 @@
    }
   },
   {
-   "id": "2026-12-07-etf-b3b698c3",
-   "strategy": "etf_arb",
-   "symbol": "XLI",
-   "side": "short",
-   "qty": 29,
-   "entry_px": 167.423256,
-   "entry_mid": 167.45499999999998,
-   "entry_spread_bps": 1.7915260816339398,
-   "entry_ts": 1796658600.444241,
-   "stop_bps": 25.21,
-   "target_bps": 12.6,
-   "max_hold_min": 10,
-   "mode": "shadow",
-   "reason": "basket -21.0 bps vs XLI over 5 min (63% of the fund priced)",
-   "meta": {
-    "gap": -21.01,
-    "variant": "default",
-    "tags": {
-     "liq": "mega",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLI",
-     "kind": "fund",
-     "mkt": "selloff",
-     "mktRun": -1,
-     "spx": "dn",
-     "spxBps": -86.9,
-     "mktNow": "sell-off",
-     "gammaNow": "neg"
-    }
-   }
-  },
-  {
    "id": "2026-12-07-ope-2d8da9ea",
    "strategy": "opening_range",
    "symbol": "IVV",
@@ -1146,6 +1084,72 @@
      "spxBps": -86.9,
      "mktNow": "sell-off",
      "gammaNow": "neg"
+    }
+   }
+  },
+  {
+   "id": "2026-12-07-ope-3a890429",
+   "strategy": "opening_range",
+   "symbol": "INVH",
+   "side": "short",
+   "qty": 180,
+   "entry_px": 27.69723,
+   "entry_mid": 27.71,
+   "entry_spread_bps": 7.217610970768521,
+   "entry_ts": 1796659140.0265,
+   "stop_bps": 43.31,
+   "target_bps": 86.61,
+   "max_hold_min": 296,
+   "mode": "shadow",
+   "reason": "broke the 15-minute opening range 27.73-27.94 (75 bps wide)",
+   "meta": {
+    "variant": "default",
+    "tags": {
+     "liq": "mid",
+     "tod": "mid",
+     "side": "short",
+     "sector": "XLRE",
+     "kind": "stock",
+     "mkt": "selloff",
+     "mktRun": -1,
+     "spx": "dn",
+     "spxBps": -80.4,
+     "mktNow": "sell-off",
+     "gammaNow": "neg"
+    }
+   }
+  },
+  {
+   "id": "2026-12-07-ope-9c21922f",
+   "strategy": "opening_range",
+   "symbol": "RF",
+   "side": "short",
+   "qty": 189,
+   "entry_px": 26.407359,
+   "entry_mid": 26.415,
+   "entry_spread_bps": 3.785727806171328,
+   "entry_ts": 1796659440.6260989,
+   "stop_bps": 75.71,
+   "target_bps": 151.43,
+   "max_hold_min": 291,
+   "mode": "shadow",
+   "reason": "broke the 15-minute opening range 26.43-26.80 (139 bps wide)",
+   "meta": {
+    "variant": "default",
+    "tags": {
+     "liq": "large",
+     "tod": "mid",
+     "side": "short",
+     "sector": "XLF",
+     "kind": "stock",
+     "mkt": "selloff",
+     "mktRun": -1,
+     "spx": "dn",
+     "spxBps": -91.3,
+     "mktNow": "sell-off",
+     "gammaNow": "neg",
+     "shortPct": 7.6,
+     "dtc": 7.1
     }
    }
   }
