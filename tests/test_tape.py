@@ -151,6 +151,33 @@ class MacroBookOut(unittest.TestCase):
             return None
         self.assertNotIn("src", tape.load_histories(fetch))
 
+    def _behind_fetch(self, t21_last, t2_last):
+        """z211: TRAPP2-1's closes end at t21_last (the local runner was off), TRAPP2's at t2_last."""
+        def rows(v, last):
+            return [{"date": d, "close": c / (10 if v == "spy" else 1), "volume": vv}
+                    for d, c, vv in zip(*self.H["spx" if v == "spy" else v]) if d <= last]
+
+        def fetch(url):
+            for k, v in (("%5EGSPC", "spx"), ("%5EVIX", "vix"), ("HYG", "hyg"), ("SPY", "spy")):
+                if url.endswith(f"/TRAPP2-1/main/data/history/{k}.json"):
+                    return [{"date": d, "close": c, "volume": vv} for d, c, vv in zip(*self.H[v]) if d <= t21_last]
+            for k, v in (("SPY", "spy"), ("HYG", "hyg")):
+                if url.endswith(f"/TRAPP2/main/data/history/{k}.json"):
+                    return rows(v, t2_last)
+            return None
+        return fetch
+
+    def test_macro_book_behind_reads_trapp2(self):
+        last = self.H["spx"][0][-1]
+        prev = self.H["spx"][0][-4]
+        H = tape.load_histories(self._behind_fetch(prev, last))
+        self.assertEqual(H["src"], {"spy": "TRAPP2 SPY", "hyg": "TRAPP2 HYG", "spx": "SPY (TRAPP2)", "vix": "none (TRAPP2-1 behind)"})
+        self.assertEqual((H["spx"][0][-1], H["vix"]), (last, ([], [], [])))
+        H = tape.load_histories(self._behind_fetch(last, last))                  # level: TRAPP2-1 as it is
+        self.assertNotIn("src", H)
+        H = tape.load_histories(self._behind_fetch(last, prev))                  # TRAPP2 behind: still TRAPP2-1
+        self.assertNotIn("src", H)
+
     def test_trends_now_carries_the_positioning(self):
         doc = {"date": "2026-11-24", "etTime": "11:15", "state": "intraday", "read": {"label": "sell-off", "state": "sell-off", "on": 3, "of": 6},
                "indices": {"^GSPC": {"chg": -1.23}}, "proxy": {"^GSPC": "SPY"},
@@ -178,7 +205,7 @@ class CrowdedShorts(unittest.TestCase):
         c = tape.crowded_now(self.FAC)
         self.assertEqual(c["WHR"], {"si": 32.0, "dtc": 3.46, "src": "finra"})
         self.assertEqual(tape.crowded_now({"crowded": {"GME": 21.5}}), {"GME": {"si": 21.5, "dtc": None, "src": "yahoo"}})
-        self.assertEqual(tape.crowded_now(None), {})
+        self.assertEqual(tape.crowded_now(None, fetch=lambda url: None), {})   # z211: no file (the network not asked)
 
     def test_standing_and_covering_bars(self):
         mkt = {"crowded": tape.crowded_now(self.FAC), "now": {"flow": "de-grossing"}}
