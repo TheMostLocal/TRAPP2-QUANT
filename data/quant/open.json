@@ -343,7 +343,7 @@
   "sector_reversion|IBN": 1796834460.4607246,
   "sector_reversion|HDB": 1796840640.4812946,
   "sector_reversion|ESNT": 1796834957.411246,
-  "sector_reversion|CMG": 1796835120.694569,
+  "sector_reversion|CMG": 1796849160.9815028,
   "sector_reversion|DHT": 1796838600.110354,
   "opening_range|VTV": 1796835475.6404967,
   "opening_range|HL": 1796835596.0945163,
@@ -431,181 +431,11 @@
   "opening_range|BUG": 1796847681.335775,
   "sector_reversion|PR": 1796848920.8810852,
   "sector_reversion|KMI": 1796848948.043823,
-  "sector_reversion|PBR": 1796848962.072859
+  "sector_reversion|PBR": 1796848962.072859,
+  "opening_range|M": 1796849563.5362432,
+  "opening_range|DOC": 1796849700.8510454,
+  "opening_range|NCLH": 1796849700.8510454,
+  "opening_range|BNDX": 1796849700.8510454
  },
- "positions": [
-  {
-   "id": "2026-12-09-ope-07d063be",
-   "strategy": "opening_range",
-   "symbol": "DOC",
-   "side": "long",
-   "qty": 248,
-   "entry_px": 20.162016,
-   "entry_mid": 20.155,
-   "entry_spread_bps": 4.961548002977704,
-   "entry_ts": 1796827680.4813817,
-   "stop_bps": 147.61,
-   "target_bps": 295.21,
-   "max_hold_min": 367,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 19.57-20.14 (285 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "open",
-     "side": "long",
-     "sector": "XLRE",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 1,
-     "spx": "flat",
-     "spxBps": 22.4,
-     "mktNow": "sell-off",
-     "gammaNow": "neg"
-    }
-   }
-  },
-  {
-   "id": "2026-12-09-ope-8f04302b",
-   "strategy": "opening_range",
-   "symbol": "NCLH",
-   "side": "long",
-   "qty": 269,
-   "entry_px": 18.581858,
-   "entry_mid": 18.575,
-   "entry_spread_bps": 5.383580080752631,
-   "entry_ts": 1796829420.926256,
-   "stop_bps": 144.01,
-   "target_bps": 288.02,
-   "max_hold_min": 338,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 18.07-18.55 (259 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "large",
-     "tod": "open",
-     "side": "long",
-     "sector": "XLY",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 1,
-     "spx": "flat",
-     "spxBps": 35.9,
-     "mktNow": "sell-off",
-     "shortPct": 17.1,
-     "dtc": 4.05
-    }
-   }
-  },
-  {
-   "id": "2026-12-09-ope-f3d3055f",
-   "strategy": "opening_range",
-   "symbol": "M",
-   "side": "short",
-   "qty": 257,
-   "entry_px": 19.378062,
-   "entry_mid": 19.384999999999998,
-   "entry_spread_bps": 5.158627805004676,
-   "entry_ts": 1796830380.5781553,
-   "stop_bps": 116.07,
-   "target_bps": 232.14,
-   "max_hold_min": 322,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 19.40-19.82 (214 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLY",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 1,
-     "spx": "flat",
-     "spxBps": -8.4,
-     "mktNow": "sell-off",
-     "shortPct": 13.0,
-     "dtc": 6.37
-    }
-   }
-  },
-  {
-   "id": "2026-12-09-ope-d388681a",
-   "strategy": "opening_range",
-   "symbol": "BNDX",
-   "side": "long",
-   "qty": 104,
-   "entry_px": 47.824782,
-   "entry_mid": 47.815,
-   "entry_spread_bps": 2.091393914043294,
-   "entry_ts": 1796832900.1950233,
-   "stop_bps": 79.47,
-   "target_bps": 158.95,
-   "max_hold_min": 280,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 47.06-47.80 (156 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "large",
-     "tod": "mid",
-     "side": "long",
-     "sector": "none",
-     "kind": "fund",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 1,
-     "spx": "flat",
-     "spxBps": 9.5,
-     "mktNow": "sell-off"
-    }
-   }
-  },
-  {
-   "id": "2026-12-09-sec-f7f5da3b",
-   "strategy": "sector_reversion",
-   "symbol": "CMG",
-   "side": "short",
-   "qty": 123,
-   "entry_px": 40.525947,
-   "entry_mid": 40.535,
-   "entry_spread_bps": 2.4670038238554364,
-   "entry_ts": 1796848620.5608547,
-   "stop_bps": 49.06,
-   "target_bps": 40.68,
-   "max_hold_min": 30,
-   "mode": "shadow",
-   "reason": "residual z +2.76 vs XLY (beta 0.59)",
-   "meta": {
-    "etf": "XLY",
-    "z": 2.764,
-    "variant": "default",
-    "tags": {
-     "liq": "large",
-     "tod": "late",
-     "side": "short",
-     "sector": "XLY",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 1,
-     "spx": "dn",
-     "spxBps": -103.3,
-     "mktNow": "sell-off",
-     "gammaNow": "neg"
-    }
-   }
-  }
- ]
+ "positions": []
 }
