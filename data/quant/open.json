@@ -26,6 +26,7 @@
    "AVTR",
    "B",
    "BAC",
+   "BANC",
    "BBVA",
    "BBWI",
    "BCE",
@@ -122,6 +123,7 @@
    "SMFG",
    "T",
    "TAC",
+   "TALO",
    "TAP",
    "TECK",
    "UBER",
@@ -243,18 +245,18 @@
   ]
  },
  "lastExit": {
-  "etf_arb|XLK": 1797451707.5333846,
-  "etf_arb|XLRE": 1797452400.9403107,
-  "etf_arb|XLE": 1797452580.4204085,
-  "etf_arb|XLF": 1797452160.010339,
-  "etf_arb|XLU": 1797452280.3335664,
+  "etf_arb|XLK": 1797453137.4972944,
+  "etf_arb|XLRE": 1797453480.1291513,
+  "etf_arb|XLE": 1797453660.9250364,
+  "etf_arb|XLF": 1797453180.5845175,
+  "etf_arb|XLU": 1797453240.7487078,
   "etf_arb|XLP": 1797452820.7664623,
-  "etf_arb|XLB": 1797451980.2659287,
+  "etf_arb|XLB": 1797453060.2459443,
   "sector_reversion|T": 1797434160.9791381,
-  "etf_arb|XLC": 1797452580.4204085,
-  "etf_arb|XLI": 1797452340.499108,
-  "etf_arb|XLV": 1797452220.17188,
-  "etf_arb|XLY": 1797452220.17188,
+  "etf_arb|XLC": 1797453600.7217789,
+  "etf_arb|XLI": 1797453480.1291513,
+  "etf_arb|XLV": 1797453300.5410447,
+  "etf_arb|XLY": 1797453420.9206605,
   "sector_reversion|NU": 1797432287.181438,
   "sector_reversion|VZ": 1797432300.200999,
   "sector_reversion|JBS": 1797436380.6845498,
@@ -461,7 +463,9 @@
   "sector_reversion|AM": 1797451097.5820336,
   "sector_reversion|MDU": 1797451205.2168682,
   "sector_reversion|PCG": 1797451205.2168682,
-  "sector_reversion|BHVN": 1797451500.0003822
+  "sector_reversion|BHVN": 1797451500.0003822,
+  "opening_range|HPQ": 1797453041.2043207,
+  "sector_reversion|TALO": 1797453840.578135
  },
  "positions": [
   {
@@ -805,42 +809,6 @@
    }
   },
   {
-   "id": "2026-12-16-ope-a7ccb9c3",
-   "strategy": "opening_range",
-   "symbol": "HPQ",
-   "side": "long",
-   "qty": 179,
-   "entry_px": 27.852785,
-   "entry_mid": 27.845,
-   "entry_spread_bps": 3.591309032142777,
-   "entry_ts": 1797434460.4726918,
-   "stop_bps": 107.74,
-   "target_bps": 215.48,
-   "max_hold_min": 334,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 27.30-27.79 (178 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "large",
-     "tod": "open",
-     "side": "long",
-     "sector": "XLK",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": -2,
-     "spx": "flat",
-     "spxBps": 55.7,
-     "mktNow": "heavy sell-off",
-     "flowNow": "selling",
-     "shortPct": 9.3,
-     "dtc": 4.79
-    }
-   }
-  },
-  {
    "id": "2026-12-16-ope-78779e77",
    "strategy": "opening_range",
    "symbol": "BSX",
@@ -940,6 +908,42 @@
      "spx": "flat",
      "spxBps": 26.3,
      "mktNow": "heavy sell-off",
+     "flowNow": "selling"
+    }
+   }
+  },
+  {
+   "id": "2026-12-16-sec-10b73630",
+   "strategy": "sector_reversion",
+   "symbol": "BANC",
+   "side": "short",
+   "qty": 350,
+   "entry_px": 14.268573,
+   "entry_mid": 14.274999999999999,
+   "entry_spread_bps": 7.0052539404551935,
+   "entry_ts": 1797453600.7217789,
+   "stop_bps": 39.79,
+   "target_bps": 34.9,
+   "max_hold_min": 30,
+   "mode": "shadow",
+   "reason": "residual z +2.92 vs XLF (beta 0.30)",
+   "meta": {
+    "etf": "XLF",
+    "z": 2.924,
+    "variant": "default",
+    "tags": {
+     "liq": "small",
+     "tod": "late",
+     "side": "short",
+     "sector": "XLF",
+     "kind": "stock",
+     "quad": "Q2",
+     "quadNow": "Q4",
+     "mkt": "selloff",
+     "mktRun": -2,
+     "spx": "up",
+     "spxBps": 133.3,
+     "mktNow": "sell-off",
      "flowNow": "selling"
     }
    }
