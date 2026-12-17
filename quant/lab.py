@@ -41,6 +41,15 @@
 #  the state to vary inside both halves (>= MIN_REGIME_SESSIONS sessions in it and out of it, train and test) - two
 #  weeks of sell-off at the end of the window are the calendar, not a regime. The state is hard data (closes), so an
 #  approved mkt segment needs no gate - it trades on the days that are in that state.
+#
+#  z217 - + EVENT REVERSAL (quant/strategies/event_reversal.py): the quant signal library's daily events (a 4-5 sigma
+#  "margin-call puke", a blow-off day, a selling climax, an RSI(2) washout ...; TRAPP2-ANALYTICS pipeline/signal_lab.py)
+#  traded the day after. For each lab session the events of the session before come from the archive
+#  (data/signals/events/<session>.json; quant/signals.load_archive); a candidate enters at the strategy's first minute
+#  (0945 ET) in the event's direction and is scored over a grid of stops and targets in daily sigmas, flat by 1555 ET.
+#  Segments add "sig" (which signal) to the usual dimensions, so a signal goes live on its own evidence. The
+#  library's verdicts are NOT used here: the archive's first 90 sessions were backfilled with today's verdicts, which
+#  would look ahead. Only names the book watches are replayed (the live engine trades nothing else).
 # ============================================================
 import json
 import math
@@ -58,11 +67,13 @@ from .universe import watch_symbols
 from .ledger import DATA
 from .segments import keys_for, liq_bucket, tod_bucket
 from .strategies import EtfArb, OpeningRange, SectorReversion
+from .strategies.event_reversal import EventReversal
 
 GRIDS = {
     "sector_reversion": [{"z_in": z, "max_hold": h, "vol_spike_max": v} for z in (2.0, 2.5, 3.0) for h in (15, 30, 60) for v in (None, 3.0)],
     "etf_arb": [{"thr_mult": t, "max_hold": h, "persist": p} for t in (1.5, 2.5, 3.5) for h in (5, 10, 20) for p in (False, True)],
     "opening_range": [{"range_min": r, "target_mult": m, "last_entry": e} for r in (5, 15, 30) for m in (1.5, 2.0, 3.0) for e in (10 * 60 + 30, 11 * 60 + 30)],
+    "event_reversal": [{"stop_sigma": s, "target_sigma": t} for s in (1.0, 1.5, 2.0) for t in (0.5, 1.0, 1.5)],     # z217
 }
 MIN_TRAIN, MIN_TEST, FDR, MIN_EXP_BPS = 60, 30, 0.10, 0.5
 LAB_VERSION = 2                     # z180: session-clustered inference (the engine refuses approvals from an older lab)
@@ -75,7 +86,7 @@ SR_LEVELS, ETF_LEVELS = (2.0, 2.5, 3.0), (1.5, 2.5, 3.5)
 
 
 def vid_of(strategy, params):
-    short = {"sector_reversion": "sr", "etf_arb": "ea", "opening_range": "or"}[strategy]
+    short = {"sector_reversion": "sr", "etf_arb": "ea", "opening_range": "or", "event_reversal": "er"}[strategy]
     return short + ":" + "-".join(f"{k}={params[k]}" for k in sorted(params))
 
 
@@ -142,9 +153,10 @@ def gap_at(closes, members, etf, j, K=5, min_cover=0.6):
 
 
 # ---------------------------------------------------------------------------------------------------- events
-def session_events(uni, bars, d, close_min, cfg=CFG):
-    """Every candidate trade of one session for all three strategies (permissive rules), each with what's needed to
-    score any variant later. Returns a list of dicts."""
+def session_events(uni, bars, d, close_min, cfg=CFG, day_events=None):
+    """Every candidate trade of one session for every strategy (permissive rules), each with what's needed to
+    score any variant later. day_events (z217): the signal library's events of the session before (event_reversal).
+    Returns a list of dicts."""
     et0 = mh.et_now(datetime(d.year, d.month, d.day, 15, tzinfo=timezone.utc))
     t_open = et0.replace(hour=9, minute=30, second=0, microsecond=0).timestamp()
     n_min = max(1, (close_min - 9 * 60 - 30))
@@ -254,6 +266,33 @@ def session_events(uni, bars, d, close_min, cfg=CFG):
                                "tags": {"liq": liq_bucket(liq.get(s)), "tod": tod_bucket(minute), "side": side, "sector": sector_etf.get(s) or "none",
                                         "kind": (uni.get("kinds") or {}).get(s, "stock")}})
                 break
+    # --- z217 event reversal: the session before's library events, entered at the first minute with a price from the
+    #     strategy's entry time (0945 ET) to its last entry (1030 ET), in the event's direction, one per name
+    D = EventReversal.DEFAULTS
+    j0, j1 = D["entry_min"] - (9 * 60 + 30), D["last_entry"] - (9 * 60 + 30)
+    taken = set()
+    for e in (day_events or []):
+        s = e.get("t")
+        c = closes.get(s)
+        if not c or s in taken:
+            continue
+        try:
+            sig = float((e.get("v") or {}).get("sigma")) * 1e4
+        except (TypeError, ValueError):
+            continue
+        if not (sig > 0):
+            continue
+        j = next((k for k in range(j0, min(j1, last_i - 1) + 1) if c[k] is not None), None)
+        if j is None:
+            continue
+        minute = 9 * 60 + 30 + j
+        if minute < cfg.no_entry_before or minute > cfg.no_entry_after:
+            continue
+        taken.add(s)
+        side = "long" if e.get("side") == "buy" else "short"
+        ev.append({"strategy": "event_reversal", "sym": s, "i": j, "side": side, "sigma": sig, "cost": cost[s], "signal": e.get("s"),
+                   "tags": {"liq": liq_bucket(liq.get(s)), "tod": tod_bucket(minute), "side": side, "sector": sector_etf.get(s) or "none",
+                            "kind": (uni.get("kinds") or {}).get(s, "stock"), "sig": e.get("s")}})
     return ev, closes, rets
 
 
@@ -332,6 +371,15 @@ def score_events(events, closes, rets, uni, cfg=CFG):
                     continue
                 net = exit_move(c, e["i"], e["side"], 1.2 * abs(g0), 0.6 * abs(g0), p["max_hold"], converged) - e["cost"]
                 out.append(("etf_arb", vid_of("etf_arb", p), net, e["tags"]))
+        elif e["strategy"] == "event_reversal":                 # z217: stop / target in daily sigmas, as the strategy does
+            D = EventReversal.DEFAULTS
+            for p in GRIDS["event_reversal"]:
+                stop = min(D["max_stop_bps"], max(D["min_stop_bps"], p["stop_sigma"] * e["sigma"]))
+                target = p["target_sigma"] * e["sigma"]
+                if target < D["cost_mult"] * e["cost"]:
+                    continue
+                net = exit_move(c, e["i"], e["side"], stop, target, 10 ** 6) - e["cost"]
+                out.append(("event_reversal", vid_of("event_reversal", p), net, e["tags"]))
         else:
             if e["stop"] < 3.0 * e["cost"]:
                 continue
@@ -621,7 +669,7 @@ def build_models(acc, strategies, days_train, days_test, cfg=CFG, quad_days=None
 
 
 # ---------------------------------------------------------------------------------------------------- the run
-def run(n_days=None, strategies=("sector_reversion", "etf_arb", "opening_range")):
+def run(n_days=None, strategies=("sector_reversion", "etf_arb", "opening_range", "event_reversal")):
     from .universe import load
     key, secret = os.environ.get("ALPACA_KEY_ID", "").strip(), os.environ.get("ALPACA_SECRET_KEY", "").strip()
     if not (key and secret):
@@ -635,6 +683,8 @@ def run(n_days=None, strategies=("sector_reversion", "etf_arb", "opening_range")
     days = sessions(int(n_days or os.environ.get("QUANT_LAB_DAYS", "") or DEFAULT_LAB_DAYS))
     cut = max(1, round(len(days) * 2 / 3))
     train, test = {d for d, _ in days[:cut]}, {d for d, _ in days[cut:]}
+    from . import signals as qsig                      # z217: the library's events of each lab day's previous session
+    day_events = qsig.load_archive([d for d, _ in days], log=log) if "event_reversal" in strategies else {}
     acc, bad, t0 = {}, {}, time.time()
     quad_days = {"train": {}, "test": {}}               # z180: sessions per official quad label, per half
     mkt_days = {"train": {}, "test": {}}                # z202: sessions per market read, per half
@@ -643,7 +693,7 @@ def run(n_days=None, strategies=("sector_reversion", "etf_arb", "opening_range")
         if not bars:
             log(f"{d}: no bars - skipped")
             continue
-        events, closes, rets = session_events(uni, bars, d, close)
+        events, closes, rets = session_events(uni, bars, d, close, day_events=day_events.get(d))
         qd = official_on(d, qrows)
         if qd:
             for e in events:

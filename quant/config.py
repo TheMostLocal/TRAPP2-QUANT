@@ -56,7 +56,8 @@ class Config:
     gate_min_trades: int = int(_f("QUANT_GATE_MIN_TRADES", 200))
     gate_min_tstat: float = _f("QUANT_GATE_MIN_TSTAT", 2.0)
     gate_min_expectancy_bps: float = _f("QUANT_GATE_MIN_EXP_BPS", 0.5)
-    strategies: tuple = tuple(s.strip() for s in os.environ.get("QUANT_STRATEGIES", "sector_reversion,etf_arb,opening_range").split(",") if s.strip())
+    # z217: + event_reversal (the quant signal library's events, the day after - in shadow until the lab approves it)
+    strategies: tuple = tuple(s.strip() for s in os.environ.get("QUANT_STRATEGIES", "sector_reversion,etf_arb,opening_range,event_reversal").split(",") if s.strip())
     benchmark_win_rate: float = 0.5075          # Medallion's often-quoted hit rate - the bar to clear, with statistics
 
 
