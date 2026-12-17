@@ -157,7 +157,8 @@ class Engine:
                                sector_etf=self.uni.get("sector_etf") or {}, etf_weights={k: v for k, v in (self.uni.get("etf_weights") or {}).items()},
                                momentum_universe=self.uni.get("momentum") or [], liquidity=self.uni.get("liquidity") or {},
                                kinds=self.uni.get("kinds") or {}, quad=self.uni.get("quad") or {},
-                               mkt=self.uni.get("mkt") or {}, spx_move=self.spx_move())       # z202: the market tape
+                               mkt=self.uni.get("mkt") or {}, spx_move=self.spx_move(),       # z202: the market tape
+                               events=(self.uni.get("events") or {}).get("events") or [])      # z217: the signal library's events
 
     # ---- entries / exits ---------------------------------------------------------------------------
     def enter(self, sig, now):
