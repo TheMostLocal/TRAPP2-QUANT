@@ -12,10 +12,13 @@
 #  z207: + shortPct / dtc (recorded, not segmented) - a crowded name's short % of shares and days to cover (FINRA).
 #  z209: + gammaNow (recorded, not segmented) - dealer gamma's sign from SPY's open interest: negative gamma is when
 #        breakouts tend to run and reversion to fail; the lab gets the record before it gets a segment.
+#  z217: + "sig" - for event_reversal only: which signal of the quant signal library (TRAPP2-ANALYTICS data/signals)
+#        fired the day before (sigma_puke, rsi2_washout ...). A segment dimension, so the lab can approve one signal
+#        and not the others; the other strategies carry no "sig" tag, so their segments are unchanged.
 # ============================================================
 from itertools import combinations
 
-DIMS = ("liq", "tod", "side", "sector", "quad", "mkt", "spx")    # z177: + the official quad as known that day; z202: + the tape
+DIMS = ("liq", "tod", "side", "sector", "quad", "mkt", "spx", "sig")    # z177: + the official quad as known that day; z202: + the tape; z217: + sig
 
 
 def liq_bucket(dollar_volume):

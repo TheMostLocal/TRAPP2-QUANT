@@ -87,6 +87,12 @@ def main():
         uni["mkt"] = {}
         print(f"[run] market tape unavailable ({type(e).__name__}: {e}) - trades carry no mkt / spx tags", flush=True)
     print(f"[run] {tape.describe(uni['mkt'])}", flush=True)
+    from . import signals as qsig                       # z217: the quant signal library's events from the last session
+    try:
+        uni["events"] = qsig.load_events(mh.et_now().date())
+    except Exception as e:
+        uni["events"] = {"events": [], "why": f"{type(e).__name__}: {e}"}
+    print(f"[run] {qsig.describe(uni['events'])}", flush=True)
     eng = Engine(CFG, uni)
     eng.refresh_now = tape.trends_now                   # z202: the live Today's Trends read, refreshed every 30 min
     from .universe import watch_symbols
