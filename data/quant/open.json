@@ -275,14 +275,14 @@
   ]
  },
  "lastExit": {
-  "etf_arb|XLY": 1797623940.841987,
-  "etf_arb|XLE": 1797624180.8809438,
-  "etf_arb|XLP": 1797623880.7103934,
-  "etf_arb|XLU": 1797624180.8809438,
+  "etf_arb|XLY": 1797625020.8873894,
+  "etf_arb|XLE": 1797625260.6130502,
+  "etf_arb|XLP": 1797625260.6130502,
+  "etf_arb|XLU": 1797625500.5951521,
   "sector_reversion|CVE": 1797604860.5835094,
   "sector_reversion|HSBC": 1797604893.7208495,
   "sector_reversion|KO": 1797616380.2267256,
-  "etf_arb|XLRE": 1797624180.8809438,
+  "etf_arb|XLRE": 1797625200.4544594,
   "sector_reversion|JD": 1797604920.7771885,
   "sector_reversion|MUFG": 1797604920.7771885,
   "sector_reversion|FE": 1797604920.7771885,
@@ -290,10 +290,10 @@
   "sector_reversion|BTI": 1797604969.9532213,
   "sector_reversion|NVO": 1797604979.9737504,
   "sector_reversion|EQT": 1797604980.976804,
-  "etf_arb|XLB": 1797623940.841987,
+  "etf_arb|XLB": 1797625200.4544594,
   "sector_reversion|RKT": 1797604980.976804,
   "etf_arb|XLI": 1797624840.1608393,
-  "etf_arb|XLV": 1797624420.8260496,
+  "etf_arb|XLV": 1797625500.5951521,
   "sector_reversion|KMI": 1797604992.0684547,
   "sector_reversion|GOOG": 1797605040.169576,
   "sector_reversion|FCX": 1797605040.169576,
@@ -302,13 +302,13 @@
   "sector_reversion|CRTO": 1797605079.3253384,
   "sector_reversion|VZ": 1797620516.0442708,
   "sector_reversion|T": 1797605100.370638,
-  "etf_arb|XLC": 1797624060.6051207,
+  "etf_arb|XLC": 1797625140.1904302,
   "etf_arb|XLK": 1797624780.0086765,
   "sector_reversion|SHEL": 1797605122.0816822,
   "sector_reversion|PPL": 1797605160.1656446,
   "sector_reversion|VICI": 1797605160.1656446,
   "sector_reversion|CPB": 1797605183.3655813,
-  "etf_arb|XLF": 1797624300.5459356,
+  "etf_arb|XLF": 1797625440.0975068,
   "sector_reversion|OPCH": 1797605280.739548,
   "sector_reversion|QGEN": 1797605280.739548,
   "sector_reversion|CSW": 1797606360.2165554,
@@ -507,7 +507,10 @@
   "sector_reversion|ALLY": 1797623657.7480974,
   "sector_reversion|MFC": 1797623923.8051956,
   "sector_reversion|VSTS": 1797624211.961149,
-  "sector_reversion|AXTA": 1797624413.8133566
+  "sector_reversion|AXTA": 1797624413.8133566,
+  "sector_reversion|PL": 1797624900.5844202,
+  "opening_range|T": 1797625317.7688434,
+  "opening_range|OGE": 1797625609.8966951
  },
  "positions": [
   {
@@ -652,41 +655,6 @@
      "mktRun": 2,
      "spx": "flat",
      "spxBps": -14.9,
-     "mktNow": "sell-off",
-     "flowNow": "broad rally",
-     "gammaNow": "neg"
-    }
-   }
-  },
-  {
-   "id": "2026-12-18-ope-4d732568",
-   "strategy": "opening_range",
-   "symbol": "T",
-   "side": "long",
-   "qty": 216,
-   "entry_px": 23.132313,
-   "entry_mid": 23.125,
-   "entry_spread_bps": 4.324324324323464,
-   "entry_ts": 1797605220.4485726,
-   "stop_bps": 67.03,
-   "target_bps": 134.05,
-   "max_hold_min": 368,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 22.84-23.09 (109 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "mega",
-     "tod": "open",
-     "side": "long",
-     "sector": "XLC",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 2,
-     "spx": "flat",
-     "spxBps": -12.2,
      "mktNow": "sell-off",
      "flowNow": "broad rally",
      "gammaNow": "neg"
@@ -1041,40 +1009,6 @@
      "mktRun": 2,
      "spx": "flat",
      "spxBps": -10.7,
-     "mktNow": "sell-off",
-     "gammaNow": "neg"
-    }
-   }
-  },
-  {
-   "id": "2026-12-18-ope-9aee47d2",
-   "strategy": "opening_range",
-   "symbol": "OGE",
-   "side": "short",
-   "qty": 101,
-   "entry_px": 49.445055,
-   "entry_mid": 49.46,
-   "entry_spread_bps": 4.043671653860902,
-   "entry_ts": 1797607140.6883895,
-   "stop_bps": 130.91,
-   "target_bps": 261.83,
-   "max_hold_min": 336,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 49.48-50.73 (250 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "open",
-     "side": "short",
-     "sector": "XLU",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 2,
-     "spx": "flat",
-     "spxBps": -1.3,
      "mktNow": "sell-off",
      "gammaNow": "neg"
     }
@@ -1525,44 +1459,6 @@
      "spxBps": 86.0,
      "mktNow": "sell-off",
      "gammaNow": "neg"
-    }
-   }
-  },
-  {
-   "id": "2026-12-18-sec-f49eda78",
-   "strategy": "sector_reversion",
-   "symbol": "PL",
-   "side": "short",
-   "qty": 390,
-   "entry_px": 12.79872,
-   "entry_mid": 12.805,
-   "entry_spread_bps": 7.809449433814749,
-   "entry_ts": 1797623100.0904517,
-   "stop_bps": 102.64,
-   "target_bps": 78.02,
-   "max_hold_min": 30,
-   "mode": "shadow",
-   "reason": "residual z +2.53 vs XLI (beta 0.30)",
-   "meta": {
-    "etf": "XLI",
-    "z": 2.534,
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "late",
-     "side": "short",
-     "sector": "XLI",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 2,
-     "spx": "up",
-     "spxBps": 104.6,
-     "mktNow": "sell-off",
-     "gammaNow": "pos",
-     "shortPct": 10.2,
-     "dtc": 5.54
     }
    }
   }
