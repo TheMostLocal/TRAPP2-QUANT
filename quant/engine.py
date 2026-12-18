@@ -287,7 +287,7 @@ class Engine:
                 "mode": p.mode, "entry": p.entry_px, "moveBps": round(p.move_bps((self.book.s.get(p.symbol) or self.book.get(p.symbol)).mid() or p.entry_px), 1)}
                 for p in self.positions], "dayPnl": round(self.ledger.pnl, 2), "closedToday": len(self.ledger.closed),
                 "counts": dict(self.counts), "feed": feed_status or {}, "gate": self.gate, "regime": (self.uni or {}).get("regime") or {},
-                "mkt": {k: v for k, v in ((self.uni or {}).get("mkt") or {}).items() if k != "criteria"} or {},     # z202: the tape
+                "mkt": {k: v for k, v in ((self.uni or {}).get("mkt") or {}).items() if k not in ("criteria", "mgmt")} or {},   # z202: the tape (z228: not the 2,000-name management map)
                 "spxBps": (lambda m: round(m * 1e4, 1) if m is not None else None)(self.spx_move())}
 
     def persist(self, now, feed_status=None):

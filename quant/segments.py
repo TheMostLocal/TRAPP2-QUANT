@@ -15,6 +15,8 @@
 #  z217: + "sig" - for event_reversal only: which signal of the quant signal library (TRAPP2-ANALYTICS data/signals)
 #        fired the day before (sigma_puke, rsi2_washout ...). A segment dimension, so the lab can approve one signal
 #        and not the others; the other strategies carry no "sig" tag, so their segments are unchanged.
+#  z228: + mgmt / mgmtScore (recorded, not segmented) - the company's management score label and score from its filings
+#        (TRAPP2-ANALYTICS management_score.py): the lab gets the record before it gets a segment.
 # ============================================================
 from itertools import combinations
 
@@ -65,6 +67,10 @@ def tags_for(symbol, side, ctx, sector=None):
         out["shortPct"] = cr.get("si")
         if cr.get("dtc") is not None:
             out["dtc"] = cr["dtc"]
+    mg = (m.get("mgmt") or {}).get(symbol)
+    if mg:                                                # z228: recorded - the management score (not segmented)
+        out["mgmt"] = mg.get("label")
+        out["mgmtScore"] = mg.get("score")
     return out
 
 
