@@ -40,6 +40,11 @@ TRENDS_URL = RAW + "/TRAPP2-ANALYTICS/main/data/trends/latest.json"
 # being covered (the flows label, its squeeze flag, or the session after a short-covering rally) - the same bars as the
 # swing bot (TRAPP2-BOT risk_book.crowded_short). Each trade records the name's short % and days to cover.
 FACTORS_URL = RAW + "/TRAPP2-ANALYTICS/main/data/derived/factors.json"
+# z228: the management score (TRAPP2-ANALYTICS pipeline/management_score.py): {T: [score, label, evidence]}, 60 = nothing
+# adverse in the filings. Recorded on every trade (mgmt = the label, mgmtScore), not segmented - the lab gets the record
+# first; a filter only once the record says it separates winners from losers (STATUS §1l W2: "QUANT as a filter its lab
+# may test").
+MGMT_URL = RAW + "/TRAPP2-ANALYTICS/main/data/sec/management/index.json"
 CROWDED_SO, CROWDED_DTC = 15.0, 10.0          # % of the shares outstanding, days to cover (with DTC_MIN_SO %+ short)
 SQUEEZE_SO, SQUEEZE_DTC = 8.0, 7.0            # ... while shorts are being covered
 DTC_MIN_SO = 5.0
@@ -241,6 +246,19 @@ def crowded_now(doc=None, fetch=None):
     return out
 
 
+def mgmt_now(doc=None, fetch=None):
+    """z228: {symbol: {"label": strong | steady | watch | weak | poor, "score": 0-100}} for scored companies, or {}."""
+    d = doc if doc is not None else (fetch or _get)(MGMT_URL)
+    sc = d.get("scores") if isinstance(d, dict) else None
+    if not isinstance(sc, dict):
+        return {}
+    out = {}
+    for t, v in sc.items():
+        if isinstance(v, (list, tuple)) and len(v) >= 2 and isinstance(v[0], (int, float)) and v[1]:
+            out[str(t).upper()] = {"label": str(v[1]), "score": v[0]}
+    return out
+
+
 def covering(now):
     """Shorts are being covered: today's flows label, its squeeze flag, or the session after a short-covering rally."""
     now = now or {}
@@ -272,6 +290,10 @@ def current(today=None, H=None, fetch=None):
     out = dict(st, spyPrev=prior_close(H.get("spy"), today))
     out["now"] = trends_now(fetch=fetch)
     out["crowded"] = crowded_now(fetch=fetch)                 # z207: no intraday short into a crowded short
+    try:
+        out["mgmt"] = mgmt_now(fetch=fetch)                   # z228: the management score - recorded on each trade
+    except Exception:
+        out["mgmt"] = {}
     if H.get("src"):
         out["src"] = H["src"]                               # z206: what stood in for the macro book
     return out
@@ -292,5 +314,6 @@ def describe(m):
             + (f" · {len(m['crowded'])} crowded shorts listed (FINRA) - "
                + ("shorts being covered: no short at 8%+ of shares / 7+ days" if covering(now) else "no short at 15%+ of shares / 10+ days")
                if m.get("crowded") else "")
+            + (f" · management scores for {len(m['mgmt'])} companies (recorded, not segmented)" if m.get("mgmt") else "")
             + (f" · read on {m['src'].get('spx') or 'TRAPP2'} - the macro book (TRAPP2-1) is out, no VIX" if m.get("src") else "")
             + (f" · SPY prior close {m['spyPrev']:.2f}" if m.get("spyPrev") else " · no SPY prior close (no 'spx' tag today)"))

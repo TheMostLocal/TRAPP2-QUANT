@@ -269,6 +269,20 @@ class Tags(unittest.TestCase):
             self.assertIn(k, ks)
         self.assertFalse(any(x in k for k in ks for x in ("mktNow", "mktRun", "spxBps")), "recorded, not segmented")
 
+    def test_management_score_recorded_not_segmented(self):
+        # z228: TRAPP2-ANALYTICS data/sec/management/index.json -> tape.current()["mgmt"] -> the fill's mgmt / mgmtScore
+        doc = {"asOf": "2026-12-18T20:52:23Z", "scores": {"NVDA": [54, "watch", 75], "NEWCO": [None, "not scored", 2], "BAD": "x"}}
+        mg = tape.mgmt_now(doc)
+        self.assertEqual(mg, {"NVDA": {"label": "watch", "score": 54}})
+        self.assertEqual(tape.mgmt_now(None, fetch=lambda url: None), {})
+        m = tape.current(date(2026, 12, 18), H={}, fetch=lambda url: doc if url == tape.MGMT_URL else None)
+        self.assertEqual(m["mgmt"], mg)
+        ctx = SimpleNamespace(minute=700, liquidity={"NVDA": 5e9}, sector_etf={"NVDA": "XLK"}, kinds={}, quad={}, mkt=m, spx_move=None)
+        t = tags_for("NVDA", "long", ctx)
+        self.assertEqual((t["mgmt"], t["mgmtScore"]), ("watch", 54))
+        self.assertFalse(any(k.startswith("mgmt") for k in keys_for(t)), "recorded, not segmented")
+        self.assertNotIn("mgmt", tags_for("NEWCO", "long", ctx))
+
     def test_no_tape_no_tags(self):
         ctx = SimpleNamespace(minute=700, liquidity={}, sector_etf={}, kinds={}, quad={})
         t = tags_for("AAPL", "short", ctx)
