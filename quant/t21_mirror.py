@@ -31,6 +31,12 @@
 #  history/(5E)GSPC.json - the same rule as the runner's mirror.py and the app's mirror.js.
 #  T21_MIRROR=off -> GitHub only; T21_MIRROR=<base url> -> another mirror (Cloudflare R2 ...).
 #  One line at exit says what came from where: [t21-mirror] 9 file(s): 9 mirror (3 cached) · 0 GitHub · 0 missing
+#  z218 - A CACHED COPY IS ONLY KEPT WHILE THE RUNNER HASN'T REPUBLISHED THE FILE. The cache trusted its own copy for
+#  its whole TTL, so once the runner was back (12-17 1457 ET: 241 histories re-uploaded after a 5-day silence) Today's
+#  Trends kept reading the Dec 10 copies until 1845 ET and beyond - every card's 'prior close' was the Dec 10 close
+#  (S&P +2.13% shown, +3.19% true; XLE -5.0% vs +2.6%; BTC -10.8% vs +2.3%). Now a cached file is used only when the
+#  runner's manifest (read at most once per 5 min) says the file hasn't changed since it was cached; manifest
+#  unreadable -> the TTL alone, as before.
 # ============================================================
 import atexit
 import email.message
@@ -128,10 +134,52 @@ def _cache_path(url):
     return os.path.join(d, hashlib.sha1(url.encode()).hexdigest() + ".json")
 
 
-def _cache_read(url, keep):
+def _parse_t(v):
+    """The manifest's time (ISO 8601, or epoch seconds) -> epoch seconds, or None."""
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v) / (1000.0 if v > 1e11 else 1.0)
+    s = str(v).strip()
+    if s.isdigit():
+        return float(s[:10])
+    try:
+        from datetime import datetime, timezone
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+    except ValueError:
+        return None
+
+
+def _runner_changed(path, cached_at, opener=None):
+    """z218: True when the runner's manifest dates `path` (repo path) after `cached_at` (epoch s) - the cached copy is
+    older than what the mirror serves. False when the manifest can't be read or doesn't list the path."""
+    if not path:
+        return False
+    try:
+        files = _manifest_files(opener or urllib.request.urlopen, 30)
+    except Exception:
+        files = None
+    if not files:
+        return False
+    with _lock:
+        if _manifest.get("map_of") is not files:
+            _manifest["map"] = {f["path"]: _parse_t(f.get("t")) for f in files}
+            _manifest["map_of"] = files
+        t = _manifest["map"].get(path)
+    return t is not None and t > cached_at
+
+
+def _repo_path(url):
+    m = _match(url)
+    return urllib.parse.unquote(m.group("path")) if m else None
+
+
+def _cache_read(url, keep, path=None, opener=None):
     try:
         p = _cache_path(url)
-        if time.time() - os.path.getmtime(p) < keep:
+        mt = os.path.getmtime(p)
+        if time.time() - mt < keep and not _runner_changed(path, mt, opener):
             with open(p, "rb") as f:
                 return f.read()
     except Exception:
@@ -196,7 +244,7 @@ def fetch_json(url, timeout=30, ua="valuatio", log=None):
     for i, u in enumerate(cands):
         mirror = i == 0 and len(cands) > 1
         if mirror and keep:
-            raw = _cache_read(u, keep)
+            raw = _cache_read(u, keep, _repo_path(url))
             if raw is not None:
                 try:
                     d = json.loads(raw.decode("utf-8"))
@@ -229,6 +277,8 @@ def _manifest_files(opener, timeout):
     with _lock:
         if _manifest["files"] is not None and time.time() - _manifest["t"] < MANIFEST_TTL:
             return _manifest["files"]
+        if _manifest["files"] is None and time.time() - _manifest.get("fail_t", 0.0) < MANIFEST_TTL:
+            return None                              # z218: an unreadable manifest is asked again after 5 min, not per file
     b = base()
     files = None
     if b:
@@ -242,6 +292,8 @@ def _manifest_files(opener, timeout):
             files = None
     with _lock:
         _manifest.update(t=time.time(), files=files)
+        if files is None:
+            _manifest["fail_t"] = time.time()
     return files
 
 
@@ -287,7 +339,7 @@ def _from_mirror(full, req, opener, timeout):
         return None
     mu, keep = cands[0], ttl(full)
     if keep:
-        raw = _cache_read(mu, keep)
+        raw = _cache_read(mu, keep, _repo_path(full), opener)
         if raw is not None:
             STATS["mirror"] += 1
             STATS["cached"] += 1
