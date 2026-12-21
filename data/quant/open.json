@@ -249,15 +249,15 @@
  "lastExit": {
   "etf_arb|XLY": 1797879900.1598125,
   "sector_reversion|BHP": 1797864079.6534948,
-  "etf_arb|XLB": 1797879480.3912144,
+  "etf_arb|XLB": 1797880560.335925,
   "etf_arb|XLRE": 1797879000.3026874,
-  "etf_arb|XLV": 1797878640.062663,
+  "etf_arb|XLV": 1797880320.7890532,
   "etf_arb|XLU": 1797879840.9270303,
   "etf_arb|XLE": 1797879600.8673203,
   "sector_reversion|RIVN": 1797870495.3211043,
-  "etf_arb|XLC": 1797879480.3912144,
+  "etf_arb|XLC": 1797880560.335925,
   "sector_reversion|AAPL": 1797864180.958338,
-  "etf_arb|XLI": 1797878880.8426864,
+  "etf_arb|XLI": 1797880500.198821,
   "sector_reversion|KEY": 1797864196.0789378,
   "sector_reversion|KHC": 1797864208.1033552,
   "sector_reversion|VICI": 1797864228.1419742,
@@ -270,7 +270,7 @@
   "opening_range|BSX": 1797864393.4724734,
   "sector_reversion|ASX": 1797864420.5338464,
   "sector_reversion|BTI": 1797876360.515274,
-  "etf_arb|XLP": 1797878760.3883297,
+  "etf_arb|XLP": 1797880380.9264233,
   "etf_arb|XLF": 1797878640.062663,
   "sector_reversion|UMC": 1797864455.7624133,
   "sector_reversion|VZ": 1797864530.0804715,
@@ -447,7 +447,8 @@
   "sector_reversion|LVS": 1797878940.0712645,
   "sector_reversion|AS": 1797879109.9693475,
   "sector_reversion|NATL": 1797879120.994105,
-  "sector_reversion|CNP": 1797879701.4210875
+  "sector_reversion|CNP": 1797879701.4210875,
+  "sector_reversion|HP": 1797880473.1418865
  },
  "positions": [
   {
@@ -1616,40 +1617,6 @@
    }
   },
   {
-   "id": "2026-12-21-etf-3c22b6a5",
-   "strategy": "etf_arb",
-   "symbol": "XLV",
-   "side": "short",
-   "qty": 28,
-   "entry_px": 177.542244,
-   "entry_mid": 177.57,
-   "entry_spread_bps": 1.1263163822723563,
-   "entry_ts": 1797879720.4614854,
-   "stop_bps": 11.82,
-   "target_bps": 5.91,
-   "max_hold_min": 10,
-   "mode": "shadow",
-   "reason": "basket -9.9 bps vs XLV over 5 min (83% of the fund priced)",
-   "meta": {
-    "gap": -9.85,
-    "variant": "default",
-    "tags": {
-     "liq": "mega",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLV",
-     "kind": "fund",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 3,
-     "spx": "flat",
-     "spxBps": 37.5,
-     "mktNow": "sell-off"
-    }
-   }
-  },
-  {
    "id": "2026-12-21-sec-4d67a5fe",
    "strategy": "sector_reversion",
    "symbol": "CSX",
@@ -1683,77 +1650,6 @@
      "mktNow": "sell-off",
      "mgmt": "steady",
      "mgmtScore": 60
-    }
-   }
-  },
-  {
-   "id": "2026-12-21-sec-6ff9f525",
-   "strategy": "sector_reversion",
-   "symbol": "HP",
-   "side": "short",
-   "qty": 141,
-   "entry_px": 35.286471,
-   "entry_mid": 35.3,
-   "entry_spread_bps": 5.6657223796042855,
-   "entry_ts": 1797879840.9270303,
-   "stop_bps": 21.23,
-   "target_bps": 20.43,
-   "max_hold_min": 30,
-   "mode": "shadow",
-   "reason": "residual z +3.21 vs XLE (beta 0.39)",
-   "meta": {
-    "etf": "XLE",
-    "z": 3.208,
-    "variant": "default",
-    "tags": {
-     "liq": "small",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLE",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 3,
-     "spx": "flat",
-     "spxBps": 37.9,
-     "mktNow": "sell-off",
-     "mgmt": "steady",
-     "mgmtScore": 60
-    }
-   }
-  },
-  {
-   "id": "2026-12-21-etf-628c6632",
-   "strategy": "etf_arb",
-   "symbol": "XLP",
-   "side": "long",
-   "qty": 57,
-   "entry_px": 87.448744,
-   "entry_mid": 87.435,
-   "entry_spread_bps": 1.1437067535873398,
-   "entry_ts": 1797879840.9270303,
-   "stop_bps": 29.54,
-   "target_bps": 14.77,
-   "max_hold_min": 10,
-   "mode": "shadow",
-   "reason": "basket +24.6 bps vs XLP over 5 min (93% of the fund priced)",
-   "meta": {
-    "gap": 24.62,
-    "variant": "default",
-    "tags": {
-     "liq": "mega",
-     "tod": "mid",
-     "side": "long",
-     "sector": "XLP",
-     "kind": "fund",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "selloff",
-     "mktRun": 3,
-     "spx": "flat",
-     "spxBps": 37.9,
-     "mktNow": "sell-off"
     }
    }
   }
