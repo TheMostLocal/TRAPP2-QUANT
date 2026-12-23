@@ -3,8 +3,33 @@
 #  >>> FILE PATH:   quant/config.py
 #  Every knob of the quant book in one place; environment variables (repo Variables / secrets) override.
 # ============================================================
+import json
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
+
+# z274 (#23 adapters, chip 2): the Alpaca feed follows the system's one switch - TRAPP2-CORE pipeline/feeds.json, which
+# the engine workflow checks out at _core/ (sparse, that one file). Its providers.alpaca.plan "sip" (a paid real-time
+# plan, e.g. Algo Trader Plus) -> feed "sip"; anything else -> "iex" (the free plan's real-time exchange). The repo
+# Variable QUANT_FEED, when set, still wins (delete it to follow the switch). No file, or one that doesn't parse -> "iex".
+CORE_FEEDS = Path(__file__).resolve().parent.parent / "_core" / "pipeline" / "feeds.json"
+
+
+def feed_setting(env=None, core_file=None):
+    """(feed, where it came from): QUANT_FEED > TRAPP2-CORE feeds.json's Alpaca plan > 'iex'."""
+    env = os.environ if env is None else env
+    v = (env.get("QUANT_FEED") or "").strip().lower()
+    if v in ("iex", "sip"):
+        return v, "QUANT_FEED"
+    try:
+        doc = json.loads(Path(core_file or CORE_FEEDS).read_text(encoding="utf-8"))
+        plan = str(((doc.get("providers") or {}).get("alpaca") or {}).get("plan") or "").strip().lower()
+        return ("sip" if plan == "sip" else "iex"), f"TRAPP2-CORE feeds.json (Alpaca plan {plan or 'free'})"
+    except (OSError, ValueError, AttributeError):
+        return "iex", "default (no TRAPP2-CORE feeds.json)"
+
+
+FEED, FEED_FROM = feed_setting()
 
 
 def _f(name, default):
@@ -17,7 +42,7 @@ def _f(name, default):
 @dataclass
 class Config:
     # ---- market data -----------------------------------------------------------------------------
-    feed: str = os.environ.get("QUANT_FEED", "iex")                 # "sip" = Alpaca Algo Trader Plus (all exchanges, real time)
+    feed: str = FEED                                                # "sip" = Alpaca Algo Trader Plus (all exchanges, real time) - z274: see feed_setting
     stream_limit: int = int(_f("QUANT_STREAM_LIMIT", 30))           # free plan: 30 streamed symbols; sip: raise to the universe
     poll_seconds: float = _f("QUANT_POLL_SECONDS", 4)               # REST snapshots for everything not streamed
     stale_seconds: float = _f("QUANT_STALE_SECONDS", 30)            # a symbol older than this is not traded

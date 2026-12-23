@@ -106,7 +106,8 @@ def main():
     print(f"[run] watching {len(watch)} of {len(uni['symbols'])} symbols (the rest are below ${CFG.min_dollar_volume / 1e6:.0f}M a day) · "
           f"poll every {poll_every} s ({n_req} requests)", flush=True)
     live = [n for n in CFG.strategies if eng.live_for(n)]
-    print(f"[run] {len(uni['symbols'])} symbols ({len(stream)} streamed, feed {CFG.feed}) · live: {', '.join(live) or 'none'} · "
+    from .config import FEED_FROM
+    print(f"[run] {len(uni['symbols'])} symbols ({len(stream)} streamed, feed {CFG.feed} from {FEED_FROM}) · live: {', '.join(live) or 'none'} · "
           f"shadow: {', '.join(n for n in CFG.strategies if n not in live) or 'none'} · execution {CFG.execution}"
           f" · Supabase {'on' if os.environ.get('SUPABASE_URL') and os.environ.get('SUPABASE_SERVICE_ROLE') else 'OFF (GitHub only)'}", flush=True)
     left = budget - (time.time() - t0)
