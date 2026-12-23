@@ -9,6 +9,8 @@
 #  Secrets: ALPACA_KEY_ID / ALPACA_SECRET_KEY (the paper account - market data AND paper orders), SUPABASE_URL /
 #  SUPABASE_SERVICE_ROLE (the PORT+ANALYTICS project - where quant_trades / quant_state live; z166), FINNHUB_KEY (optional).
 #  Variables: QUANT_FEED ("sip" once you subscribe to Alpaca Algo Trader Plus, else "iex"), QUANT_STREAM_LIMIT.
+#  z274: without QUANT_FEED the feed follows the system's one switch, TRAPP2-CORE pipeline/feeds.json (plan "sip" -> sip,
+#  else iex) - checked out at _core/ below; QUANT_FEED, when set, still wins.
 # ============================================================
 name: Quant engine (intraday book)
 
@@ -52,6 +54,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - name: The feed switch (TRAPP2-CORE pipeline/feeds.json, z274)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: TheMostLocal/TRAPP2-CORE
+          path: _core
+          sparse-checkout: pipeline/feeds.json
+          sparse-checkout-cone-mode: false
       - name: Engine - commits as it trades, then queues the next job (z169)
         env:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
@@ -59,7 +69,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE: ${{ secrets.SUPABASE_SERVICE_ROLE }}
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
-          QUANT_FEED: ${{ vars.QUANT_FEED || 'iex' }}
+          QUANT_FEED: ${{ vars.QUANT_FEED }}                           # z274: empty = TRAPP2-CORE feeds.json decides
           QUANT_STREAM_LIMIT: ${{ vars.QUANT_STREAM_LIMIT || '30' }}
           QUANT_PAPER_ALL: ${{ vars.QUANT_PAPER_ALL || '' }}          # z176: 1 = every signal to the Alpaca paper account
           QUANT_COOLDOWN_MIN: ${{ vars.QUANT_COOLDOWN_MIN || '15' }}   # z176: re-entry cooldown per strategy and symbol
