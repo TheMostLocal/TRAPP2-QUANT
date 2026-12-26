@@ -5,6 +5,7 @@
 #  every live trade is filled by Alpaca against real quotes - the honest test of an intraday strategy. SimBroker
 #  fills at the far side of the current quote plus slippage: used for shadow strategies, backtests, and when the
 #  paper API is unavailable. Both return (filled_qty, avg_price) or (0, None).
+#  z323: every request of AlpacaBroker goes out through quant/paper_only.py, which refuses anything but the paper account.
 # ============================================================
 import json
 import os
@@ -12,6 +13,8 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+
+from . import paper_only
 
 
 class SimBroker:
@@ -46,9 +49,10 @@ class AlpacaBroker:
         self.errors = 0
 
     def _req(self, method, path, body=None, timeout=15):
+        paper_only.refuse_unless_paper(self.base, self.key)                 # z323: the setting and the key ...
         req = urllib.request.Request(self.base + path, method=method, data=json.dumps(body).encode() if body is not None else None,
                                      headers={"APCA-API-KEY-ID": self.key, "APCA-API-SECRET-KEY": self.secret, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with paper_only.send(req, timeout=timeout) as r:                    # ... then the request itself - the only way out
             raw = r.read()
             return json.loads(raw.decode()) if raw else {}
 

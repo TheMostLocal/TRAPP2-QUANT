@@ -18,6 +18,11 @@ whenever the stream is silent > 10 s → Finnhub websocket trades (optional `FIN
 **Execution:** market orders on the Alpaca **paper** account (same keys) — real fills against real quotes. Strategies
 not yet proven run in **shadow** (same signals, simulated fills at the far quote + slippage, separate statistics).
 
+**The paper lock (z323)** (`quant/paper_only.py`): every order, cancel and close goes out through one function that
+refuses anything but `https://paper-api.alpaca.markets`, a key that looks like a live one (`AK…`), and any redirect. A wrong
+address or key stops the job at the start with `PAPER LOCK` in the log. No setting, secret or variable turns it off: trading
+real money would take a change to that file in a pull request Collin merges.
+
 **The strategy lab, v2 (z180)** (`quant/lab.py`, nightly after the gate): 60 sessions of real 1-minute bars, every
 strategy x parameter variant x segment (liquidity, time of day, side, sector, official quad), trained on the first 40
 sessions and tested on the last 20 - **judged by session, not by trade** (trades on one day share one market: a
