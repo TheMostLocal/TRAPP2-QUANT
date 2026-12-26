@@ -76,7 +76,7 @@ class Config:
     backtest_half_spread_bps: float = _f("QUANT_BT_HALF_SPREAD_BPS", 2.0)
     # ---- execution -------------------------------------------------------------------------------
     execution: str = os.environ.get("QUANT_EXECUTION", "alpaca")    # "alpaca" (paper API, real quotes) | "sim"
-    # z321: read only so that a wrong address stops the book out loud - quant/paper_only.py refuses any other than this one
+    # z323: read only so that a wrong address stops the book out loud - quant/paper_only.py refuses any other than this one
     alpaca_trading: str = os.environ.get("QUANT_ALPACA_TRADING", "https://paper-api.alpaca.markets")
     # ---- quality gate: a strategy trades live only if its last backtest earned it -----------------
     gate_min_trades: int = int(_f("QUANT_GATE_MIN_TRADES", 200))

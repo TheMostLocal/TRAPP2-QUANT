@@ -1,4 +1,4 @@
-"""z321: the paper lock (quant/paper_only.py). A stand-in plays Alpaca inside urllib and every real connection is
+"""z323: the paper lock (quant/paper_only.py). A stand-in plays Alpaca inside urllib and every real connection is
 barred, so no test can reach Alpaca - not even the paper account. The keys are made up."""
 import contextlib
 import email.message

@@ -8,7 +8,7 @@
 #  budget, or sleeps to the end of the job and exits 3 = "queue the next job" - so the engine no longer depends
 #  on GitHub starting the 0920 schedule (it created few scheduled runs on 10-26..10-30). Gaps over 20 h
 #  (weekends, holidays) exit 0: the heartbeat or the schedule starts Monday.
-#  z321: a live trading address or a live key stops the job here, before it waits, reads or trades (quant/paper_only.py).
+#  z323: a live trading address or a live key stops the job here, before it waits, reads or trades (quant/paper_only.py).
 #  Exit codes: 0 done · 2 not configured, or not the paper account · 3 bridging - queue the next job.
 # ============================================================
 import asyncio
@@ -48,7 +48,7 @@ def main():
         print("::error::ALPACA_KEY_ID / ALPACA_SECRET_KEY are not set in TRAPP2-QUANT's Actions secrets - the engine has "
               "no market data and no paper account. Add them (the same paper keys as the books) and re-run.", flush=True)
         return 2
-    if CFG.execution != "sim":                          # z321: the broker checks again on every request
+    if CFG.execution != "sim":                          # z323: the broker checks again on every request
         why = paper_only.why_not(CFG.alpaca_trading.rstrip("/"), os.environ["ALPACA_KEY_ID"])
         if why:
             print(f"::error::PAPER LOCK: the engine did not start - {why}. This book trades Alpaca's paper account only, and no "
