@@ -1,40 +1,43 @@
 {
- "asOf": "2026-12-25T03:32:18+00:00",
+ "asOf": "2026-12-25T23:56:41+00:00",
  "strategies": {
   "sector_reversion": {
    "pass": false,
-   "n": 1916,
-   "winRate": 0.4296,
+   "n": 1864,
+   "winRate": 0.4266,
    "winRateCI95": [
-    0.4076,
-    0.4519
+    0.4043,
+    0.4492
    ],
-   "expectancyBps": -5.336,
-   "tStat": -7.92,
-   "profitFactor": 0.582,
+   "expectancyBps": -5.382,
+   "tStat": -7.9,
+   "profitFactor": 0.578,
    "pBeatsBenchmark": 1.0
   },
   "etf_arb": {
    "pass": false,
-   "n": 0,
-   "winRate": null,
-   "winRateCI95": null,
-   "expectancyBps": null,
+   "n": 1,
+   "winRate": 0.0,
+   "winRateCI95": [
+    0.0,
+    0.7935
+   ],
+   "expectancyBps": -10.713,
    "tStat": null,
-   "profitFactor": null,
-   "pBeatsBenchmark": null
+   "profitFactor": 0.0,
+   "pBeatsBenchmark": 1.0
   },
   "opening_range": {
    "pass": false,
-   "n": 415,
-   "winRate": 0.3855,
+   "n": 418,
+   "winRate": 0.3445,
    "winRateCI95": [
-    0.34,
-    0.4332
+    0.3005,
+    0.3913
    ],
-   "expectancyBps": -7.844,
-   "tStat": -1.09,
-   "profitFactor": 0.883,
+   "expectancyBps": -18.361,
+   "tStat": -2.77,
+   "profitFactor": 0.729,
    "pBeatsBenchmark": 1.0
   },
   "event_reversal": {
