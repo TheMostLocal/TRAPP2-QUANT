@@ -19,6 +19,7 @@
    "AAPL",
    "AMP",
    "AMX",
+   "APLE",
    "APTV",
    "AR",
    "AVTR",
@@ -31,6 +32,7 @@
    "CMCSA",
    "CNK",
    "CNX",
+   "CPB",
    "CRBG",
    "CRTO",
    "CTRI",
@@ -78,6 +80,7 @@
    "RXO",
    "RYN",
    "S",
+   "SIRI",
    "SLM",
    "SOFI",
    "SONY",
@@ -87,7 +90,8 @@
    "UGI",
    "VIV",
    "VVV",
-   "VZ"
+   "VZ",
+   "WT"
   ],
   "event_reversal": [
    "AFL",
@@ -211,12 +215,12 @@
   "etf_arb|XLB": 1798468920.567803,
   "etf_arb|XLRE": 1798486800.4449265,
   "sector_reversion|PFE": 1798468980.7282197,
-  "etf_arb|XLF": 1798486500.09109,
+  "etf_arb|XLF": 1798487640.6215134,
   "etf_arb|XLI": 1798469040.9000013,
-  "etf_arb|XLY": 1798486560.2527313,
+  "etf_arb|XLY": 1798487700.8395445,
   "sector_reversion|FE": 1798469066.0060768,
   "etf_arb|XLP": 1798487040.369558,
-  "etf_arb|XLV": 1798486740.2652142,
+  "etf_arb|XLV": 1798487700.8395445,
   "event_reversal|HSBC": 1798469107.1930869,
   "etf_arb|XLC": 1798487040.369558,
   "sector_reversion|T": 1798469160.2941802,
@@ -346,7 +350,9 @@
   "opening_range|OLN": 1798485111.0262215,
   "sector_reversion|CCL": 1798485189.2196157,
   "opening_range|YINN": 1798486285.2696931,
-  "sector_reversion|VVV": 1798486501.1379147
+  "sector_reversion|VVV": 1798487873.8475134,
+  "sector_reversion|CPB": 1798487820.6382868,
+  "sector_reversion|APLE": 1798488060.5431595
  },
  "positions": [
   {
@@ -2356,6 +2362,121 @@
      "spxBps": -56.0,
      "mktNow": "sell-off",
      "gammaNow": "pos"
+    }
+   }
+  },
+  {
+   "id": "2026-12-28-sec-b99e1980",
+   "strategy": "sector_reversion",
+   "symbol": "SIRI",
+   "side": "long",
+   "qty": 148,
+   "entry_px": 33.653365,
+   "entry_mid": 33.644999999999996,
+   "entry_spread_bps": 2.9722098380139728,
+   "entry_ts": 1798487640.6215134,
+   "stop_bps": 26.11,
+   "target_bps": 21.11,
+   "max_hold_min": 30,
+   "mode": "shadow",
+   "reason": "residual z -2.70 vs XLC (beta 0.34)",
+   "meta": {
+    "etf": "XLC",
+    "z": -2.696,
+    "variant": "default",
+    "tags": {
+     "liq": "mid",
+     "tod": "late",
+     "side": "long",
+     "sector": "XLC",
+     "kind": "stock",
+     "quad": "Q2",
+     "quadNow": "Q4",
+     "mkt": "calm",
+     "mktRun": 2,
+     "spx": "flat",
+     "spxBps": -22.0,
+     "mktNow": "under pressure",
+     "gammaNow": "pos",
+     "shortPct": 11.0,
+     "dtc": 9.28,
+     "mgmt": "steady",
+     "mgmtScore": 60
+    }
+   }
+  },
+  {
+   "id": "2026-12-28-etf-d2c16578",
+   "strategy": "etf_arb",
+   "symbol": "XLRE",
+   "side": "long",
+   "qty": 110,
+   "entry_px": 45.184518,
+   "entry_mid": 45.175,
+   "entry_spread_bps": 2.213613724404651,
+   "entry_ts": 1798487760.0631533,
+   "stop_bps": 27.6,
+   "target_bps": 13.8,
+   "max_hold_min": 10,
+   "mode": "shadow",
+   "reason": "basket +23.0 bps vs XLRE over 5 min (94% of the fund priced)",
+   "meta": {
+    "gap": 23.0,
+    "variant": "default",
+    "tags": {
+     "liq": "large",
+     "tod": "late",
+     "side": "long",
+     "sector": "XLRE",
+     "kind": "fund",
+     "quad": "Q2",
+     "quadNow": "Q4",
+     "mkt": "calm",
+     "mktRun": 2,
+     "spx": "flat",
+     "spxBps": -23.8,
+     "mktNow": "under pressure",
+     "gammaNow": "pos"
+    }
+   }
+  },
+  {
+   "id": "2026-12-28-sec-5ac28cb2",
+   "strategy": "sector_reversion",
+   "symbol": "WT",
+   "side": "long",
+   "qty": 280,
+   "entry_px": 17.80178,
+   "entry_mid": 17.795,
+   "entry_spread_bps": 5.619556055072527,
+   "entry_ts": 1798488000.319271,
+   "stop_bps": 23.49,
+   "target_bps": 20.52,
+   "max_hold_min": 30,
+   "mode": "shadow",
+   "reason": "residual z -2.91 vs XLF (beta 0.30)",
+   "meta": {
+    "etf": "XLF",
+    "z": -2.913,
+    "variant": "default",
+    "tags": {
+     "liq": "small",
+     "tod": "late",
+     "side": "long",
+     "sector": "XLF",
+     "kind": "stock",
+     "quad": "Q2",
+     "quadNow": "Q4",
+     "mkt": "calm",
+     "mktRun": 2,
+     "spx": "flat",
+     "spxBps": -24.9,
+     "mktNow": "under pressure",
+     "gammaNow": "pos",
+     "shortPct": 14.3,
+     "dtc": 10.43,
+     "mgmt": "steady",
+     "mgmtScore": 60
     }
    }
   }
