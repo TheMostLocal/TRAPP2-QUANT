@@ -31,6 +31,7 @@
    "JAN",
    "MRP",
    "NCLH",
+   "NLY",
    "NVO",
    "PFE",
    "PK",
@@ -38,6 +39,7 @@
    "RIVN",
    "RKT",
    "RXO",
+   "RYN",
    "SLM",
    "SOFI",
    "SONY",
@@ -162,20 +164,20 @@
   ]
  },
  "lastExit": {
-  "etf_arb|XLE": 1798475280.0363238,
+  "etf_arb|XLE": 1798476480.362742,
   "etf_arb|XLU": 1798468860.4060428,
   "sector_reversion|AAPL": 1798468867.4795995,
   "etf_arb|XLB": 1798468920.567803,
-  "etf_arb|XLRE": 1798475040.8566718,
+  "etf_arb|XLRE": 1798476120.3363268,
   "sector_reversion|PFE": 1798468980.7282197,
-  "etf_arb|XLF": 1798475520.8078563,
+  "etf_arb|XLF": 1798476540.5492764,
   "etf_arb|XLI": 1798469040.9000013,
-  "etf_arb|XLY": 1798475160.4797602,
+  "etf_arb|XLY": 1798476300.9065487,
   "sector_reversion|FE": 1798469066.0060768,
   "etf_arb|XLP": 1798475460.6211867,
-  "etf_arb|XLV": 1798475460.6211867,
+  "etf_arb|XLV": 1798476420.1707413,
   "event_reversal|HSBC": 1798469107.1930869,
-  "etf_arb|XLC": 1798474740.7463498,
+  "etf_arb|XLC": 1798475820.3833144,
   "sector_reversion|T": 1798469160.2941802,
   "sector_reversion|RKT": 1798469173.4335487,
   "etf_arb|XLK": 1798475520.8078563,
@@ -253,7 +255,10 @@
   "opening_range|USB": 1798475471.7088838,
   "opening_range|LTH": 1798475503.7714293,
   "sector_reversion|VIV": 1798475580.9853425,
-  "sector_reversion|CTRI": 1798475636.1623514
+  "sector_reversion|CTRI": 1798475636.1623514,
+  "sector_reversion|RYN": 1798476300.9065487,
+  "opening_range|FNDA": 1798476346.9360073,
+  "sector_reversion|NLY": 1798476540.5492764
  },
  "positions": [
   {
@@ -2017,40 +2022,6 @@
    }
   },
   {
-   "id": "2026-12-28-ope-a2d45b9d",
-   "strategy": "opening_range",
-   "symbol": "FNDA",
-   "side": "long",
-   "qty": 143,
-   "entry_px": 34.763476,
-   "entry_mid": 34.754999999999995,
-   "entry_spread_bps": 2.877283844050644,
-   "entry_ts": 1798470840.995962,
-   "stop_bps": 30.93,
-   "target_bps": 61.86,
-   "max_hold_min": 341,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 34.55-34.74 (53 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "small",
-     "tod": "open",
-     "side": "long",
-     "sector": "none",
-     "kind": "fund",
-     "quad": "Q2",
-     "quadNow": "Q4",
-     "mkt": "calm",
-     "mktRun": 2,
-     "spx": "flat",
-     "spxBps": -39.1,
-     "mktNow": "sell-off",
-     "gammaNow": "pos"
-    }
-   }
-  },
-  {
    "id": "2026-12-28-ope-3da51252",
    "strategy": "opening_range",
    "symbol": "IAU",
@@ -2515,6 +2486,41 @@
      "mktRun": 2,
      "spx": "flat",
      "spxBps": -56.0,
+     "mktNow": "sell-off",
+     "gammaNow": "pos"
+    }
+   }
+  },
+  {
+   "id": "2026-12-28-etf-2f8d7161",
+   "strategy": "etf_arb",
+   "symbol": "XLP",
+   "side": "long",
+   "qty": 55,
+   "entry_px": 89.418941,
+   "entry_mid": 89.4,
+   "entry_spread_bps": 2.2371364653239394,
+   "entry_ts": 1798476480.362742,
+   "stop_bps": 62.83,
+   "target_bps": 31.42,
+   "max_hold_min": 10,
+   "mode": "shadow",
+   "reason": "basket +52.4 bps vs XLP over 5 min (94% of the fund priced)",
+   "meta": {
+    "gap": 52.36,
+    "variant": "default",
+    "tags": {
+     "liq": "mega",
+     "tod": "mid",
+     "side": "long",
+     "sector": "XLP",
+     "kind": "fund",
+     "quad": "Q2",
+     "quadNow": "Q4",
+     "mkt": "calm",
+     "mktRun": 2,
+     "spx": "flat",
+     "spxBps": -45.2,
      "mktNow": "sell-off",
      "gammaNow": "pos"
     }
