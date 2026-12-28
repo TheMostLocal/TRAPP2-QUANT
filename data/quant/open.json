@@ -17,6 +17,7 @@
   ],
   "sector_reversion": [
    "AAPL",
+   "CALY",
    "CBL",
    "CMCSA",
    "CRTO",
@@ -27,6 +28,7 @@
    "FE",
    "FHN",
    "HAYW",
+   "HRL",
    "ING",
    "JAN",
    "MRP",
@@ -40,6 +42,7 @@
    "RKT",
    "RXO",
    "RYN",
+   "S",
    "SLM",
    "SOFI",
    "SONY",
@@ -164,23 +167,23 @@
   ]
  },
  "lastExit": {
-  "etf_arb|XLE": 1798476480.362742,
+  "etf_arb|XLE": 1798478220.295947,
   "etf_arb|XLU": 1798468860.4060428,
   "sector_reversion|AAPL": 1798468867.4795995,
   "etf_arb|XLB": 1798468920.567803,
   "etf_arb|XLRE": 1798477440.1941164,
   "sector_reversion|PFE": 1798468980.7282197,
-  "etf_arb|XLF": 1798476540.5492764,
+  "etf_arb|XLF": 1798477740.8347266,
   "etf_arb|XLI": 1798469040.9000013,
   "etf_arb|XLY": 1798477440.1941164,
   "sector_reversion|FE": 1798469066.0060768,
-  "etf_arb|XLP": 1798476660.005703,
+  "etf_arb|XLP": 1798477740.8347266,
   "etf_arb|XLV": 1798477440.1941164,
   "event_reversal|HSBC": 1798469107.1930869,
-  "etf_arb|XLC": 1798476840.5773966,
+  "etf_arb|XLC": 1798478040.9930809,
   "sector_reversion|T": 1798469160.2941802,
   "sector_reversion|RKT": 1798469173.4335487,
-  "etf_arb|XLK": 1798476780.380532,
+  "etf_arb|XLK": 1798477800.017786,
   "sector_reversion|STM": 1798469287.8854845,
   "sector_reversion|RIVN": 1798469297.9029655,
   "sector_reversion|VZ": 1798469340.9894629,
@@ -228,7 +231,7 @@
   "opening_range|SPXS": 1798472801.9464226,
   "opening_range|SLV": 1798472848.1781156,
   "opening_range|SCHW": 1798472889.4005387,
-  "sector_reversion|SLM": 1798472899.4178379,
+  "sector_reversion|SLM": 1798478340.6967306,
   "sector_reversion|DXC": 1798473300.8702888,
   "opening_range|AMZN": 1798473328.8593519,
   "sector_reversion|EQT": 1798473480.4529943,
@@ -258,7 +261,9 @@
   "sector_reversion|CTRI": 1798475636.1623514,
   "sector_reversion|RYN": 1798476300.9065487,
   "opening_range|FNDA": 1798476346.9360073,
-  "sector_reversion|NLY": 1798476540.5492764
+  "sector_reversion|NLY": 1798476540.5492764,
+  "sector_reversion|CALY": 1798477800.017786,
+  "sector_reversion|S": 1798478280.494885
  },
  "positions": [
   {
@@ -2488,6 +2493,44 @@
      "spxBps": -56.0,
      "mktNow": "sell-off",
      "gammaNow": "pos"
+    }
+   }
+  },
+  {
+   "id": "2026-12-28-sec-2d4e51a2",
+   "strategy": "sector_reversion",
+   "symbol": "HRL",
+   "side": "short",
+   "qty": 264,
+   "entry_px": 18.928107,
+   "entry_mid": 18.935000000000002,
+   "entry_spread_bps": 5.2812252442574925,
+   "entry_ts": 1798478340.6967306,
+   "stop_bps": 23.93,
+   "target_bps": 19.16,
+   "max_hold_min": 30,
+   "mode": "shadow",
+   "reason": "residual z +2.67 vs XLP (beta 0.34)",
+   "meta": {
+    "etf": "XLP",
+    "z": 2.669,
+    "variant": "default",
+    "tags": {
+     "liq": "mid",
+     "tod": "mid",
+     "side": "short",
+     "sector": "XLP",
+     "kind": "stock",
+     "quad": "Q2",
+     "quadNow": "Q4",
+     "mkt": "calm",
+     "mktRun": 2,
+     "spx": "flat",
+     "spxBps": -37.7,
+     "mktNow": "sell-off",
+     "gammaNow": "pos",
+     "mgmt": "steady",
+     "mgmtScore": 64
     }
    }
   }
