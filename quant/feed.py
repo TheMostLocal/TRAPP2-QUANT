@@ -38,11 +38,53 @@ def ts_of(s):
 
 
 class AlpacaStream:
-    def __init__(self, book, symbols, feed, key, secret, url=None):
+    def __init__(self, book, symbols, feed, key, secret, url=None, channels=None):
         self.book, self.symbols, self.feed = book, list(symbols), feed
         self.key, self.secret = key, secret
         self.url = url or f"wss://stream.data.alpaca.markets/v2/{feed}"
         self.connected, self.last_msg, self.msgs, self.errors = False, 0.0, 0, []
+        # z328 (Opus; ⏰ 130 (dd)): Alpaca's free plan counts a symbol once per channel - 30 symbols in quotes AND trades are
+        # 60 and were refused at every start of 12-28 ('405 symbol limit exceeded'), so the book ran on the poller alone.
+        # channels = the plan's budget (None: no cap, the paid sip feed); a 405 halves what is asked, kept for reconnects.
+        self.channels, self.cap, self.live = channels, None, []
+
+    def batch(self):
+        """z328: the symbols to ask for - the most important first, two channels each (quotes + trades)."""
+        n = len(self.symbols)
+        if self.channels:
+            n = min(n, max(1, int(self.channels) // 2))
+        if self.cap:
+            n = min(n, self.cap)
+        return self.symbols[:n]
+
+    async def subscribe(self, ws):
+        """z328: subscribe, and read Alpaca's answer: its 'subscription' message, or an error. A 405 (over the plan's
+        limit) halves the request on the same connection; anything else raises (the caller reconnects)."""
+        want = self.batch()
+        while True:
+            syms = [s.replace("-", ".") for s in want]
+            await ws.send(json.dumps({"action": "subscribe", "quotes": syms, "trades": syms}))
+            code = None
+            while code is None:
+                raw = await asyncio.wait_for(ws.recv(), timeout=15)
+                msgs = json.loads(raw)
+                for m in msgs if isinstance(msgs, list) else [msgs]:
+                    if m.get("T") == "subscription":
+                        code = "ok"
+                    elif m.get("T") == "error":
+                        code = m.get("code")
+                        self.errors.append(f"{m.get('code')} {m.get('msg')}")
+                        print(f"[feed] alpaca stream error {m.get('code')}: {m.get('msg')} (asked for {len(want)} symbols x 2 channels)", flush=True)
+                if code is None:
+                    self.handle(raw)
+            if code == "ok":
+                self.live = list(want)
+                return want
+            if code == 405 and len(want) > 1:
+                self.cap = max(1, len(want) // 2)
+                want = want[:self.cap]
+                continue
+            raise RuntimeError(f"subscribe refused ({code})")
 
     def handle(self, raw):
         for m in json.loads(raw):
@@ -68,10 +110,10 @@ class AlpacaStream:
                     ok = json.loads(await ws.recv())
                     if not any(x.get("msg") == "authenticated" for x in ok):
                         raise RuntimeError(f"auth failed: {ok}")
-                    syms = [s.replace("-", ".") for s in self.symbols]
-                    await ws.send(json.dumps({"action": "subscribe", "quotes": syms, "trades": syms}))
+                    got = await self.subscribe(ws)
                     self.connected, backoff = True, 1
-                    print(f"[feed] alpaca {self.feed} stream: {len(syms)} symbols", flush=True)
+                    print(f"[feed] alpaca {self.feed} stream: {len(got)} symbols (quotes + trades)"
+                          + (f" - the other {len(self.symbols) - len(got)} are polled" if len(got) < len(self.symbols) else ""), flush=True)
                     while not stop.is_set():
                         try:
                             raw = await asyncio.wait_for(ws.recv(), timeout=5)
@@ -79,11 +121,15 @@ class AlpacaStream:
                             continue
                         self.handle(raw)
             except Exception as e:
-                self.connected = False
+                self.connected, self.live = False, []
+                if "406" in str(e):
+                    # z328: after a dropped connection Alpaca counts the dead one for about a minute (12-28 15:27 ET: five
+                    # refusals in 65 s) - the free plan allows one; wait it out instead of knocking every few seconds
+                    backoff = max(backoff, 20)
                 print(f"[feed] alpaca stream down ({type(e).__name__}: {str(e)[:120]}) - retry in {backoff}s", flush=True)
                 await asyncio.sleep(backoff)
                 backoff = min(60, backoff * 2)
-        self.connected = False
+        self.connected, self.live = False, []
 
 
 class SnapshotPoller:
@@ -194,7 +240,8 @@ class FeedManager:
     def __init__(self, book, symbols, stream_symbols, cfg):
         key, secret = os.environ.get("ALPACA_KEY_ID", "").strip(), os.environ.get("ALPACA_SECRET_KEY", "").strip()
         self.cfg = cfg
-        self.stream = AlpacaStream(book, stream_symbols, cfg.feed, key, secret) if key and secret else None
+        chans = None if cfg.feed == "sip" else getattr(cfg, "stream_channels", 30)      # z328: the free plan's channel budget
+        self.stream = AlpacaStream(book, stream_symbols, cfg.feed, key, secret, channels=chans) if key and secret else None
         rest = [s for s in symbols if s not in set(stream_symbols)] if self.stream else list(symbols)
         self.poller = SnapshotPoller(book, rest, cfg.feed, key, secret, cfg.poll_seconds) if key and secret else None
         tok = os.environ.get("FINNHUB_KEY", "").strip()
@@ -211,7 +258,8 @@ class FeedManager:
         while not stop.is_set():
             if self.stream and self.poller:
                 down = not self.stream.connected or time.time() - self.stream.last_msg > 10
-                self.poller.extra = self.stream_symbols if down else []
+                live = set() if down else set(self.stream.live)          # z328: names the stream didn't take are polled
+                self.poller.extra = [s for s in self.stream_symbols if s not in live]
             try:
                 await asyncio.wait_for(stop.wait(), timeout=5)
             except asyncio.TimeoutError:

@@ -106,7 +106,9 @@ def main():
     watch = watch_symbols(uni, CFG.min_dollar_volume)          # z178: what can trade, plus the reference ETFs
     stream = watch if CFG.feed == "sip" else uni["stream"][:CFG.stream_limit]
     # z178: keep the poll under ~170 requests a minute (Alpaca's free limit is 200): 200 symbols a request
-    n_req = -(-max(0, len(watch) - len(stream)) // 200)
+    # z328: on the free plan the stream takes stream_channels // 2 of these (quotes + trades); the poller has the rest
+    n_alp = len(stream) if CFG.feed == "sip" else min(len(stream), max(1, CFG.stream_channels // 2))
+    n_req = -(-max(0, len(watch) - n_alp) // 200)
     poll_every = max(CFG.poll_seconds, -(-n_req * 60 // 170)) if n_req else CFG.poll_seconds
     from dataclasses import replace as _dc_replace
     feeds = FeedManager(eng.book, watch, stream, _dc_replace(CFG, poll_seconds=poll_every))
@@ -114,7 +116,7 @@ def main():
           f"poll every {poll_every} s ({n_req} requests)", flush=True)
     live = [n for n in CFG.strategies if eng.live_for(n)]
     from .config import FEED_FROM
-    print(f"[run] {len(uni['symbols'])} symbols ({len(stream)} streamed, feed {CFG.feed} from {FEED_FROM}) · live: {', '.join(live) or 'none'} · "
+    print(f"[run] {len(uni['symbols'])} symbols ({n_alp} streamed by Alpaca{f' of {len(stream)}' if n_alp < len(stream) else ''}, feed {CFG.feed} from {FEED_FROM}) · live: {', '.join(live) or 'none'} · "
           f"shadow: {', '.join(n for n in CFG.strategies if n not in live) or 'none'} · execution {CFG.execution}"
           f" · Supabase {'on' if os.environ.get('SUPABASE_URL') and os.environ.get('SUPABASE_SERVICE_ROLE') else 'OFF (GitHub only)'}", flush=True)
     left = budget - (time.time() - t0)
