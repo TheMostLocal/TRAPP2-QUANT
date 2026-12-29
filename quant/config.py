@@ -44,6 +44,8 @@ class Config:
     # ---- market data -----------------------------------------------------------------------------
     feed: str = FEED                                                # "sip" = Alpaca Algo Trader Plus (all exchanges, real time) - z274: see feed_setting
     stream_limit: int = int(_f("QUANT_STREAM_LIMIT", 30))           # free plan: 30 streamed symbols; sip: raise to the universe
+    stream_channels: int = int(_f("QUANT_STREAM_CHANNELS", 30))     # z328: Alpaca's free plan - 30 subscriptions in all, a symbol in
+                                                                    # quotes and trades counts twice (so 15 streamed); sip: not used
     poll_seconds: float = _f("QUANT_POLL_SECONDS", 4)               # REST snapshots for everything not streamed
     stale_seconds: float = _f("QUANT_STALE_SECONDS", 30)            # a symbol older than this is not traded
     # ---- the book --------------------------------------------------------------------------------
