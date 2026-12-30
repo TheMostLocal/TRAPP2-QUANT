@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-30T14:35:05+00:00",
+ "asOf": "2026-12-30T14:50:07+00:00",
  "benchmarkWinRate": 0.5075,
  "live": {
   "n": 14,
@@ -25,26 +25,26 @@
   "diagnosis": "no signal"
  },
  "shadow": {
-  "n": 19489,
-  "wins": 5184,
-  "losses": 14139,
-  "winRate": 0.2683,
+  "n": 19500,
+  "wins": 5186,
+  "losses": 14148,
+  "winRate": 0.2682,
   "winRateCI95": [
-   0.2621,
-   0.2746
+   0.262,
+   0.2745
   ],
   "pBeatsBenchmark": 1.0,
   "benchmark": 0.5075,
-  "expectancyBps": -18.741,
-  "sdBps": 108.559,
+  "expectancyBps": -18.731,
+  "sdBps": 108.529,
   "tStat": -24.1,
-  "avgWinBps": 25.8,
-  "avgLossBps": -35.29,
+  "avgWinBps": 25.79,
+  "avgLossBps": -35.27,
   "profitFactor": 0.268,
   "sharpePerTrade": -0.1726,
-  "signalBps": -1.615,
+  "signalBps": -1.613,
   "signalT": -2.99,
-  "costBps": 17.126,
+  "costBps": 17.119,
   "diagnosis": "no signal"
  },
  "byStrategy": {
@@ -53,25 +53,25 @@
     "n": 0
    },
    "shadow": {
-    "n": 11201,
-    "wins": 2218,
-    "losses": 8821,
+    "n": 11212,
+    "wins": 2220,
+    "losses": 8830,
     "winRate": 0.2009,
     "winRateCI95": [
-     0.1936,
+     0.1935,
      0.2085
     ],
     "pBeatsBenchmark": 1.0,
     "benchmark": 0.5075,
-    "expectancyBps": -4.023,
-    "sdBps": 7.065,
-    "tStat": -60.27,
+    "expectancyBps": -4.021,
+    "sdBps": 7.064,
+    "tStat": -60.28,
     "avgWinBps": 5.54,
     "avgLossBps": -6.5,
     "profitFactor": 0.214,
-    "sharpePerTrade": -0.5694,
-    "signalBps": 0.008,
-    "signalT": 0.11,
+    "sharpePerTrade": -0.5693,
+    "signalBps": 0.009,
+    "signalT": 0.14,
     "costBps": 4.031,
     "diagnosis": "no signal"
    }
@@ -182,10 +182,6 @@
   }
  },
  "byDay": {
-  "2026-11-16": {
-   "n": 0,
-   "pnl": 0
-  },
   "2026-11-17": {
    "n": 0,
    "pnl": 0
@@ -303,9 +299,13 @@
   "2026-12-29": {
    "n": 0,
    "pnl": 0
+  },
+  "2026-12-30": {
+   "n": 0,
+   "pnl": 0
   }
  },
- "trades": 19503,
+ "trades": 19514,
  "curve": [
   [
    "2026-11-02T14:49",
@@ -7736,6 +7736,11 @@
    "2026-12-29T20:55",
    -58.49,
    -179190.55
+  ],
+  [
+   "2026-12-30T14:49",
+   -58.49,
+   -179202.09
   ]
  ],
  "byMarket": {
@@ -7767,26 +7772,26 @@
    },
    "pressure": {
     "shadow": {
-     "n": 470,
-     "wins": 111,
-     "losses": 357,
-     "winRate": 0.2372,
+     "n": 481,
+     "wins": 113,
+     "losses": 366,
+     "winRate": 0.2359,
      "winRateCI95": [
-      0.2009,
-      0.2778
+      0.2001,
+      0.2759
      ],
      "pBeatsBenchmark": 1.0,
      "benchmark": 0.5075,
-     "expectancyBps": -25.918,
-     "sdBps": 168.804,
+     "expectancyBps": -25.373,
+     "sdBps": 166.898,
      "tStat": -3.33,
-     "avgWinBps": 33.87,
-     "avgLossBps": -44.65,
+     "avgWinBps": 33.38,
+     "avgLossBps": -43.65,
      "profitFactor": 0.236,
-     "sharpePerTrade": -0.1535,
-     "signalBps": -0.031,
-     "signalT": -0.01,
-     "costBps": 25.887,
+     "sharpePerTrade": -0.152,
+     "signalBps": 0.015,
+     "signalT": 0.0,
+     "costBps": 25.389,
      "diagnosis": "no signal"
     }
    },
@@ -7844,26 +7849,26 @@
    },
    "flat": {
     "shadow": {
-     "n": 7023,
-     "wins": 1897,
-     "losses": 5077,
-     "winRate": 0.272,
+     "n": 7034,
+     "wins": 1899,
+     "losses": 5086,
+     "winRate": 0.2719,
      "winRateCI95": [
-      0.2617,
-      0.2826
+      0.2616,
+      0.2824
      ],
      "pBeatsBenchmark": 1.0,
      "benchmark": 0.5075,
-     "expectancyBps": -25.675,
-     "sdBps": 125.113,
+     "expectancyBps": -25.638,
+     "sdBps": 125.019,
      "tStat": -17.2,
-     "avgWinBps": 29.91,
-     "avgLossBps": -46.69,
+     "avgWinBps": 29.88,
+     "avgLossBps": -46.62,
      "profitFactor": 0.239,
-     "sharpePerTrade": -0.2052,
-     "signalBps": -2.761,
+     "sharpePerTrade": -0.2051,
+     "signalBps": -2.754,
      "signalT": -2.54,
-     "costBps": 22.913,
+     "costBps": 22.884,
      "diagnosis": "no signal"
     }
    },
@@ -7896,7 +7901,7 @@
  },
  "byKind": {
   "etf_arb": {
-   "fund": 11201
+   "fund": 11212
   },
   "sector_reversion": {
    "stock": 5207
