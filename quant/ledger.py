@@ -20,6 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "quant"
 
 
+def _sb_auth(key):
+    """z345 (STATUS ⏰ 168 (a)): Supabase's new keys (sb_secret_... / sb_publishable_...) are not JWTs and go on the `apikey`
+    header only. A legacy JWT key also goes on `Authorization: Bearer`, exactly as before - today's requests don't change,
+    and a new key works the day it is swapped into the secret."""
+    h = {"apikey": key}
+    if isinstance(key, str) and key.startswith("eyJ") and key.count(".") == 2:
+        h["Authorization"] = f"Bearer {key}"
+    return h
+
+
 class Ledger:
     def __init__(self, cfg, day, data_dir=None):
         self.cfg, self.day = cfg, day
@@ -147,7 +157,7 @@ class Ledger:
 
         def post(table, rows, conflict):
             req = urllib.request.Request(f"{url}/rest/v1/{table}?on_conflict={conflict}", method="POST", data=json.dumps(rows).encode(),
-                                         headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                         headers={**_sb_auth(key), "Content-Type": "application/json",
                                                   "Prefer": "resolution=merge-duplicates,return=minimal"})
             with urllib.request.urlopen(req, timeout=30):
                 pass
