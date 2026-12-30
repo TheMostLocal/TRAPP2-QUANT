@@ -114,7 +114,7 @@ class AverageDollarVolume(unittest.TestCase):
                                  {"ticker": "BBB", "price": "20", "volume": "50000", "sector": "Energy"},          # $1.0M today
                                  {"ticker": "CCC", "price": "10", "volume": "1000", "sector": "Energy"},           # not in the file
                                  {"ticker": "EEE", "price": "30", "volume": "10000", "sector": "Energy"}],         # flagged px:
-                      "TRAPP2-1": [], "TRAPP2-2": [], "TRAPP2-3": [], "TRAPP2-4": []}
+                      "TRAPP2-1": [], "TRAPP2-2": [], "TRAPP2-3": [], "TRAPP2-4": [], "TRAPP2-5": [], "TRAPP2-6": []}
         self.at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")      # a fresh file, whenever the test runs
 
         def get(url, timeout=60):
@@ -138,6 +138,20 @@ class AverageDollarVolume(unittest.TestCase):
         w = U.watch_symbols(d, 5e6)
         self.assertIn("BBB", w)
         self.assertNotIn("AAA", w)
+
+    def test_two_new_books_empty_then_filled(self):
+        """z377: TRAPP2-5 and TRAPP2-6 answer 404 until they are filled - skipped, nothing else changes; then a stock that
+        moved out of TRAPP2-4 is read from its new book."""
+        self.assertEqual(U.BOOKS[-2:], ("TRAPP2-5", "TRAPP2-6"))
+        moved = {"ticker": "MOVD", "price": "40", "volume": "200000", "sector": "Industrials"}
+        self.books["TRAPP2-4"] = [moved]
+        filled = self.books.pop("TRAPP2-5"), self.books.pop("TRAPP2-6")            # reading either raises, as a 404 does
+        before = U.build(n_stream=10, momentum_min_dv=2e7)
+        self.books["TRAPP2-4"], (self.books["TRAPP2-5"], self.books["TRAPP2-6"]) = [], filled
+        self.books["TRAPP2-5"] = [moved]
+        after = U.build(n_stream=10, momentum_min_dv=2e7)
+        self.assertIn("MOVD", before["symbols"])
+        self.assertEqual({k: v for k, v in before.items() if k != "asOf"}, {k: v for k, v in after.items() if k != "asOf"})
 
     def test_old_or_missing_file_falls_back(self):
         self.at = "2026-11-01T03:00:00Z"
