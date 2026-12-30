@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "quant" / "universe.json"
 RAW = "https://raw.githubusercontent.com/TheMostLocal"
-BOOKS = ("TRAPP2", "TRAPP2-1", "TRAPP2-2", "TRAPP2-3", "TRAPP2-4")   # z178: + TRAPP2-4 (~1,600 NYSE equities)
+BOOKS = ("TRAPP2", "TRAPP2-1", "TRAPP2-2", "TRAPP2-3", "TRAPP2-4", "TRAPP2-5", "TRAPP2-6")   # z178: + TRAPP2-4 (~1,600 NYSE equities); z377: split over -4, -5 and -6
 SECTOR_ETF = {"technology": "XLK", "information technology": "XLK", "communication services": "XLC", "consumer cyclical": "XLY",
               "consumer discretionary": "XLY", "consumer defensive": "XLP", "consumer staples": "XLP", "energy": "XLE",
               "financial services": "XLF", "financials": "XLF", "financial": "XLF", "healthcare": "XLV", "health care": "XLV",
