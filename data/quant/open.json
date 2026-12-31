@@ -43,6 +43,7 @@
    "FIG",
    "FIS",
    "FTV",
+   "GDDY",
    "GFI",
    "GFL",
    "HDB",
@@ -204,20 +205,20 @@
   ]
  },
  "lastExit": {
-  "etf_arb|XLE": 1798741380.4098408,
-  "etf_arb|XLU": 1798741920.1748374,
+  "etf_arb|XLE": 1798742880.40116,
+  "etf_arb|XLU": 1798743000.8329391,
   "sector_reversion|ZTO": 1798733760.81234,
-  "etf_arb|XLB": 1798741800.7230182,
-  "etf_arb|XLC": 1798742280.5217056,
-  "etf_arb|XLY": 1798741680.292799,
+  "etf_arb|XLB": 1798742820.1872635,
+  "etf_arb|XLC": 1798743300.9913216,
+  "etf_arb|XLY": 1798742940.6158473,
   "sector_reversion|HSBC": 1798728126.087686,
   "sector_reversion|HMY": 1798729920.4651432,
-  "etf_arb|XLF": 1798742040.59682,
+  "etf_arb|XLF": 1798743060.1638153,
   "sector_reversion|RF": 1798728240.3737905,
   "sector_reversion|VFC": 1798728240.3737905,
   "sector_reversion|CCL": 1798728240.3737905,
-  "etf_arb|XLP": 1798741740.5092108,
-  "etf_arb|XLV": 1798741620.0766568,
+  "etf_arb|XLP": 1798743000.8329391,
+  "etf_arb|XLV": 1798742940.6158473,
   "sector_reversion|RKT": 1798728300.5670152,
   "sector_reversion|HTGC": 1798728300.5670152,
   "sector_reversion|TFC": 1798728300.5670152,
@@ -226,11 +227,11 @@
   "sector_reversion|OXY": 1798728415.2594674,
   "sector_reversion|BSX": 1798738380.7397854,
   "sector_reversion|AGI": 1798728417.2636304,
-  "etf_arb|XLRE": 1798742460.01423,
+  "etf_arb|XLRE": 1798743480.5684075,
   "sector_reversion|CAG": 1798728480.5443187,
   "etf_arb|XLI": 1798742160.1022606,
   "sector_reversion|GFI": 1798728540.8145397,
-  "etf_arb|XLK": 1798742340.7309442,
+  "etf_arb|XLK": 1798743480.5684075,
   "sector_reversion|PFE": 1798728568.0231907,
   "sector_reversion|BABA": 1798728695.7512276,
   "sector_reversion|NU": 1798728801.2559822,
@@ -341,7 +342,10 @@
   "sector_reversion|LVS": 1798741800.7230182,
   "sector_reversion|DOCS": 1798742280.5217056,
   "sector_reversion|CMG": 1798742640.6378677,
-  "sector_reversion|TAC": 1798742700.8506749
+  "sector_reversion|TAC": 1798742700.8506749,
+  "sector_reversion|JBS": 1798742880.40116,
+  "sector_reversion|GDDY": 1798743177.5723996,
+  "opening_range|ET": 1798743597.987319
  },
  "positions": [
   {
@@ -2150,41 +2154,6 @@
    }
   },
   {
-   "id": "2026-12-31-ope-f5b33a81",
-   "strategy": "opening_range",
-   "symbol": "ET",
-   "side": "short",
-   "qty": 257,
-   "entry_px": 19.448055,
-   "entry_mid": 19.455,
-   "entry_spread_bps": 5.140066820869475,
-   "entry_ts": 1798733460.048506,
-   "stop_bps": 25.7,
-   "target_bps": 51.4,
-   "max_hold_min": 284,
-   "mode": "shadow",
-   "reason": "broke the 15-minute opening range 19.47-19.54 (36 bps wide)",
-   "meta": {
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLE",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q1",
-     "mkt": "selloff",
-     "mktRun": -3,
-     "spx": "dn",
-     "spxBps": -99.6,
-     "mktNow": "sell-off",
-     "mgmt": "steady",
-     "mgmtScore": 64
-    }
-   }
-  },
-  {
    "id": "2026-12-31-ope-2f1e9a61",
    "strategy": "opening_range",
    "symbol": "XRT",
@@ -2214,43 +2183,6 @@
      "spx": "dn",
      "spxBps": -117.3,
      "mktNow": "sell-off"
-    }
-   }
-  },
-  {
-   "id": "2026-12-31-sec-34de16c6",
-   "strategy": "sector_reversion",
-   "symbol": "JBS",
-   "side": "short",
-   "qty": 347,
-   "entry_px": 14.368563,
-   "entry_mid": 14.375,
-   "entry_spread_bps": 6.956521739131523,
-   "entry_ts": 1798742460.01423,
-   "stop_bps": 35.54,
-   "target_bps": 28.36,
-   "max_hold_min": 30,
-   "mode": "shadow",
-   "reason": "residual z +2.66 vs XLP (beta 0.30)",
-   "meta": {
-    "etf": "XLP",
-    "z": 2.66,
-    "variant": "default",
-    "tags": {
-     "liq": "mid",
-     "tod": "mid",
-     "side": "short",
-     "sector": "XLP",
-     "kind": "stock",
-     "quad": "Q2",
-     "quadNow": "Q1",
-     "mkt": "selloff",
-     "mktRun": -3,
-     "spx": "dn",
-     "spxBps": -113.0,
-     "mktNow": "sell-off",
-     "mgmt": "steady",
-     "mgmtScore": 74
     }
    }
   }
