@@ -1,16 +1,16 @@
 {
- "asOf": "2026-12-31T04:55:44+00:00",
+ "asOf": "2027-01-01T00:22:03+00:00",
  "labVersion": 2,
  "inference": "session-clustered (CR1 standard error, Student t with sessions - 1 df); BH false-discovery control on those p-values",
  "sessions": {
   "train": [
-   "2026-10-05",
-   "2026-11-30",
+   "2026-10-06",
+   "2026-12-01",
    40
   ],
   "test": [
-   "2026-12-01",
-   "2026-12-29",
+   "2026-12-02",
+   "2026-12-30",
    20
   ]
  },
@@ -29,8 +29,8 @@
  },
  "quadSessions": {
   "train": {
-   "Q1": 9,
-   "Q2": 31
+   "Q1": 8,
+   "Q2": 32
   },
   "test": {
    "Q2": 20
@@ -38,9 +38,9 @@
  },
  "mktSessions": {
   "train": {
-   "pressure": 14,
    "calm": 14,
-   "selloff": 12
+   "selloff": 13,
+   "pressure": 13
   },
   "test": {
    "selloff": 18,
@@ -60,39 +60,126 @@
    "report": [
     {
      "strategy": "sector_reversion",
-     "segment": "tod:open|sector:XLP",
-     "variant": "sr:max_hold=30-vol_spike_max=3.0-z_in=2.0",
+     "segment": "tod:open|mkt:selloff",
+     "variant": "sr:max_hold=15-vol_spike_max=None-z_in=2.5",
      "train": {
-      "n": 109,
-      "meanBps": 6.9,
-      "t": 1.1,
-      "sessions": 38,
-      "tCl": 1.14,
-      "df": 37,
-      "nEff": 109,
-      "posSessions": 20,
-      "dropBestBps": 3.979
+      "n": 157,
+      "meanBps": 7.262,
+      "t": 1.05,
+      "sessions": 13,
+      "tCl": 1.69,
+      "df": 12,
+      "nEff": 157,
+      "posSessions": 9,
+      "dropBestBps": 6.245
      },
      "test": {
-      "n": 51,
-      "meanBps": -0.927,
-      "t": -0.06,
+      "n": 217,
+      "meanBps": -1.912,
+      "t": -0.31,
       "sessions": 18,
-      "tCl": -0.06,
+      "tCl": -0.3,
       "df": 17,
-      "nEff": 46,
-      "posSessions": 10,
-      "dropBestBps": -7.401
+      "nEff": 200,
+      "posSessions": 9,
+      "dropBestBps": -4.955
      },
-     "p": 0.52224,
-     "pTrade": 0.5238,
+     "p": 0.61586,
+     "pTrade": 0.62245,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": "selloff",
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-1.9 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: selloff on 18 of 20 test sessions"
+     ],
+     "params": {
+      "z_in": 2.5,
+      "max_hold": 15,
+      "vol_spike_max": null
+     }
+    },
+    {
+     "strategy": "sector_reversion",
+     "segment": "tod:open|sector:XLV",
+     "variant": "sr:max_hold=15-vol_spike_max=3.0-z_in=2.0",
+     "train": {
+      "n": 152,
+      "meanBps": 7.054,
+      "t": 1.2,
+      "sessions": 37,
+      "tCl": 1.27,
+      "df": 36,
+      "nEff": 152,
+      "posSessions": 21,
+      "dropBestBps": 3.079
+     },
+     "test": {
+      "n": 75,
+      "meanBps": -10.179,
+      "t": -1.31,
+      "sessions": 19,
+      "tCl": -1.46,
+      "df": 18,
+      "nEff": 75,
+      "posSessions": 8,
+      "dropBestBps": -12.57
+     },
+     "p": 0.91877,
+     "pTrade": 0.90414,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-0.9 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-10.2 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "z_in": 2.0,
+      "max_hold": 15,
+      "vol_spike_max": 3.0
+     }
+    },
+    {
+     "strategy": "sector_reversion",
+     "segment": "tod:open|sector:XLP",
+     "variant": "sr:max_hold=30-vol_spike_max=3.0-z_in=2.0",
+     "train": {
+      "n": 108,
+      "meanBps": 6.272,
+      "t": 1.0,
+      "sessions": 38,
+      "tCl": 1.02,
+      "df": 37,
+      "nEff": 108,
+      "posSessions": 19,
+      "dropBestBps": 3.299
+     },
+     "test": {
+      "n": 52,
+      "meanBps": -3.495,
+      "t": -0.23,
+      "sessions": 18,
+      "tCl": -0.22,
+      "df": 17,
+      "nEff": 47,
+      "posSessions": 9,
+      "dropBestBps": -10.048
+     },
+     "p": 0.58439,
+     "pTrade": 0.59013,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-3.5 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -102,438 +189,438 @@
      }
     }
    ],
-   "tested": 1,
+   "tested": 3,
    "overall": {
     "sr:max_hold=15-vol_spike_max=None-z_in=2.0": {
      "train": {
-      "n": 125487,
-      "meanBps": -6.344,
-      "t": -55.23,
+      "n": 132730,
+      "meanBps": -6.381,
+      "t": -56.99,
       "sessions": 40,
-      "tCl": -22.8,
+      "tCl": -22.49,
       "df": 39,
-      "nEff": 21378,
+      "nEff": 20677,
       "posSessions": 0,
-      "dropBestBps": -6.445
+      "dropBestBps": -6.484
      },
      "test": {
-      "n": 60733,
-      "meanBps": -6.339,
-      "t": -31.16,
+      "n": 62608,
+      "meanBps": -6.103,
+      "t": -33.81,
       "sessions": 20,
-      "tCl": -18.88,
+      "tCl": -17.61,
       "df": 19,
-      "nEff": 22296,
+      "nEff": 16989,
       "posSessions": 0,
-      "dropBestBps": -6.436
+      "dropBestBps": -6.194
      }
     },
     "sr:max_hold=15-vol_spike_max=3.0-z_in=2.0": {
      "train": {
-      "n": 111923,
-      "meanBps": -6.195,
-      "t": -54.98,
+      "n": 118682,
+      "meanBps": -6.232,
+      "t": -56.14,
       "sessions": 40,
-      "tCl": -21.78,
+      "tCl": -21.45,
       "df": 39,
-      "nEff": 17566,
+      "nEff": 17322,
       "posSessions": 0,
-      "dropBestBps": -6.296
+      "dropBestBps": -6.333
      },
      "test": {
-      "n": 53890,
-      "meanBps": -6.032,
-      "t": -32.48,
+      "n": 55607,
+      "meanBps": -5.89,
+      "t": -32.4,
       "sessions": 20,
-      "tCl": -18.76,
+      "tCl": -17.53,
       "df": 19,
-      "nEff": 17973,
+      "nEff": 16286,
       "posSessions": 0,
-      "dropBestBps": -6.131
+      "dropBestBps": -5.989
      }
     },
     "sr:max_hold=30-vol_spike_max=None-z_in=2.0": {
      "train": {
-      "n": 125487,
-      "meanBps": -6.308,
-      "t": -54.79,
+      "n": 132730,
+      "meanBps": -6.344,
+      "t": -56.51,
       "sessions": 40,
-      "tCl": -22.5,
+      "tCl": -22.18,
       "df": 39,
-      "nEff": 21156,
+      "nEff": 20453,
       "posSessions": 0,
-      "dropBestBps": -6.411
+      "dropBestBps": -6.449
      },
      "test": {
-      "n": 60733,
-      "meanBps": -6.314,
-      "t": -30.91,
+      "n": 62608,
+      "meanBps": -6.082,
+      "t": -33.53,
       "sessions": 20,
-      "tCl": -19.01,
+      "tCl": -17.8,
       "df": 19,
-      "nEff": 22975,
+      "nEff": 17633,
       "posSessions": 0,
-      "dropBestBps": -6.411
+      "dropBestBps": -6.171
      }
     },
     "sr:max_hold=30-vol_spike_max=3.0-z_in=2.0": {
      "train": {
-      "n": 111923,
-      "meanBps": -6.172,
-      "t": -54.58,
+      "n": 118682,
+      "meanBps": -6.207,
+      "t": -55.71,
       "sessions": 40,
-      "tCl": -21.53,
+      "tCl": -21.18,
       "df": 39,
-      "nEff": 17422,
+      "nEff": 17162,
       "posSessions": 0,
-      "dropBestBps": -6.274
+      "dropBestBps": -6.31
      },
      "test": {
-      "n": 53890,
-      "meanBps": -6.008,
-      "t": -32.17,
+      "n": 55607,
+      "meanBps": -5.87,
+      "t": -32.11,
       "sessions": 20,
-      "tCl": -18.87,
+      "tCl": -17.73,
       "df": 19,
-      "nEff": 18532,
+      "nEff": 16961,
       "posSessions": 0,
-      "dropBestBps": -6.106
+      "dropBestBps": -5.967
      }
     },
     "sr:max_hold=60-vol_spike_max=None-z_in=2.0": {
      "train": {
-      "n": 125487,
-      "meanBps": -6.308,
-      "t": -54.79,
+      "n": 132730,
+      "meanBps": -6.344,
+      "t": -56.51,
       "sessions": 40,
-      "tCl": -22.5,
+      "tCl": -22.18,
       "df": 39,
-      "nEff": 21156,
+      "nEff": 20452,
       "posSessions": 0,
-      "dropBestBps": -6.411
+      "dropBestBps": -6.449
      },
      "test": {
-      "n": 60733,
-      "meanBps": -6.314,
-      "t": -30.91,
+      "n": 62608,
+      "meanBps": -6.082,
+      "t": -33.53,
       "sessions": 20,
-      "tCl": -19.01,
+      "tCl": -17.8,
       "df": 19,
-      "nEff": 22971,
+      "nEff": 17630,
       "posSessions": 0,
-      "dropBestBps": -6.411
+      "dropBestBps": -6.171
      }
     },
     "sr:max_hold=60-vol_spike_max=3.0-z_in=2.0": {
      "train": {
-      "n": 111923,
-      "meanBps": -6.172,
-      "t": -54.58,
+      "n": 118682,
+      "meanBps": -6.207,
+      "t": -55.71,
       "sessions": 40,
-      "tCl": -21.53,
+      "tCl": -21.18,
       "df": 39,
-      "nEff": 17422,
+      "nEff": 17161,
       "posSessions": 0,
-      "dropBestBps": -6.274
+      "dropBestBps": -6.309
      },
      "test": {
-      "n": 53890,
-      "meanBps": -6.008,
-      "t": -32.17,
+      "n": 55607,
+      "meanBps": -5.87,
+      "t": -32.11,
       "sessions": 20,
-      "tCl": -18.86,
+      "tCl": -17.73,
       "df": 19,
-      "nEff": 18529,
+      "nEff": 16958,
       "posSessions": 0,
-      "dropBestBps": -6.106
+      "dropBestBps": -5.967
      }
     },
     "sr:max_hold=15-vol_spike_max=None-z_in=2.5": {
      "train": {
-      "n": 46207,
-      "meanBps": -6.797,
-      "t": -32.81,
+      "n": 48693,
+      "meanBps": -6.886,
+      "t": -33.58,
       "sessions": 40,
-      "tCl": -16.99,
+      "tCl": -16.85,
       "df": 39,
-      "nEff": 12395,
+      "nEff": 12258,
       "posSessions": 1,
-      "dropBestBps": -6.95
+      "dropBestBps": -7.047
      },
      "test": {
-      "n": 22612,
-      "meanBps": -7.548,
-      "t": -18.39,
+      "n": 23209,
+      "meanBps": -7.012,
+      "t": -21.03,
       "sessions": 20,
-      "tCl": -15.74,
+      "tCl": -15.91,
       "df": 19,
-      "nEff": 16562,
+      "nEff": 13272,
       "posSessions": 0,
-      "dropBestBps": -7.695
+      "dropBestBps": -7.153
      }
     },
     "sr:max_hold=15-vol_spike_max=3.0-z_in=2.5": {
      "train": {
-      "n": 38480,
-      "meanBps": -6.53,
-      "t": -31.4,
+      "n": 40656,
+      "meanBps": -6.699,
+      "t": -32.63,
       "sessions": 40,
-      "tCl": -16.0,
+      "tCl": -15.6,
       "df": 39,
-      "nEff": 9986,
+      "nEff": 9292,
       "posSessions": 1,
-      "dropBestBps": -6.676
+      "dropBestBps": -6.854
      },
      "test": {
-      "n": 18740,
-      "meanBps": -6.936,
-      "t": -21.14,
+      "n": 19262,
+      "meanBps": -6.686,
+      "t": -20.61,
       "sessions": 20,
-      "tCl": -12.9,
+      "tCl": -12.89,
       "df": 19,
-      "nEff": 6973,
+      "nEff": 7528,
       "posSessions": 0,
-      "dropBestBps": -7.063
+      "dropBestBps": -6.833
      }
     },
     "sr:max_hold=30-vol_spike_max=None-z_in=2.5": {
      "train": {
-      "n": 46207,
-      "meanBps": -6.798,
-      "t": -32.67,
+      "n": 48693,
+      "meanBps": -6.878,
+      "t": -33.38,
       "sessions": 40,
-      "tCl": -16.9,
+      "tCl": -16.78,
       "df": 39,
-      "nEff": 12363,
+      "nEff": 12308,
       "posSessions": 1,
-      "dropBestBps": -6.953
+      "dropBestBps": -7.04
      },
      "test": {
-      "n": 22612,
-      "meanBps": -7.518,
-      "t": -18.26,
+      "n": 23209,
+      "meanBps": -6.998,
+      "t": -20.9,
       "sessions": 20,
-      "tCl": -16.2,
+      "tCl": -16.31,
       "df": 19,
-      "nEff": 17802,
+      "nEff": 14131,
       "posSessions": 0,
-      "dropBestBps": -7.665
+      "dropBestBps": -7.139
      }
     },
     "sr:max_hold=30-vol_spike_max=3.0-z_in=2.5": {
      "train": {
-      "n": 38480,
-      "meanBps": -6.546,
-      "t": -31.3,
+      "n": 40656,
+      "meanBps": -6.706,
+      "t": -32.47,
       "sessions": 40,
-      "tCl": -15.9,
+      "tCl": -15.55,
       "df": 39,
-      "nEff": 9931,
+      "nEff": 9321,
       "posSessions": 1,
-      "dropBestBps": -6.697
+      "dropBestBps": -6.866
      },
      "test": {
-      "n": 18740,
-      "meanBps": -6.904,
-      "t": -20.93,
+      "n": 19262,
+      "meanBps": -6.664,
+      "t": -20.43,
       "sessions": 20,
-      "tCl": -13.22,
+      "tCl": -13.08,
       "df": 19,
-      "nEff": 7476,
+      "nEff": 7887,
       "posSessions": 0,
-      "dropBestBps": -7.03
+      "dropBestBps": -6.811
      }
     },
     "sr:max_hold=60-vol_spike_max=None-z_in=2.5": {
      "train": {
-      "n": 46207,
-      "meanBps": -6.799,
-      "t": -32.67,
+      "n": 48693,
+      "meanBps": -6.879,
+      "t": -33.39,
       "sessions": 40,
-      "tCl": -16.89,
+      "tCl": -16.78,
       "df": 39,
-      "nEff": 12352,
+      "nEff": 12299,
       "posSessions": 1,
-      "dropBestBps": -6.954
+      "dropBestBps": -7.04
      },
      "test": {
-      "n": 22612,
-      "meanBps": -7.518,
-      "t": -18.26,
+      "n": 23209,
+      "meanBps": -6.998,
+      "t": -20.9,
       "sessions": 20,
-      "tCl": -16.2,
+      "tCl": -16.31,
       "df": 19,
-      "nEff": 17800,
+      "nEff": 14130,
       "posSessions": 0,
-      "dropBestBps": -7.665
+      "dropBestBps": -7.139
      }
     },
     "sr:max_hold=60-vol_spike_max=3.0-z_in=2.5": {
      "train": {
-      "n": 38480,
-      "meanBps": -6.546,
-      "t": -31.3,
+      "n": 40656,
+      "meanBps": -6.706,
+      "t": -32.47,
       "sessions": 40,
-      "tCl": -15.89,
+      "tCl": -15.54,
       "df": 39,
-      "nEff": 9921,
+      "nEff": 9312,
       "posSessions": 1,
-      "dropBestBps": -6.698
+      "dropBestBps": -6.867
      },
      "test": {
-      "n": 18740,
-      "meanBps": -6.904,
-      "t": -20.93,
+      "n": 19262,
+      "meanBps": -6.664,
+      "t": -20.44,
       "sessions": 20,
-      "tCl": -13.22,
+      "tCl": -13.08,
       "df": 19,
-      "nEff": 7475,
+      "nEff": 7886,
       "posSessions": 0,
-      "dropBestBps": -7.031
+      "dropBestBps": -6.811
      }
     },
     "sr:max_hold=15-vol_spike_max=None-z_in=3.0": {
      "train": {
-      "n": 15096,
-      "meanBps": -6.839,
-      "t": -16.42,
+      "n": 15865,
+      "meanBps": -7.097,
+      "t": -17.1,
       "sessions": 40,
-      "tCl": -13.94,
+      "tCl": -13.56,
       "df": 39,
-      "nEff": 10886,
-      "posSessions": 1,
-      "dropBestBps": -7.076
+      "nEff": 9971,
+      "posSessions": 2,
+      "dropBestBps": -7.333
      },
      "test": {
-      "n": 7366,
-      "meanBps": -8.545,
-      "t": -9.67,
+      "n": 7531,
+      "meanBps": -7.742,
+      "t": -10.56,
       "sessions": 20,
-      "tCl": -8.94,
+      "tCl": -9.16,
       "df": 19,
-      "nEff": 6287,
+      "nEff": 5663,
       "posSessions": 0,
-      "dropBestBps": -8.993
+      "dropBestBps": -8.147
      }
     },
     "sr:max_hold=15-vol_spike_max=3.0-z_in=3.0": {
      "train": {
-      "n": 11377,
-      "meanBps": -6.433,
-      "t": -15.23,
+      "n": 11992,
+      "meanBps": -6.638,
+      "t": -15.99,
       "sessions": 40,
-      "tCl": -12.66,
+      "tCl": -12.69,
       "df": 39,
-      "nEff": 7866,
+      "nEff": 7553,
       "posSessions": 1,
-      "dropBestBps": -6.548
+      "dropBestBps": -6.763
      },
      "test": {
-      "n": 5599,
-      "meanBps": -7.071,
-      "t": -10.67,
+      "n": 5729,
+      "meanBps": -7.193,
+      "t": -10.48,
       "sessions": 20,
-      "tCl": -8.52,
+      "tCl": -8.18,
       "df": 19,
-      "nEff": 3572,
+      "nEff": 3493,
       "posSessions": 1,
-      "dropBestBps": -7.565
+      "dropBestBps": -7.677
      }
     },
     "sr:max_hold=30-vol_spike_max=None-z_in=3.0": {
      "train": {
-      "n": 15096,
-      "meanBps": -6.791,
-      "t": -16.26,
+      "n": 15865,
+      "meanBps": -7.03,
+      "t": -16.91,
       "sessions": 40,
-      "tCl": -13.85,
+      "tCl": -13.59,
       "df": 39,
-      "nEff": 10948,
+      "nEff": 10252,
       "posSessions": 2,
-      "dropBestBps": -7.034
+      "dropBestBps": -7.269
      },
      "test": {
-      "n": 7366,
-      "meanBps": -8.542,
-      "t": -9.66,
+      "n": 7531,
+      "meanBps": -7.747,
+      "t": -10.55,
       "sessions": 20,
-      "tCl": -8.98,
+      "tCl": -9.18,
       "df": 19,
-      "nEff": 6365,
+      "nEff": 5695,
       "posSessions": 0,
-      "dropBestBps": -8.991
+      "dropBestBps": -8.155
      }
     },
     "sr:max_hold=30-vol_spike_max=3.0-z_in=3.0": {
      "train": {
-      "n": 11377,
-      "meanBps": -6.37,
-      "t": -15.06,
+      "n": 11992,
+      "meanBps": -6.549,
+      "t": -15.78,
       "sessions": 40,
-      "tCl": -12.55,
+      "tCl": -12.66,
       "df": 39,
-      "nEff": 7902,
+      "nEff": 7720,
       "posSessions": 1,
-      "dropBestBps": -6.488
+      "dropBestBps": -6.674
      },
      "test": {
-      "n": 5599,
-      "meanBps": -7.101,
-      "t": -10.69,
+      "n": 5729,
+      "meanBps": -7.209,
+      "t": -10.48,
       "sessions": 20,
-      "tCl": -8.58,
+      "tCl": -8.24,
       "df": 19,
-      "nEff": 3610,
+      "nEff": 3541,
       "posSessions": 1,
-      "dropBestBps": -7.599
+      "dropBestBps": -7.695
      }
     },
     "sr:max_hold=60-vol_spike_max=None-z_in=3.0": {
      "train": {
-      "n": 15096,
-      "meanBps": -6.791,
-      "t": -16.26,
+      "n": 15865,
+      "meanBps": -7.03,
+      "t": -16.91,
       "sessions": 40,
-      "tCl": -13.85,
+      "tCl": -13.59,
       "df": 39,
-      "nEff": 10946,
+      "nEff": 10250,
       "posSessions": 2,
-      "dropBestBps": -7.034
+      "dropBestBps": -7.27
      },
      "test": {
-      "n": 7366,
-      "meanBps": -8.542,
-      "t": -9.66,
+      "n": 7531,
+      "meanBps": -7.747,
+      "t": -10.55,
       "sessions": 20,
-      "tCl": -8.98,
+      "tCl": -9.18,
       "df": 19,
-      "nEff": 6365,
+      "nEff": 5695,
       "posSessions": 0,
-      "dropBestBps": -8.991
+      "dropBestBps": -8.155
      }
     },
     "sr:max_hold=60-vol_spike_max=3.0-z_in=3.0": {
      "train": {
-      "n": 11377,
-      "meanBps": -6.371,
-      "t": -15.06,
+      "n": 11992,
+      "meanBps": -6.55,
+      "t": -15.78,
       "sessions": 40,
-      "tCl": -12.55,
+      "tCl": -12.66,
       "df": 39,
-      "nEff": 7900,
+      "nEff": 7718,
       "posSessions": 1,
-      "dropBestBps": -6.489
+      "dropBestBps": -6.674
      },
      "test": {
-      "n": 5599,
-      "meanBps": -7.101,
-      "t": -10.69,
+      "n": 5729,
+      "meanBps": -7.209,
+      "t": -10.48,
       "sessions": 20,
-      "tCl": -8.58,
+      "tCl": -8.24,
       "df": 19,
-      "nEff": 3610,
+      "nEff": 3541,
       "posSessions": 1,
-      "dropBestBps": -7.599
+      "dropBestBps": -7.695
      }
     }
    }
@@ -546,290 +633,290 @@
    "overall": {
     "ea:max_hold=5-persist=False-thr_mult=1.5": {
      "train": {
-      "n": 468,
-      "meanBps": -4.224,
-      "t": -7.93,
+      "n": 470,
+      "meanBps": -4.292,
+      "t": -8.25,
       "sessions": 40,
-      "tCl": -7.02,
+      "tCl": -8.08,
       "df": 39,
-      "nEff": 367,
+      "nEff": 450,
       "posSessions": 2,
-      "dropBestBps": -4.326
+      "dropBestBps": -4.391
      },
      "test": {
-      "n": 136,
-      "meanBps": -5.589,
-      "t": -5.33,
-      "sessions": 18,
-      "tCl": -4.52,
-      "df": 17,
-      "nEff": 98,
+      "n": 138,
+      "meanBps": -4.815,
+      "t": -4.64,
+      "sessions": 17,
+      "tCl": -3.99,
+      "df": 16,
+      "nEff": 102,
       "posSessions": 2,
-      "dropBestBps": -6.478
+      "dropBestBps": -5.538
      }
     },
     "ea:max_hold=5-persist=True-thr_mult=1.5": {
      "train": {
-      "n": 218,
-      "meanBps": -5.473,
-      "t": -6.48,
+      "n": 231,
+      "meanBps": -5.554,
+      "t": -6.68,
       "sessions": 40,
-      "tCl": -7.85,
+      "tCl": -7.37,
       "df": 39,
-      "nEff": 218,
-      "posSessions": 6,
-      "dropBestBps": -5.599
+      "nEff": 231,
+      "posSessions": 7,
+      "dropBestBps": -5.738
      },
      "test": {
       "n": 51,
-      "meanBps": -4.987,
-      "t": -2.58,
+      "meanBps": -6.715,
+      "t": -3.34,
       "sessions": 14,
-      "tCl": -1.96,
+      "tCl": -3.06,
       "df": 13,
-      "nEff": 29,
-      "posSessions": 5,
-      "dropBestBps": -5.949
+      "nEff": 43,
+      "posSessions": 4,
+      "dropBestBps": -7.392
      }
     },
     "ea:max_hold=10-persist=False-thr_mult=1.5": {
      "train": {
-      "n": 468,
-      "meanBps": -4.217,
-      "t": -7.91,
+      "n": 470,
+      "meanBps": -4.285,
+      "t": -8.23,
       "sessions": 40,
-      "tCl": -7.06,
+      "tCl": -8.13,
       "df": 39,
-      "nEff": 373,
+      "nEff": 458,
       "posSessions": 2,
-      "dropBestBps": -4.319
+      "dropBestBps": -4.383
      },
      "test": {
-      "n": 136,
-      "meanBps": -5.589,
-      "t": -5.33,
-      "sessions": 18,
-      "tCl": -4.52,
-      "df": 17,
-      "nEff": 98,
+      "n": 138,
+      "meanBps": -4.815,
+      "t": -4.64,
+      "sessions": 17,
+      "tCl": -3.99,
+      "df": 16,
+      "nEff": 102,
       "posSessions": 2,
-      "dropBestBps": -6.478
+      "dropBestBps": -5.538
      }
     },
     "ea:max_hold=10-persist=True-thr_mult=1.5": {
      "train": {
-      "n": 218,
-      "meanBps": -5.473,
-      "t": -6.48,
+      "n": 231,
+      "meanBps": -5.519,
+      "t": -6.64,
       "sessions": 40,
-      "tCl": -7.85,
+      "tCl": -7.37,
       "df": 39,
-      "nEff": 218,
-      "posSessions": 6,
-      "dropBestBps": -5.599
+      "nEff": 231,
+      "posSessions": 7,
+      "dropBestBps": -5.702
      },
      "test": {
       "n": 51,
-      "meanBps": -4.987,
-      "t": -2.58,
+      "meanBps": -6.715,
+      "t": -3.34,
       "sessions": 14,
-      "tCl": -1.96,
+      "tCl": -3.06,
       "df": 13,
-      "nEff": 29,
-      "posSessions": 5,
-      "dropBestBps": -5.949
+      "nEff": 43,
+      "posSessions": 4,
+      "dropBestBps": -7.392
      }
     },
     "ea:max_hold=20-persist=False-thr_mult=1.5": {
      "train": {
-      "n": 468,
-      "meanBps": -4.217,
-      "t": -7.91,
+      "n": 470,
+      "meanBps": -4.285,
+      "t": -8.23,
       "sessions": 40,
-      "tCl": -7.06,
+      "tCl": -8.13,
       "df": 39,
-      "nEff": 373,
+      "nEff": 458,
       "posSessions": 2,
-      "dropBestBps": -4.319
+      "dropBestBps": -4.383
      },
      "test": {
-      "n": 136,
-      "meanBps": -5.589,
-      "t": -5.33,
-      "sessions": 18,
-      "tCl": -4.52,
-      "df": 17,
-      "nEff": 98,
+      "n": 138,
+      "meanBps": -4.815,
+      "t": -4.64,
+      "sessions": 17,
+      "tCl": -3.99,
+      "df": 16,
+      "nEff": 102,
       "posSessions": 2,
-      "dropBestBps": -6.478
+      "dropBestBps": -5.538
      }
     },
     "ea:max_hold=20-persist=True-thr_mult=1.5": {
      "train": {
-      "n": 218,
-      "meanBps": -5.473,
-      "t": -6.48,
+      "n": 231,
+      "meanBps": -5.519,
+      "t": -6.64,
       "sessions": 40,
-      "tCl": -7.85,
+      "tCl": -7.37,
       "df": 39,
-      "nEff": 218,
-      "posSessions": 6,
-      "dropBestBps": -5.599
+      "nEff": 231,
+      "posSessions": 7,
+      "dropBestBps": -5.702
      },
      "test": {
       "n": 51,
-      "meanBps": -4.987,
-      "t": -2.58,
+      "meanBps": -6.715,
+      "t": -3.34,
       "sessions": 14,
-      "tCl": -1.96,
+      "tCl": -3.06,
       "df": 13,
-      "nEff": 29,
-      "posSessions": 5,
-      "dropBestBps": -5.949
+      "nEff": 43,
+      "posSessions": 4,
+      "dropBestBps": -7.392
      }
     },
     "ea:max_hold=5-persist=False-thr_mult=2.5": {
      "train": {
-      "n": 42,
-      "meanBps": -0.545,
-      "t": -0.24,
-      "sessions": 25,
-      "tCl": -0.21,
-      "df": 24,
-      "nEff": 31,
-      "posSessions": 16,
-      "dropBestBps": -1.574
+      "n": 39,
+      "meanBps": -3.114,
+      "t": -1.41,
+      "sessions": 24,
+      "tCl": -1.19,
+      "df": 23,
+      "nEff": 28,
+      "posSessions": 12,
+      "dropBestBps": -3.959
      },
      "test": {
       "n": 10,
-      "meanBps": -1.381,
-      "t": -0.34,
+      "meanBps": 0.823,
+      "t": 0.19,
       "sessions": 7,
-      "tCl": -0.3,
+      "tCl": 0.17,
       "df": 6,
       "nEff": 8,
-      "posSessions": 5,
-      "dropBestBps": -3.671
+      "posSessions": 4,
+      "dropBestBps": -1.607
      }
     },
     "ea:max_hold=5-persist=True-thr_mult=2.5": {
      "train": {
-      "n": 21,
-      "meanBps": -1.587,
-      "t": -0.53,
-      "sessions": 20,
-      "tCl": -0.55,
-      "df": 19,
-      "nEff": 21,
+      "n": 23,
+      "meanBps": -0.406,
+      "t": -0.16,
+      "sessions": 19,
+      "tCl": -0.2,
+      "df": 18,
+      "nEff": 23,
       "posSessions": 11,
-      "dropBestBps": -2.667
+      "dropBestBps": -1.187
      },
      "test": {
       "n": 5,
-      "meanBps": -3.611,
-      "t": -1.11,
-      "sessions": 4,
-      "tCl": -0.96,
-      "df": 3,
-      "nEff": 4,
+      "meanBps": 0.79,
+      "t": 0.16,
+      "sessions": 3,
+      "tCl": 0.11,
+      "df": 2,
+      "nEff": 2,
       "posSessions": 2,
-      "dropBestBps": -5.368
+      "dropBestBps": -5.711
      }
     },
     "ea:max_hold=10-persist=False-thr_mult=2.5": {
      "train": {
-      "n": 42,
-      "meanBps": -0.545,
-      "t": -0.24,
-      "sessions": 25,
-      "tCl": -0.21,
-      "df": 24,
-      "nEff": 31,
-      "posSessions": 16,
-      "dropBestBps": -1.574
+      "n": 39,
+      "meanBps": -3.114,
+      "t": -1.41,
+      "sessions": 24,
+      "tCl": -1.19,
+      "df": 23,
+      "nEff": 28,
+      "posSessions": 12,
+      "dropBestBps": -3.959
      },
      "test": {
       "n": 10,
-      "meanBps": -1.381,
-      "t": -0.34,
+      "meanBps": 0.823,
+      "t": 0.19,
       "sessions": 7,
-      "tCl": -0.3,
+      "tCl": 0.17,
       "df": 6,
       "nEff": 8,
-      "posSessions": 5,
-      "dropBestBps": -3.671
+      "posSessions": 4,
+      "dropBestBps": -1.607
      }
     },
     "ea:max_hold=10-persist=True-thr_mult=2.5": {
      "train": {
-      "n": 21,
-      "meanBps": -1.587,
-      "t": -0.53,
-      "sessions": 20,
-      "tCl": -0.55,
-      "df": 19,
-      "nEff": 21,
+      "n": 23,
+      "meanBps": -0.406,
+      "t": -0.16,
+      "sessions": 19,
+      "tCl": -0.2,
+      "df": 18,
+      "nEff": 23,
       "posSessions": 11,
-      "dropBestBps": -2.667
+      "dropBestBps": -1.187
      },
      "test": {
       "n": 5,
-      "meanBps": -3.611,
-      "t": -1.11,
-      "sessions": 4,
-      "tCl": -0.96,
-      "df": 3,
-      "nEff": 4,
+      "meanBps": 0.79,
+      "t": 0.16,
+      "sessions": 3,
+      "tCl": 0.11,
+      "df": 2,
+      "nEff": 2,
       "posSessions": 2,
-      "dropBestBps": -5.368
+      "dropBestBps": -5.711
      }
     },
     "ea:max_hold=20-persist=False-thr_mult=2.5": {
      "train": {
-      "n": 42,
-      "meanBps": -0.545,
-      "t": -0.24,
-      "sessions": 25,
-      "tCl": -0.21,
-      "df": 24,
-      "nEff": 31,
-      "posSessions": 16,
-      "dropBestBps": -1.574
+      "n": 39,
+      "meanBps": -3.114,
+      "t": -1.41,
+      "sessions": 24,
+      "tCl": -1.19,
+      "df": 23,
+      "nEff": 28,
+      "posSessions": 12,
+      "dropBestBps": -3.959
      },
      "test": {
       "n": 10,
-      "meanBps": -1.381,
-      "t": -0.34,
+      "meanBps": 0.823,
+      "t": 0.19,
       "sessions": 7,
-      "tCl": -0.3,
+      "tCl": 0.17,
       "df": 6,
       "nEff": 8,
-      "posSessions": 5,
-      "dropBestBps": -3.671
+      "posSessions": 4,
+      "dropBestBps": -1.607
      }
     },
     "ea:max_hold=20-persist=True-thr_mult=2.5": {
      "train": {
-      "n": 21,
-      "meanBps": -1.587,
-      "t": -0.53,
-      "sessions": 20,
-      "tCl": -0.55,
-      "df": 19,
-      "nEff": 21,
+      "n": 23,
+      "meanBps": -0.406,
+      "t": -0.16,
+      "sessions": 19,
+      "tCl": -0.2,
+      "df": 18,
+      "nEff": 23,
       "posSessions": 11,
-      "dropBestBps": -2.667
+      "dropBestBps": -1.187
      },
      "test": {
       "n": 5,
-      "meanBps": -3.611,
-      "t": -1.11,
-      "sessions": 4,
-      "tCl": -0.96,
-      "df": 3,
-      "nEff": 4,
+      "meanBps": 0.79,
+      "t": 0.16,
+      "sessions": 3,
+      "tCl": 0.11,
+      "df": 2,
+      "nEff": 2,
       "posSessions": 2,
-      "dropBestBps": -5.368
+      "dropBestBps": -5.711
      }
     },
     "ea:max_hold=5-persist=False-thr_mult=3.5": {
@@ -927,36 +1014,36 @@
      "segment": "side:short|sector:XLE",
      "variant": "or:last_entry=690-range_min=30-target_mult=1.5",
      "train": {
-      "n": 939,
-      "meanBps": 31.003,
-      "t": 7.1,
+      "n": 984,
+      "meanBps": 29.349,
+      "t": 6.93,
       "sessions": 40,
-      "tCl": 2.45,
+      "tCl": 2.29,
       "df": 39,
-      "nEff": 112,
+      "nEff": 108,
       "posSessions": 17,
-      "dropBestBps": 23.692
+      "dropBestBps": 21.959
      },
      "test": {
-      "n": 470,
-      "meanBps": -11.422,
-      "t": -2.18,
+      "n": 482,
+      "meanBps": -6.17,
+      "t": -1.19,
       "sessions": 19,
-      "tCl": -0.75,
+      "tCl": -0.4,
       "df": 18,
-      "nEff": 55,
-      "posSessions": 8,
-      "dropBestBps": -20.118
+      "nEff": 54,
+      "posSessions": 9,
+      "dropBestBps": -14.531
      },
-     "p": 0.76766,
-     "pTrade": 0.9855,
+     "p": 0.65193,
+     "pTrade": 0.8831,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-11.4 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-6.2 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -970,252 +1057,36 @@
      "segment": "tod:mid|sector:XLV",
      "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
      "train": {
-      "n": 570,
-      "meanBps": 21.672,
-      "t": 3.81,
+      "n": 610,
+      "meanBps": 18.539,
+      "t": 3.35,
       "sessions": 40,
-      "tCl": 2.43,
+      "tCl": 2.11,
       "df": 39,
-      "nEff": 233,
-      "posSessions": 24,
-      "dropBestBps": 15.885
+      "nEff": 242,
+      "posSessions": 21,
+      "dropBestBps": 12.9
      },
      "test": {
-      "n": 272,
-      "meanBps": -17.045,
-      "t": -2.78,
+      "n": 301,
+      "meanBps": -15.054,
+      "t": -2.68,
       "sessions": 20,
-      "tCl": -2.39,
+      "tCl": -2.45,
       "df": 19,
-      "nEff": 201,
+      "nEff": 252,
       "posSessions": 4,
-      "dropBestBps": -22.369
+      "dropBestBps": -19.391
      },
-     "p": 0.98643,
-     "pTrade": 0.9973,
+     "p": 0.98792,
+     "pTrade": 0.99629,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-17.0 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:large|sector:none",
-     "variant": "or:last_entry=630-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 445,
-      "meanBps": 15.696,
-      "t": 2.76,
-      "sessions": 40,
-      "tCl": 2.07,
-      "df": 39,
-      "nEff": 251,
-      "posSessions": 27,
-      "dropBestBps": 11.517
-     },
-     "test": {
-      "n": 228,
-      "meanBps": 14.193,
-      "t": 1.77,
-      "sessions": 20,
-      "tCl": 0.77,
-      "df": 19,
-      "nEff": 43,
-      "posSessions": 9,
-      "dropBestBps": -0.573
-     },
-     "p": 0.22507,
-     "pTrade": 0.03814,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 630
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mega|tod:mid",
-     "variant": "or:last_entry=690-range_min=5-target_mult=3.0",
-     "train": {
-      "n": 141,
-      "meanBps": 24.428,
-      "t": 2.16,
-      "sessions": 38,
-      "tCl": 2.05,
-      "df": 37,
-      "nEff": 127,
-      "posSessions": 24,
-      "dropBestBps": 21.394
-     },
-     "test": {
-      "n": 80,
-      "meanBps": -4.02,
-      "t": -0.34,
-      "sessions": 20,
-      "tCl": -0.37,
-      "df": 19,
-      "nEff": 80,
-      "posSessions": 9,
-      "dropBestBps": -8.915
-     },
-     "p": 0.64366,
-     "pTrade": 0.63456,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-4.0 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "range_min": 5,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "sector:XLY|mkt:selloff",
-     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 863,
-      "meanBps": 22.548,
-      "t": 3.99,
-      "sessions": 12,
-      "tCl": 2.05,
-      "df": 11,
-      "nEff": 227,
-      "posSessions": 9,
-      "dropBestBps": 15.058
-     },
-     "test": {
-      "n": 1313,
-      "meanBps": 6.538,
-      "t": 1.72,
-      "sessions": 18,
-      "tCl": 0.52,
-      "df": 17,
-      "nEff": 122,
-      "posSessions": 7,
-      "dropBestBps": -4.079
-     },
-     "p": 0.30344,
-     "pTrade": 0.04252,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": "selloff",
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "one session carries it - without its best day it loses",
-      "the market read is the calendar here: selloff on 18 of 20 test sessions"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "sector:XLK|mkt:calm",
-     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 1127,
-      "meanBps": 33.549,
-      "t": 6.06,
-      "sessions": 14,
-      "tCl": 1.99,
-      "df": 13,
-      "nEff": 122,
-      "posSessions": 10,
-      "dropBestBps": 25.456
-     },
-     "test": {
-      "n": 77,
-      "meanBps": -3.248,
-      "t": -0.21,
-      "sessions": 1,
-      "tCl": 0.0,
-      "df": 0,
-      "nEff": null,
-      "posSessions": 0,
-      "dropBestBps": null
-     },
-     "p": 1.0,
-     "pTrade": 0.58293,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": "calm",
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-3.2 bps a trade out of sample (needs >= 0.5)",
-      "traded on 1 of 20 test sessions (needs >= 8)",
-      "one session carries it - without its best day it loses",
-      "the market read is the calendar here: calm on 1 of 20 test sessions"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mega|side:short",
-     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 1291,
-      "meanBps": 30.803,
-      "t": 6.49,
-      "sessions": 40,
-      "tCl": 1.7,
-      "df": 39,
-      "nEff": 88,
-      "posSessions": 18,
-      "dropBestBps": 20.487
-     },
-     "test": {
-      "n": 658,
-      "meanBps": -9.854,
-      "t": -1.86,
-      "sessions": 20,
-      "tCl": -0.4,
-      "df": 19,
-      "nEff": 31,
-      "posSessions": 5,
-      "dropBestBps": -31.896
-     },
-     "p": 0.6545,
-     "pTrade": 0.96829,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-9.9 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-15.1 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -1227,38 +1098,82 @@
     {
      "strategy": "opening_range",
      "segment": "tod:mid|sector:XLP",
-     "variant": "or:last_entry=690-range_min=15-target_mult=3.0",
+     "variant": "or:last_entry=690-range_min=15-target_mult=2.0",
      "train": {
-      "n": 208,
-      "meanBps": 10.704,
-      "t": 1.48,
+      "n": 205,
+      "meanBps": 13.848,
+      "t": 1.87,
       "sessions": 40,
-      "tCl": 1.62,
+      "tCl": 2.07,
       "df": 39,
-      "nEff": 208,
-      "posSessions": 23,
-      "dropBestBps": 7.286
+      "nEff": 205,
+      "posSessions": 24,
+      "dropBestBps": 10.283
      },
      "test": {
-      "n": 104,
-      "meanBps": -10.293,
-      "t": -1.03,
+      "n": 107,
+      "meanBps": -8.524,
+      "t": -0.91,
       "sessions": 20,
-      "tCl": -0.7,
+      "tCl": -0.6,
       "df": 19,
       "nEff": 47,
-      "posSessions": 8,
-      "dropBestBps": -18.922
+      "posSessions": 9,
+      "dropBestBps": -17.615
      },
-     "p": 0.75239,
-     "pTrade": 0.84865,
+     "p": 0.72294,
+     "pTrade": 0.81817,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-10.3 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-8.5 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 15,
+      "target_mult": 2.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "sector:XLI|spx:up",
+     "variant": "or:last_entry=690-range_min=15-target_mult=3.0",
+     "train": {
+      "n": 736,
+      "meanBps": 31.131,
+      "t": 4.15,
+      "sessions": 12,
+      "tCl": 2.0,
+      "df": 11,
+      "nEff": 172,
+      "posSessions": 7,
+      "dropBestBps": 16.536
+     },
+     "test": {
+      "n": 177,
+      "meanBps": -15.951,
+      "t": -1.46,
+      "sessions": 5,
+      "tCl": -3.53,
+      "df": 4,
+      "nEff": 177,
+      "posSessions": 1,
+      "dropBestBps": -16.494
+     },
+     "p": 0.98789,
+     "pTrade": 0.92819,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-16.0 bps a trade out of sample (needs >= 0.5)",
+      "traded on 5 of 20 test sessions (needs >= 8)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -1269,80 +1184,167 @@
     },
     {
      "strategy": "opening_range",
-     "segment": "side:short|sector:none",
-     "variant": "or:last_entry=630-range_min=30-target_mult=3.0",
+     "segment": "sector:XLK|mkt:calm",
+     "variant": "or:last_entry=690-range_min=30-target_mult=2.0",
      "train": {
-      "n": 657,
-      "meanBps": 20.698,
-      "t": 3.5,
-      "sessions": 40,
-      "tCl": 1.58,
-      "df": 39,
-      "nEff": 134,
-      "posSessions": 21,
-      "dropBestBps": 13.406
+      "n": 1292,
+      "meanBps": 29.237,
+      "t": 6.05,
+      "sessions": 14,
+      "tCl": 1.96,
+      "df": 13,
+      "nEff": 136,
+      "posSessions": 10,
+      "dropBestBps": 22.729
      },
      "test": {
-      "n": 327,
-      "meanBps": 23.64,
-      "t": 2.69,
-      "sessions": 20,
-      "tCl": 0.94,
-      "df": 19,
-      "nEff": 40,
-      "posSessions": 8,
-      "dropBestBps": 1.86
+      "n": 92,
+      "meanBps": -24.896,
+      "t": -1.82,
+      "sessions": 1,
+      "tCl": 0.0,
+      "df": 0,
+      "nEff": null,
+      "posSessions": 0,
+      "dropBestBps": null
      },
-     "p": 0.17951,
-     "pTrade": 0.00358,
+     "p": 1.0,
+     "pTrade": 0.9655,
      "q": 1.0,
      "regimeDependent": false,
-     "marketDependent": null,
+     "marketDependent": "calm",
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested"
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-24.9 bps a trade out of sample (needs >= 0.5)",
+      "traded on 1 of 20 test sessions (needs >= 8)",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: calm on 1 of 20 test sessions"
      ],
      "params": {
       "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 630
+      "target_mult": 2.0,
+      "last_entry": 690
      }
     },
     {
      "strategy": "opening_range",
-     "segment": "liq:mid|sector:XLK",
-     "variant": "or:last_entry=690-range_min=30-target_mult=1.5",
+     "segment": "liq:mega|sector:XLP",
+     "variant": "or:last_entry=690-range_min=5-target_mult=3.0",
      "train": {
-      "n": 766,
-      "meanBps": 11.693,
-      "t": 1.91,
-      "sessions": 40,
-      "tCl": 1.57,
-      "df": 39,
-      "nEff": 518,
-      "posSessions": 23,
-      "dropBestBps": 9.024
+      "n": 77,
+      "meanBps": 19.361,
+      "t": 2.15,
+      "sessions": 33,
+      "tCl": 1.91,
+      "df": 32,
+      "nEff": 61,
+      "posSessions": 17,
+      "dropBestBps": 15.259
      },
      "test": {
-      "n": 386,
-      "meanBps": -11.399,
-      "t": -1.41,
-      "sessions": 20,
-      "tCl": -0.85,
-      "df": 19,
-      "nEff": 141,
-      "posSessions": 9,
-      "dropBestBps": -18.416
+      "n": 50,
+      "meanBps": 9.408,
+      "t": 1.05,
+      "sessions": 19,
+      "tCl": 1.08,
+      "df": 18,
+      "nEff": 50,
+      "posSessions": 11,
+      "dropBestBps": 5.571
      },
-     "p": 0.79742,
-     "pTrade": 0.92041,
+     "p": 0.14763,
+     "pTrade": 0.14789,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-11.4 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested"
+     ],
+     "params": {
+      "range_min": 5,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:mega|tod:mid",
+     "variant": "or:last_entry=690-range_min=5-target_mult=3.0",
+     "train": {
+      "n": 142,
+      "meanBps": 23.272,
+      "t": 2.08,
+      "sessions": 38,
+      "tCl": 1.91,
+      "df": 37,
+      "nEff": 119,
+      "posSessions": 23,
+      "dropBestBps": 20.164
+     },
+     "test": {
+      "n": 88,
+      "meanBps": 4.006,
+      "t": 0.36,
+      "sessions": 20,
+      "tCl": 0.41,
+      "df": 19,
+      "nEff": 88,
+      "posSessions": 10,
+      "dropBestBps": -0.33
+     },
+     "p": 0.34266,
+     "pTrade": 0.35807,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 5,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:mega|sector:XLK",
+     "variant": "or:last_entry=690-range_min=30-target_mult=1.5",
+     "train": {
+      "n": 1171,
+      "meanBps": 19.134,
+      "t": 3.96,
+      "sessions": 40,
+      "tCl": 1.84,
+      "df": 39,
+      "nEff": 253,
+      "posSessions": 23,
+      "dropBestBps": 15.432
+     },
+     "test": {
+      "n": 606,
+      "meanBps": -12.299,
+      "t": -1.97,
+      "sessions": 20,
+      "tCl": -0.7,
+      "df": 19,
+      "nEff": 76,
+      "posSessions": 7,
+      "dropBestBps": -23.64
+     },
+     "p": 0.75333,
+     "pTrade": 0.97571,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-12.3 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -1353,23 +1355,109 @@
     },
     {
      "strategy": "opening_range",
-     "segment": "liq:mega|mkt:calm",
-     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "segment": "liq:mega|side:short",
+     "variant": "or:last_entry=690-range_min=30-target_mult=1.5",
      "train": {
-      "n": 899,
-      "meanBps": 18.432,
-      "t": 3.74,
-      "sessions": 14,
-      "tCl": 1.53,
-      "df": 13,
-      "nEff": 151,
-      "posSessions": 9,
-      "dropBestBps": 11.506
+      "n": 1324,
+      "meanBps": 25.378,
+      "t": 6.54,
+      "sessions": 40,
+      "tCl": 1.84,
+      "df": 39,
+      "nEff": 105,
+      "posSessions": 21,
+      "dropBestBps": 19.319
      },
      "test": {
-      "n": 51,
-      "meanBps": -21.394,
-      "t": -1.43,
+      "n": 700,
+      "meanBps": -7.192,
+      "t": -1.48,
+      "sessions": 20,
+      "tCl": -0.32,
+      "df": 19,
+      "nEff": 33,
+      "posSessions": 7,
+      "dropBestBps": -24.806
+     },
+     "p": 0.62453,
+     "pTrade": 0.93103,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-7.2 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 1.5,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "sector:XLY|mkt:selloff",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 983,
+      "meanBps": 18.461,
+      "t": 3.53,
+      "sessions": 13,
+      "tCl": 1.8,
+      "df": 12,
+      "nEff": 255,
+      "posSessions": 9,
+      "dropBestBps": 12.169
+     },
+     "test": {
+      "n": 1351,
+      "meanBps": 7.812,
+      "t": 2.09,
+      "sessions": 18,
+      "tCl": 0.65,
+      "df": 17,
+      "nEff": 129,
+      "posSessions": 9,
+      "dropBestBps": -2.228
+     },
+     "p": 0.26338,
+     "pTrade": 0.01833,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": "selloff",
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: selloff on 18 of 20 test sessions"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "sector:XLE|mkt:pressure",
+     "variant": "or:last_entry=630-range_min=15-target_mult=1.5",
+     "train": {
+      "n": 778,
+      "meanBps": 23.963,
+      "t": 4.57,
+      "sessions": 13,
+      "tCl": 1.72,
+      "df": 12,
+      "nEff": 110,
+      "posSessions": 8,
+      "dropBestBps": 15.07
+     },
+     "test": {
+      "n": 56,
+      "meanBps": -19.15,
+      "t": -1.82,
       "sessions": 1,
       "tCl": 0.0,
       "df": 0,
@@ -1378,14 +1466,272 @@
       "dropBestBps": null
      },
      "p": 1.0,
-     "pTrade": 0.92434,
+     "pTrade": 0.96567,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": "pressure",
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-19.1 bps a trade out of sample (needs >= 0.5)",
+      "traded on 1 of 20 test sessions (needs >= 8)",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: pressure on 1 of 20 test sessions"
+     ],
+     "params": {
+      "range_min": 15,
+      "target_mult": 1.5,
+      "last_entry": 630
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:mid|sector:XLK",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 940,
+      "meanBps": 17.157,
+      "t": 2.7,
+      "sessions": 40,
+      "tCl": 1.68,
+      "df": 39,
+      "nEff": 362,
+      "posSessions": 22,
+      "dropBestBps": 13.68
+     },
+     "test": {
+      "n": 453,
+      "meanBps": -15.351,
+      "t": -1.94,
+      "sessions": 20,
+      "tCl": -1.08,
+      "df": 19,
+      "nEff": 140,
+      "posSessions": 5,
+      "dropBestBps": -25.011
+     },
+     "p": 0.85318,
+     "pTrade": 0.97391,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-15.4 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "side:short|sector:none",
+     "variant": "or:last_entry=630-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 761,
+      "meanBps": 22.06,
+      "t": 4.12,
+      "sessions": 40,
+      "tCl": 1.65,
+      "df": 39,
+      "nEff": 122,
+      "posSessions": 20,
+      "dropBestBps": 14.959
+     },
+     "test": {
+      "n": 350,
+      "meanBps": 26.522,
+      "t": 3.11,
+      "sessions": 20,
+      "tCl": 1.01,
+      "df": 19,
+      "nEff": 37,
+      "posSessions": 9,
+      "dropBestBps": 3.325
+     },
+     "p": 0.16206,
+     "pTrade": 0.00094,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 630
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "sector:XLI|mkt:selloff",
+     "variant": "or:last_entry=690-range_min=30-target_mult=2.0",
+     "train": {
+      "n": 1099,
+      "meanBps": 18.878,
+      "t": 3.89,
+      "sessions": 13,
+      "tCl": 1.59,
+      "df": 12,
+      "nEff": 183,
+      "posSessions": 6,
+      "dropBestBps": 12.986
+     },
+     "test": {
+      "n": 1309,
+      "meanBps": -12.608,
+      "t": -3.5,
+      "sessions": 18,
+      "tCl": -1.27,
+      "df": 17,
+      "nEff": 173,
+      "posSessions": 6,
+      "dropBestBps": -17.959
+     },
+     "p": 0.88999,
+     "pTrade": 0.99977,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": "selloff",
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-12.6 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: selloff on 18 of 20 test sessions"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 2.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:mega|sector:XLE",
+     "variant": "or:last_entry=630-range_min=15-target_mult=2.0",
+     "train": {
+      "n": 84,
+      "meanBps": 20.206,
+      "t": 1.94,
+      "sessions": 35,
+      "tCl": 1.57,
+      "df": 34,
+      "nEff": 55,
+      "posSessions": 18,
+      "dropBestBps": 15.691
+     },
+     "test": {
+      "n": 38,
+      "meanBps": -15.812,
+      "t": -1.74,
+      "sessions": 18,
+      "tCl": -1.32,
+      "df": 17,
+      "nEff": 22,
+      "posSessions": 7,
+      "dropBestBps": -20.957
+     },
+     "p": 0.8975,
+     "pTrade": 0.95912,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-15.8 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 15,
+      "target_mult": 2.0,
+      "last_entry": 630
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:large|sector:none",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 780,
+      "meanBps": 10.653,
+      "t": 2.6,
+      "sessions": 40,
+      "tCl": 1.56,
+      "df": 39,
+      "nEff": 280,
+      "posSessions": 22,
+      "dropBestBps": 7.43
+     },
+     "test": {
+      "n": 361,
+      "meanBps": 10.261,
+      "t": 1.74,
+      "sessions": 20,
+      "tCl": 0.68,
+      "df": 19,
+      "nEff": 55,
+      "posSessions": 10,
+      "dropBestBps": -1.356
+     },
+     "p": 0.2539,
+     "pTrade": 0.04119,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:mega|mkt:calm",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 930,
+      "meanBps": 20.405,
+      "t": 4.06,
+      "sessions": 14,
+      "tCl": 1.54,
+      "df": 13,
+      "nEff": 134,
+      "posSessions": 9,
+      "dropBestBps": 13.144
+     },
+     "test": {
+      "n": 54,
+      "meanBps": -30.986,
+      "t": -1.96,
+      "sessions": 1,
+      "tCl": 0.0,
+      "df": 0,
+      "nEff": null,
+      "posSessions": 0,
+      "dropBestBps": null
+     },
+     "p": 1.0,
+     "pTrade": 0.97528,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": "calm",
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-21.4 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-31.0 bps a trade out of sample (needs >= 0.5)",
       "traded on 1 of 20 test sessions (needs >= 8)",
       "one session carries it - without its best day it loses",
       "the market read is the calendar here: calm on 1 of 20 test sessions"
@@ -1401,170 +1747,40 @@
      "segment": "liq:mid|tod:mid",
      "variant": "or:last_entry=690-range_min=15-target_mult=2.0",
      "train": {
-      "n": 1391,
-      "meanBps": 9.337,
-      "t": 2.74,
+      "n": 1529,
+      "meanBps": 9.321,
+      "t": 2.84,
       "sessions": 40,
-      "tCl": 1.51,
+      "tCl": 1.52,
       "df": 39,
-      "nEff": 426,
-      "posSessions": 22,
-      "dropBestBps": 6.229
+      "nEff": 439,
+      "posSessions": 25,
+      "dropBestBps": 6.407
      },
      "test": {
-      "n": 665,
-      "meanBps": -5.877,
-      "t": -1.41,
+      "n": 706,
+      "meanBps": -7.516,
+      "t": -1.87,
       "sessions": 20,
-      "tCl": -0.84,
+      "tCl": -1.08,
       "df": 19,
-      "nEff": 238,
-      "posSessions": 7,
-      "dropBestBps": -9.003
+      "nEff": 232,
+      "posSessions": 6,
+      "dropBestBps": -10.496
      },
-     "p": 0.79528,
-     "pTrade": 0.92088,
+     "p": 0.85221,
+     "pTrade": 0.96957,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-5.9 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-7.5 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
       "range_min": 15,
-      "target_mult": 2.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mega|sector:XLP",
-     "variant": "or:last_entry=690-range_min=5-target_mult=3.0",
-     "train": {
-      "n": 74,
-      "meanBps": 15.62,
-      "t": 1.7,
-      "sessions": 33,
-      "tCl": 1.5,
-      "df": 32,
-      "nEff": 57,
-      "posSessions": 16,
-      "dropBestBps": 11.187
-     },
-     "test": {
-      "n": 53,
-      "meanBps": 12.986,
-      "t": 1.45,
-      "sessions": 19,
-      "tCl": 1.44,
-      "df": 18,
-      "nEff": 53,
-      "posSessions": 11,
-      "dropBestBps": 9.062
-     },
-     "p": 0.08337,
-     "pTrade": 0.07392,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested"
-     ],
-     "params": {
-      "range_min": 5,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "sector:XLE|mkt:pressure",
-     "variant": "or:last_entry=630-range_min=15-target_mult=1.5",
-     "train": {
-      "n": 837,
-      "meanBps": 19.026,
-      "t": 3.77,
-      "sessions": 14,
-      "tCl": 1.45,
-      "df": 13,
-      "nEff": 124,
-      "posSessions": 10,
-      "dropBestBps": 10.941
-     },
-     "test": {
-      "n": 55,
-      "meanBps": -18.441,
-      "t": -1.73,
-      "sessions": 1,
-      "tCl": 0.0,
-      "df": 0,
-      "nEff": null,
-      "posSessions": 0,
-      "dropBestBps": null
-     },
-     "p": 1.0,
-     "pTrade": 0.95779,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": "pressure",
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-18.4 bps a trade out of sample (needs >= 0.5)",
-      "traded on 1 of 20 test sessions (needs >= 8)",
-      "one session carries it - without its best day it loses",
-      "the market read is the calendar here: pressure on 1 of 20 test sessions"
-     ],
-     "params": {
-      "range_min": 15,
-      "target_mult": 1.5,
-      "last_entry": 630
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "sector:XLI|mkt:selloff",
-     "variant": "or:last_entry=690-range_min=30-target_mult=2.0",
-     "train": {
-      "n": 963,
-      "meanBps": 17.535,
-      "t": 3.46,
-      "sessions": 12,
-      "tCl": 1.44,
-      "df": 11,
-      "nEff": 168,
-      "posSessions": 5,
-      "dropBestBps": 11.901
-     },
-     "test": {
-      "n": 1270,
-      "meanBps": -7.706,
-      "t": -2.12,
-      "sessions": 18,
-      "tCl": -0.72,
-      "df": 17,
-      "nEff": 146,
-      "posSessions": 6,
-      "dropBestBps": -13.128
-     },
-     "p": 0.75915,
-     "pTrade": 0.983,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": "selloff",
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-7.7 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses",
-      "the market read is the calendar here: selloff on 18 of 20 test sessions"
-     ],
-     "params": {
-      "range_min": 30,
       "target_mult": 2.0,
       "last_entry": 690
      }
@@ -1572,343 +1788,42 @@
     {
      "strategy": "opening_range",
      "segment": "tod:mid|sector:XLK",
-     "variant": "or:last_entry=690-range_min=5-target_mult=1.5",
-     "train": {
-      "n": 200,
-      "meanBps": 14.898,
-      "t": 1.54,
-      "sessions": 39,
-      "tCl": 1.44,
-      "df": 38,
-      "nEff": 174,
-      "posSessions": 21,
-      "dropBestBps": 10.309
-     },
-     "test": {
-      "n": 97,
-      "meanBps": 11.522,
-      "t": 0.83,
-      "sessions": 20,
-      "tCl": 0.66,
-      "df": 19,
-      "nEff": 61,
-      "posSessions": 12,
-      "dropBestBps": 2.377
-     },
-     "p": 0.25865,
-     "pTrade": 0.20332,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested"
-     ],
-     "params": {
-      "range_min": 5,
-      "target_mult": 1.5,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mega|mkt:selloff",
-     "variant": "or:last_entry=630-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 573,
-      "meanBps": 33.734,
-      "t": 4.24,
-      "sessions": 12,
-      "tCl": 1.42,
-      "df": 11,
-      "nEff": 64,
-      "posSessions": 8,
-      "dropBestBps": 19.637
-     },
-     "test": {
-      "n": 850,
-      "meanBps": -7.428,
-      "t": -1.52,
-      "sessions": 18,
-      "tCl": -0.41,
-      "df": 17,
-      "nEff": 61,
-      "posSessions": 6,
-      "dropBestBps": -21.673
-     },
-     "p": 0.65519,
-     "pTrade": 0.93546,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": "selloff",
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-7.4 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses",
-      "the market read is the calendar here: selloff on 18 of 20 test sessions"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 630
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mega|sector:XLK",
      "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
      "train": {
-      "n": 1107,
-      "meanBps": 18.231,
-      "t": 3.28,
+      "n": 1119,
+      "meanBps": 20.526,
+      "t": 3.79,
       "sessions": 40,
-      "tCl": 1.39,
+      "tCl": 1.49,
       "df": 39,
-      "nEff": 198,
-      "posSessions": 22,
-      "dropBestBps": 11.195
-     },
-     "test": {
-      "n": 573,
-      "meanBps": -10.148,
-      "t": -1.45,
-      "sessions": 20,
-      "tCl": -0.5,
-      "df": 19,
-      "nEff": 67,
-      "posSessions": 7,
-      "dropBestBps": -24.397
-     },
-     "p": 0.68747,
-     "pTrade": 0.92715,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-10.1 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mid|sector:none",
-     "variant": "or:last_entry=630-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 325,
-      "meanBps": 20.506,
-      "t": 1.97,
-      "sessions": 40,
-      "tCl": 1.38,
-      "df": 39,
-      "nEff": 158,
-      "posSessions": 16,
-      "dropBestBps": 13.957
-     },
-     "test": {
-      "n": 165,
-      "meanBps": 14.047,
-      "t": 1.07,
-      "sessions": 20,
-      "tCl": 0.68,
-      "df": 19,
-      "nEff": 66,
-      "posSessions": 8,
-      "dropBestBps": 4.347
-     },
-     "p": 0.25367,
-     "pTrade": 0.14222,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 630
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "tod:mid|mkt:pressure",
-     "variant": "or:last_entry=690-range_min=5-target_mult=1.5",
-     "train": {
-      "n": 648,
-      "meanBps": 16.661,
-      "t": 3.52,
-      "sessions": 14,
-      "tCl": 1.38,
-      "df": 13,
-      "nEff": 100,
-      "posSessions": 7,
-      "dropBestBps": 6.434
-     },
-     "test": {
-      "n": 39,
-      "meanBps": -3.874,
-      "t": -0.28,
-      "sessions": 1,
-      "tCl": 0.0,
-      "df": 0,
-      "nEff": null,
-      "posSessions": 0,
-      "dropBestBps": null
-     },
-     "p": 1.0,
-     "pTrade": 0.61071,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": "pressure",
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-3.9 bps a trade out of sample (needs >= 0.5)",
-      "traded on 1 of 20 test sessions (needs >= 8)",
-      "one session carries it - without its best day it loses",
-      "the market read is the calendar here: pressure on 1 of 20 test sessions"
-     ],
-     "params": {
-      "range_min": 5,
-      "target_mult": 1.5,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:large|sector:XLK",
-     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
-     "train": {
-      "n": 1166,
-      "meanBps": 14.56,
-      "t": 2.53,
-      "sessions": 40,
-      "tCl": 1.33,
-      "df": 39,
-      "nEff": 320,
-      "posSessions": 22,
-      "dropBestBps": 10.877
-     },
-     "test": {
-      "n": 588,
-      "meanBps": -4.023,
-      "t": -0.59,
-      "sessions": 20,
-      "tCl": -0.23,
-      "df": 19,
-      "nEff": 87,
-      "posSessions": 6,
-      "dropBestBps": -17.857
-     },
-     "p": 0.58886,
-     "pTrade": 0.72322,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-4.0 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "range_min": 30,
-      "target_mult": 3.0,
-      "last_entry": 690
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "liq:mega|sector:XLE",
-     "variant": "or:last_entry=630-range_min=15-target_mult=2.0",
-     "train": {
-      "n": 84,
-      "meanBps": 16.939,
-      "t": 1.58,
-      "sessions": 35,
-      "tCl": 1.31,
-      "df": 34,
-      "nEff": 58,
-      "posSessions": 17,
-      "dropBestBps": 12.303
-     },
-     "test": {
-      "n": 38,
-      "meanBps": -7.691,
-      "t": -0.8,
-      "sessions": 18,
-      "tCl": -0.58,
-      "df": 17,
-      "nEff": 20,
-      "posSessions": 8,
-      "dropBestBps": -13.454
-     },
-     "p": 0.71661,
-     "pTrade": 0.78952,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-7.7 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "range_min": 15,
-      "target_mult": 2.0,
-      "last_entry": 630
-     }
-    },
-    {
-     "strategy": "opening_range",
-     "segment": "tod:mid|sector:XLY",
-     "variant": "or:last_entry=690-range_min=30-target_mult=2.0",
-     "train": {
-      "n": 763,
-      "meanBps": 11.035,
-      "t": 2.3,
-      "sessions": 40,
-      "tCl": 1.3,
-      "df": 39,
-      "nEff": 242,
+      "nEff": 172,
       "posSessions": 21,
-      "dropBestBps": 7.362
+      "dropBestBps": 15.222
      },
      "test": {
-      "n": 362,
-      "meanBps": -6.244,
-      "t": -1.04,
+      "n": 506,
+      "meanBps": 1.073,
+      "t": 0.15,
       "sessions": 20,
-      "tCl": -0.67,
+      "tCl": 0.06,
       "df": 19,
-      "nEff": 150,
-      "posSessions": 6,
-      "dropBestBps": -13.467
+      "nEff": 68,
+      "posSessions": 10,
+      "dropBestBps": -5.706
      },
-     "p": 0.74394,
-     "pTrade": 0.85039,
+     "p": 0.47793,
+     "pTrade": 0.43938,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-6.2 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
       "one session carries it - without its best day it loses"
      ],
      "params": {
       "range_min": 30,
-      "target_mult": 2.0,
+      "target_mult": 3.0,
       "last_entry": 690
      }
     },
@@ -1917,36 +1832,36 @@
      "segment": "sector:XLK",
      "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
      "train": {
-      "n": 3269,
-      "meanBps": 12.666,
-      "t": 3.75,
+      "n": 3744,
+      "meanBps": 14.491,
+      "t": 4.52,
       "sessions": 40,
-      "tCl": 1.28,
+      "tCl": 1.46,
       "df": 39,
-      "nEff": 381,
-      "posSessions": 21,
-      "dropBestBps": 9.036
+      "nEff": 392,
+      "posSessions": 22,
+      "dropBestBps": 11.296
      },
      "test": {
-      "n": 1651,
-      "meanBps": -8.358,
-      "t": -1.99,
+      "n": 1862,
+      "meanBps": -11.662,
+      "t": -2.98,
       "sessions": 20,
-      "tCl": -0.49,
+      "tCl": -0.7,
       "df": 19,
-      "nEff": 101,
-      "posSessions": 8,
-      "dropBestBps": -20.757
+      "nEff": 102,
+      "posSessions": 7,
+      "dropBestBps": -23.783
      },
-     "p": 0.68589,
-     "pTrade": 0.97687,
+     "p": 0.75237,
+     "pTrade": 0.99854,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-8.4 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-11.7 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -1957,480 +1872,653 @@
     },
     {
      "strategy": "opening_range",
-     "segment": "liq:large|sector:XLE",
+     "segment": "tod:mid|side:long",
      "variant": "or:last_entry=630-range_min=30-target_mult=1.5",
      "train": {
-      "n": 436,
-      "meanBps": 10.679,
-      "t": 2.09,
-      "sessions": 40,
-      "tCl": 1.26,
-      "df": 39,
-      "nEff": 159,
-      "posSessions": 25,
-      "dropBestBps": 7.961
+      "n": 129,
+      "meanBps": 14.341,
+      "t": 1.51,
+      "sessions": 34,
+      "tCl": 1.4,
+      "df": 33,
+      "nEff": 111,
+      "posSessions": 19,
+      "dropBestBps": 6.741
      },
      "test": {
-      "n": 262,
-      "meanBps": -15.694,
-      "t": -3.11,
-      "sessions": 20,
-      "tCl": -1.36,
-      "df": 19,
-      "nEff": 50,
+      "n": 76,
+      "meanBps": 26.084,
+      "t": 2.12,
+      "sessions": 13,
+      "tCl": 1.88,
+      "df": 12,
+      "nEff": 60,
       "posSessions": 7,
-      "dropBestBps": -22.037
+      "dropBestBps": 4.801
      },
-     "p": 0.90523,
-     "pTrade": 0.99907,
+     "p": 0.04195,
+     "pTrade": 0.01714,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-15.7 bps a trade out of sample (needs >= 0.5)",
-      "one session carries it - without its best day it loses"
+      "q 1.00 > 0.10 - could be luck among 66 tested"
      ],
      "params": {
       "range_min": 30,
       "target_mult": 1.5,
       "last_entry": 630
      }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "tod:mid|mkt:selloff",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 2285,
+      "meanBps": 16.367,
+      "t": 5.25,
+      "sessions": 13,
+      "tCl": 1.39,
+      "df": 12,
+      "nEff": 161,
+      "posSessions": 7,
+      "dropBestBps": 9.433
+     },
+     "test": {
+      "n": 3007,
+      "meanBps": -4.239,
+      "t": -1.98,
+      "sessions": 18,
+      "tCl": -0.54,
+      "df": 17,
+      "nEff": 227,
+      "posSessions": 7,
+      "dropBestBps": -7.729
+     },
+     "p": 0.70309,
+     "pTrade": 0.9761,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": "selloff",
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-4.2 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: selloff on 18 of 20 test sessions"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "tod:mid|mkt:pressure",
+     "variant": "or:last_entry=690-range_min=5-target_mult=1.5",
+     "train": {
+      "n": 639,
+      "meanBps": 17.032,
+      "t": 3.55,
+      "sessions": 13,
+      "tCl": 1.37,
+      "df": 12,
+      "nEff": 95,
+      "posSessions": 6,
+      "dropBestBps": 6.657
+     },
+     "test": {
+      "n": 41,
+      "meanBps": -1.064,
+      "t": -0.08,
+      "sessions": 1,
+      "tCl": 0.0,
+      "df": 0,
+      "nEff": null,
+      "posSessions": 0,
+      "dropBestBps": null
+     },
+     "p": 1.0,
+     "pTrade": 0.53198,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": "pressure",
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-1.1 bps a trade out of sample (needs >= 0.5)",
+      "traded on 1 of 20 test sessions (needs >= 8)",
+      "one session carries it - without its best day it loses",
+      "the market read is the calendar here: pressure on 1 of 20 test sessions"
+     ],
+     "params": {
+      "range_min": 5,
+      "target_mult": 1.5,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "sector:XLK|spx:flat",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 2533,
+      "meanBps": 16.883,
+      "t": 4.4,
+      "sessions": 33,
+      "tCl": 1.36,
+      "df": 32,
+      "nEff": 244,
+      "posSessions": 19,
+      "dropBestBps": 11.081
+     },
+     "test": {
+      "n": 1540,
+      "meanBps": -24.745,
+      "t": -6.11,
+      "sessions": 18,
+      "tCl": -2.28,
+      "df": 17,
+      "nEff": 215,
+      "posSessions": 6,
+      "dropBestBps": -28.277
+     },
+     "p": 0.98225,
+     "pTrade": 1.0,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-24.7 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
+    },
+    {
+     "strategy": "opening_range",
+     "segment": "liq:large|sector:XLK",
+     "variant": "or:last_entry=690-range_min=30-target_mult=3.0",
+     "train": {
+      "n": 1370,
+      "meanBps": 14.413,
+      "t": 2.66,
+      "sessions": 40,
+      "tCl": 1.33,
+      "df": 39,
+      "nEff": 344,
+      "posSessions": 22,
+      "dropBestBps": 10.763
+     },
+     "test": {
+      "n": 688,
+      "meanBps": -8.677,
+      "t": -1.38,
+      "sessions": 20,
+      "tCl": -0.48,
+      "df": 19,
+      "nEff": 85,
+      "posSessions": 7,
+      "dropBestBps": -22.311
+     },
+     "p": 0.68318,
+     "pTrade": 0.91606,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-8.7 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "range_min": 30,
+      "target_mult": 3.0,
+      "last_entry": 690
+     }
     }
    ],
-   "tested": 43,
+   "tested": 50,
    "overall": {
     "or:last_entry=630-range_min=5-target_mult=1.5": {
      "train": {
-      "n": 19461,
-      "meanBps": -9.904,
-      "t": -11.71,
+      "n": 20717,
+      "meanBps": -10.15,
+      "t": -12.15,
       "sessions": 40,
-      "tCl": -2.89,
+      "tCl": -2.87,
       "df": 39,
-      "nEff": 1187,
-      "posSessions": 9,
-      "dropBestBps": -12.139
+      "nEff": 1152,
+      "posSessions": 10,
+      "dropBestBps": -12.389
      },
      "test": {
-      "n": 10246,
-      "meanBps": -11.688,
-      "t": -11.22,
+      "n": 10736,
+      "meanBps": -11.161,
+      "t": -10.75,
       "sessions": 20,
-      "tCl": -4.21,
+      "tCl": -3.84,
       "df": 19,
-      "nEff": 1446,
-      "posSessions": 3,
-      "dropBestBps": -13.08
+      "nEff": 1372,
+      "posSessions": 4,
+      "dropBestBps": -12.502
      }
     },
     "or:last_entry=690-range_min=5-target_mult=1.5": {
      "train": {
-      "n": 21219,
-      "meanBps": -8.884,
-      "t": -11.02,
+      "n": 22585,
+      "meanBps": -9.12,
+      "t": -11.47,
       "sessions": 40,
-      "tCl": -2.64,
+      "tCl": -2.65,
       "df": 39,
-      "nEff": 1218,
+      "nEff": 1206,
       "posSessions": 10,
-      "dropBestBps": -11.131
+      "dropBestBps": -11.357
      },
      "test": {
-      "n": 11189,
-      "meanBps": -10.643,
-      "t": -10.75,
+      "n": 11727,
+      "meanBps": -10.122,
+      "t": -10.27,
       "sessions": 20,
-      "tCl": -4.01,
+      "tCl": -3.7,
       "df": 19,
-      "nEff": 1561,
+      "nEff": 1518,
       "posSessions": 4,
-      "dropBestBps": -11.853
+      "dropBestBps": -11.421
      }
     },
     "or:last_entry=630-range_min=5-target_mult=2.0": {
      "train": {
-      "n": 19461,
-      "meanBps": -9.342,
-      "t": -10.17,
+      "n": 20717,
+      "meanBps": -9.403,
+      "t": -10.36,
       "sessions": 40,
-      "tCl": -2.36,
+      "tCl": -2.31,
       "df": 39,
-      "nEff": 1051,
-      "posSessions": 9,
-      "dropBestBps": -11.982
+      "nEff": 1026,
+      "posSessions": 10,
+      "dropBestBps": -12.058
      },
      "test": {
-      "n": 10246,
-      "meanBps": -11.614,
-      "t": -10.3,
+      "n": 10736,
+      "meanBps": -11.162,
+      "t": -9.95,
       "sessions": 20,
-      "tCl": -3.32,
+      "tCl": -3.01,
       "df": 19,
-      "nEff": 1068,
-      "posSessions": 4,
-      "dropBestBps": -13.175
+      "nEff": 983,
+      "posSessions": 5,
+      "dropBestBps": -12.704
      }
     },
     "or:last_entry=690-range_min=5-target_mult=2.0": {
      "train": {
-      "n": 21219,
-      "meanBps": -8.332,
-      "t": -9.54,
+      "n": 22585,
+      "meanBps": -8.391,
+      "t": -9.72,
       "sessions": 40,
-      "tCl": -2.17,
+      "tCl": -2.15,
       "df": 39,
-      "nEff": 1102,
-      "posSessions": 9,
-      "dropBestBps": -10.935
+      "nEff": 1099,
+      "posSessions": 10,
+      "dropBestBps": -10.995
      },
      "test": {
-      "n": 11189,
-      "meanBps": -10.63,
-      "t": -9.93,
+      "n": 11727,
+      "meanBps": -10.147,
+      "t": -9.55,
       "sessions": 20,
-      "tCl": -3.24,
+      "tCl": -2.95,
       "df": 19,
-      "nEff": 1193,
-      "posSessions": 4,
-      "dropBestBps": -12.349
+      "nEff": 1121,
+      "posSessions": 5,
+      "dropBestBps": -11.668
      }
     },
     "or:last_entry=630-range_min=5-target_mult=3.0": {
      "train": {
-      "n": 19461,
-      "meanBps": -8.178,
-      "t": -8.06,
+      "n": 20717,
+      "meanBps": -8.061,
+      "t": -8.03,
       "sessions": 40,
-      "tCl": -1.66,
+      "tCl": -1.59,
       "df": 39,
-      "nEff": 829,
-      "posSessions": 10,
-      "dropBestBps": -11.753
+      "nEff": 816,
+      "posSessions": 8,
+      "dropBestBps": -11.619
      },
      "test": {
-      "n": 10246,
-      "meanBps": -11.641,
-      "t": -9.51,
+      "n": 10736,
+      "meanBps": -10.67,
+      "t": -8.73,
       "sessions": 20,
-      "tCl": -2.5,
+      "tCl": -2.18,
       "df": 19,
-      "nEff": 709,
-      "posSessions": 5,
-      "dropBestBps": -14.092
+      "nEff": 672,
+      "posSessions": 6,
+      "dropBestBps": -12.873
      }
     },
     "or:last_entry=690-range_min=5-target_mult=3.0": {
      "train": {
-      "n": 21219,
-      "meanBps": -7.33,
-      "t": -7.64,
+      "n": 22585,
+      "meanBps": -7.176,
+      "t": -7.55,
       "sessions": 40,
-      "tCl": -1.56,
+      "tCl": -1.5,
       "df": 39,
-      "nEff": 891,
-      "posSessions": 9,
-      "dropBestBps": -10.788
+      "nEff": 893,
+      "posSessions": 8,
+      "dropBestBps": -10.605
      },
      "test": {
-      "n": 11189,
-      "meanBps": -10.593,
-      "t": -9.14,
+      "n": 11727,
+      "meanBps": -9.711,
+      "t": -8.42,
       "sessions": 20,
-      "tCl": -2.42,
+      "tCl": -2.13,
       "df": 19,
-      "nEff": 783,
-      "posSessions": 5,
-      "dropBestBps": -13.039
+      "nEff": 750,
+      "posSessions": 6,
+      "dropBestBps": -11.882
      }
     },
     "or:last_entry=630-range_min=15-target_mult=1.5": {
      "train": {
-      "n": 28568,
-      "meanBps": -7.573,
-      "t": -9.9,
+      "n": 30486,
+      "meanBps": -6.741,
+      "t": -8.89,
       "sessions": 40,
-      "tCl": -1.83,
+      "tCl": -1.57,
       "df": 39,
-      "nEff": 979,
-      "posSessions": 11,
-      "dropBestBps": -10.145
+      "nEff": 947,
+      "posSessions": 10,
+      "dropBestBps": -9.415
      },
      "test": {
-      "n": 13586,
-      "meanBps": -9.304,
-      "t": -9.32,
+      "n": 14368,
+      "meanBps": -8.421,
+      "t": -8.48,
       "sessions": 20,
-      "tCl": -1.74,
+      "tCl": -1.53,
       "df": 19,
-      "nEff": 475,
-      "posSessions": 5,
-      "dropBestBps": -12.539
+      "nEff": 465,
+      "posSessions": 6,
+      "dropBestBps": -11.498
      }
     },
     "or:last_entry=690-range_min=15-target_mult=1.5": {
      "train": {
-      "n": 32458,
-      "meanBps": -6.339,
-      "t": -8.93,
+      "n": 34670,
+      "meanBps": -5.499,
+      "t": -7.82,
       "sessions": 40,
-      "tCl": -1.63,
+      "tCl": -1.36,
       "df": 39,
-      "nEff": 1079,
-      "posSessions": 11,
-      "dropBestBps": -8.769
+      "nEff": 1055,
+      "posSessions": 12,
+      "dropBestBps": -7.997
      },
      "test": {
-      "n": 15393,
-      "meanBps": -8.264,
-      "t": -8.94,
+      "n": 16299,
+      "meanBps": -7.58,
+      "t": -8.26,
       "sessions": 20,
-      "tCl": -1.71,
+      "tCl": -1.5,
       "df": 19,
-      "nEff": 561,
-      "posSessions": 5,
-      "dropBestBps": -11.224
+      "nEff": 538,
+      "posSessions": 6,
+      "dropBestBps": -10.396
      }
     },
     "or:last_entry=630-range_min=15-target_mult=2.0": {
      "train": {
-      "n": 28568,
-      "meanBps": -6.559,
-      "t": -7.91,
+      "n": 30486,
+      "meanBps": -5.619,
+      "t": -6.82,
       "sessions": 40,
-      "tCl": -1.38,
+      "tCl": -1.14,
       "df": 39,
-      "nEff": 873,
+      "nEff": 844,
       "posSessions": 8,
-      "dropBestBps": -9.707
+      "dropBestBps": -8.878
      },
      "test": {
-      "n": 13586,
-      "meanBps": -9.151,
-      "t": -8.55,
+      "n": 14368,
+      "meanBps": -8.206,
+      "t": -7.73,
       "sessions": 20,
-      "tCl": -1.45,
+      "tCl": -1.26,
       "df": 19,
-      "nEff": 388,
-      "posSessions": 5,
-      "dropBestBps": -13.129
+      "nEff": 382,
+      "posSessions": 7,
+      "dropBestBps": -12.017
      }
     },
     "or:last_entry=690-range_min=15-target_mult=2.0": {
      "train": {
-      "n": 32458,
-      "meanBps": -5.311,
-      "t": -6.91,
+      "n": 34670,
+      "meanBps": -4.364,
+      "t": -5.72,
       "sessions": 40,
-      "tCl": -1.19,
+      "tCl": -0.95,
       "df": 39,
-      "nEff": 967,
+      "nEff": 946,
       "posSessions": 10,
-      "dropBestBps": -8.274
+      "dropBestBps": -7.404
      },
      "test": {
-      "n": 15393,
-      "meanBps": -8.204,
-      "t": -8.29,
+      "n": 16299,
+      "meanBps": -7.451,
+      "t": -7.6,
       "sessions": 20,
-      "tCl": -1.42,
+      "tCl": -1.24,
       "df": 19,
-      "nEff": 453,
-      "posSessions": 5,
-      "dropBestBps": -11.84
+      "nEff": 436,
+      "posSessions": 6,
+      "dropBestBps": -10.934
      }
     },
     "or:last_entry=630-range_min=15-target_mult=3.0": {
      "train": {
-      "n": 28568,
-      "meanBps": -5.993,
-      "t": -6.71,
+      "n": 30486,
+      "meanBps": -4.997,
+      "t": -5.62,
       "sessions": 40,
-      "tCl": -1.11,
+      "tCl": -0.89,
       "df": 39,
-      "nEff": 779,
-      "posSessions": 8,
-      "dropBestBps": -9.842
+      "nEff": 760,
+      "posSessions": 7,
+      "dropBestBps": -8.935
      },
      "test": {
-      "n": 13586,
-      "meanBps": -8.649,
-      "t": -7.52,
+      "n": 14368,
+      "meanBps": -7.614,
+      "t": -6.67,
       "sessions": 20,
-      "tCl": -1.14,
+      "tCl": -0.98,
       "df": 19,
-      "nEff": 313,
-      "posSessions": 5,
-      "dropBestBps": -13.503
+      "nEff": 312,
+      "posSessions": 7,
+      "dropBestBps": -12.293
      }
     },
     "or:last_entry=690-range_min=15-target_mult=3.0": {
      "train": {
-      "n": 32458,
-      "meanBps": -4.702,
-      "t": -5.69,
+      "n": 34670,
+      "meanBps": -3.707,
+      "t": -4.51,
       "sessions": 40,
-      "tCl": -0.93,
+      "tCl": -0.71,
       "df": 39,
-      "nEff": 859,
-      "posSessions": 10,
-      "dropBestBps": -8.302
+      "nEff": 847,
+      "posSessions": 11,
+      "dropBestBps": -7.354
      },
      "test": {
-      "n": 15393,
-      "meanBps": -7.781,
-      "t": -7.34,
+      "n": 16299,
+      "meanBps": -7.067,
+      "t": -6.74,
       "sessions": 20,
-      "tCl": -1.12,
+      "tCl": -0.99,
       "df": 19,
-      "nEff": 357,
+      "nEff": 350,
       "posSessions": 6,
-      "dropBestBps": -12.187
+      "dropBestBps": -11.317
      }
     },
     "or:last_entry=630-range_min=30-target_mult=1.5": {
      "train": {
-      "n": 17780,
-      "meanBps": -2.352,
-      "t": -2.39,
+      "n": 19035,
+      "meanBps": -2.62,
+      "t": -2.71,
       "sessions": 40,
-      "tCl": -0.5,
+      "tCl": -0.54,
       "df": 39,
-      "nEff": 766,
-      "posSessions": 14,
-      "dropBestBps": -4.94
+      "nEff": 757,
+      "posSessions": 13,
+      "dropBestBps": -5.178
      },
      "test": {
-      "n": 8656,
-      "meanBps": -3.183,
-      "t": -2.5,
+      "n": 9143,
+      "meanBps": -2.178,
+      "t": -1.73,
       "sessions": 20,
-      "tCl": -0.38,
+      "tCl": -0.25,
       "df": 19,
-      "nEff": 197,
+      "nEff": 195,
       "posSessions": 7,
-      "dropBestBps": -9.148
+      "dropBestBps": -8.164
      }
     },
     "or:last_entry=690-range_min=30-target_mult=1.5": {
      "train": {
-      "n": 24149,
-      "meanBps": -0.759,
-      "t": -0.92,
+      "n": 25923,
+      "meanBps": -0.542,
+      "t": -0.67,
       "sessions": 40,
-      "tCl": -0.19,
+      "tCl": -0.13,
       "df": 39,
-      "nEff": 998,
-      "posSessions": 17,
-      "dropBestBps": -2.869
+      "nEff": 991,
+      "posSessions": 16,
+      "dropBestBps": -2.595
      },
      "test": {
-      "n": 11594,
-      "meanBps": -3.251,
-      "t": -3.02,
+      "n": 12250,
+      "meanBps": -2.716,
+      "t": -2.55,
       "sessions": 20,
-      "tCl": -0.46,
+      "tCl": -0.37,
       "df": 19,
-      "nEff": 272,
+      "nEff": 257,
       "posSessions": 7,
-      "dropBestBps": -7.977
+      "dropBestBps": -7.471
      }
     },
     "or:last_entry=630-range_min=30-target_mult=2.0": {
      "train": {
-      "n": 17780,
-      "meanBps": -1.787,
-      "t": -1.7,
+      "n": 19035,
+      "meanBps": -1.92,
+      "t": -1.86,
       "sessions": 40,
-      "tCl": -0.34,
+      "tCl": -0.35,
       "df": 39,
-      "nEff": 697,
-      "posSessions": 16,
-      "dropBestBps": -4.681
+      "nEff": 685,
+      "posSessions": 13,
+      "dropBestBps": -4.807
      },
      "test": {
-      "n": 8656,
-      "meanBps": -2.779,
-      "t": -2.06,
+      "n": 9143,
+      "meanBps": -1.574,
+      "t": -1.18,
       "sessions": 20,
-      "tCl": -0.29,
+      "tCl": -0.16,
       "df": 19,
-      "nEff": 173,
-      "posSessions": 6,
-      "dropBestBps": -9.685
+      "nEff": 172,
+      "posSessions": 7,
+      "dropBestBps": -8.477
      }
     },
     "or:last_entry=690-range_min=30-target_mult=2.0": {
      "train": {
-      "n": 24149,
-      "meanBps": 0.018,
-      "t": 0.02,
+      "n": 25923,
+      "meanBps": 0.361,
+      "t": 0.42,
       "sessions": 40,
-      "tCl": 0.0,
+      "tCl": 0.08,
       "df": 39,
-      "nEff": 873,
-      "posSessions": 16,
-      "dropBestBps": -2.351
+      "nEff": 866,
+      "posSessions": 17,
+      "dropBestBps": -1.967
      },
      "test": {
-      "n": 11594,
-      "meanBps": -3.151,
-      "t": -2.77,
+      "n": 12250,
+      "meanBps": -2.399,
+      "t": -2.13,
       "sessions": 20,
-      "tCl": -0.4,
+      "tCl": -0.29,
       "df": 19,
-      "nEff": 236,
+      "nEff": 225,
       "posSessions": 7,
-      "dropBestBps": -8.625
+      "dropBestBps": -7.882
      }
     },
     "or:last_entry=630-range_min=30-target_mult=3.0": {
      "train": {
-      "n": 17780,
-      "meanBps": -0.318,
-      "t": -0.28,
+      "n": 19035,
+      "meanBps": -0.415,
+      "t": -0.37,
       "sessions": 40,
-      "tCl": -0.05,
+      "tCl": -0.07,
       "df": 39,
-      "nEff": 627,
-      "posSessions": 16,
-      "dropBestBps": -3.559
+      "nEff": 616,
+      "posSessions": 14,
+      "dropBestBps": -3.646
      },
      "test": {
-      "n": 8656,
-      "meanBps": -1.355,
-      "t": -0.94,
+      "n": 9143,
+      "meanBps": 0.172,
+      "t": 0.12,
       "sessions": 20,
-      "tCl": -0.13,
+      "tCl": 0.02,
       "df": 19,
-      "nEff": 153,
-      "posSessions": 6,
-      "dropBestBps": -9.435
+      "nEff": 154,
+      "posSessions": 7,
+      "dropBestBps": -7.861
      }
     },
     "or:last_entry=690-range_min=30-target_mult=3.0": {
      "train": {
-      "n": 24149,
-      "meanBps": 1.502,
-      "t": 1.59,
+      "n": 25923,
+      "meanBps": 1.93,
+      "t": 2.08,
       "sessions": 40,
-      "tCl": 0.28,
+      "tCl": 0.35,
       "df": 39,
-      "nEff": 740,
-      "posSessions": 14,
-      "dropBestBps": -1.166
+      "nEff": 739,
+      "posSessions": 17,
+      "dropBestBps": -0.681
      },
      "test": {
-      "n": 11594,
-      "meanBps": -2.175,
-      "t": -1.81,
+      "n": 12250,
+      "meanBps": -1.394,
+      "t": -1.17,
       "sessions": 20,
-      "tCl": -0.24,
+      "tCl": -0.15,
       "df": 19,
-      "nEff": 204,
+      "nEff": 197,
       "posSessions": 7,
-      "dropBestBps": -8.56
+      "dropBestBps": -7.768
      }
     }
    }
@@ -2444,36 +2532,78 @@
      "segment": "liq:large|sig:rsi2_exhaustion",
      "variant": "er:stop_sigma=1.0-target_sigma=0.5",
      "train": {
-      "n": 211,
-      "meanBps": 22.84,
-      "t": 3.58,
+      "n": 214,
+      "meanBps": 22.189,
+      "t": 3.5,
       "sessions": 33,
-      "tCl": 2.56,
+      "tCl": 2.52,
       "df": 32,
-      "nEff": 108,
+      "nEff": 111,
       "posSessions": 21,
-      "dropBestBps": 17.954
+      "dropBestBps": 17.343
      },
      "test": {
-      "n": 135,
-      "meanBps": -15.414,
-      "t": -1.47,
+      "n": 132,
+      "meanBps": -15.747,
+      "t": -1.48,
       "sessions": 15,
       "tCl": -1.08,
       "df": 14,
-      "nEff": 73,
+      "nEff": 70,
       "posSessions": 7,
-      "dropBestBps": -20.649
+      "dropBestBps": -21.118
      },
-     "p": 0.84979,
-     "pTrade": 0.92875,
+     "p": 0.84989,
+     "pTrade": 0.93024,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-15.4 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-15.7 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "stop_sigma": 1.0,
+      "target_sigma": 0.5
+     }
+    },
+    {
+     "strategy": "event_reversal",
+     "segment": "spx:flat|sig:rsi2_exhaustion",
+     "variant": "er:stop_sigma=1.0-target_sigma=0.5",
+     "train": {
+      "n": 630,
+      "meanBps": 14.202,
+      "t": 2.88,
+      "sessions": 27,
+      "tCl": 1.78,
+      "df": 26,
+      "nEff": 240,
+      "posSessions": 15,
+      "dropBestBps": 9.601
+     },
+     "test": {
+      "n": 456,
+      "meanBps": -3.516,
+      "t": -0.58,
+      "sessions": 17,
+      "tCl": -0.26,
+      "df": 16,
+      "nEff": 91,
+      "posSessions": 11,
+      "dropBestBps": -8.583
+     },
+     "p": 0.60135,
+     "pTrade": 0.72025,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-3.5 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -2486,36 +2616,36 @@
      "segment": "liq:large|side:short",
      "variant": "er:stop_sigma=1.0-target_sigma=0.5",
      "train": {
-      "n": 268,
-      "meanBps": 15.955,
-      "t": 2.35,
+      "n": 271,
+      "meanBps": 15.517,
+      "t": 2.3,
       "sessions": 38,
-      "tCl": 1.64,
+      "tCl": 1.61,
       "df": 37,
-      "nEff": 131,
+      "nEff": 133,
       "posSessions": 20,
-      "dropBestBps": 10.368
+      "dropBestBps": 9.959
      },
      "test": {
-      "n": 142,
-      "meanBps": -12.071,
-      "t": -1.14,
+      "n": 139,
+      "meanBps": -12.315,
+      "t": -1.15,
       "sessions": 17,
       "tCl": -0.86,
       "df": 16,
-      "nEff": 80,
+      "nEff": 77,
       "posSessions": 9,
-      "dropBestBps": -16.917
+      "dropBestBps": -17.278
      },
-     "p": 0.79759,
-     "pTrade": 0.87276,
+     "p": 0.79753,
+     "pTrade": 0.87425,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-12.1 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-12.3 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -2528,36 +2658,36 @@
      "segment": "sector:none|spx:flat",
      "variant": "er:stop_sigma=1.0-target_sigma=0.5",
      "train": {
-      "n": 76,
-      "meanBps": 24.966,
-      "t": 1.85,
+      "n": 71,
+      "meanBps": 24.693,
+      "t": 1.68,
       "sessions": 22,
-      "tCl": 1.51,
+      "tCl": 1.39,
       "df": 21,
-      "nEff": 51,
+      "nEff": 48,
       "posSessions": 13,
-      "dropBestBps": 14.284
+      "dropBestBps": 13.181
      },
      "test": {
-      "n": 46,
-      "meanBps": -25.456,
-      "t": -1.96,
-      "sessions": 14,
-      "tCl": -1.75,
-      "df": 13,
-      "nEff": 36,
+      "n": 45,
+      "meanBps": -22.717,
+      "t": -1.75,
+      "sessions": 13,
+      "tCl": -1.55,
+      "df": 12,
+      "nEff": 35,
       "posSessions": 3,
-      "dropBestBps": -34.099
+      "dropBestBps": -31.304
      },
-     "p": 0.9479,
-     "pTrade": 0.97522,
+     "p": 0.92692,
+     "pTrade": 0.96025,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-25.5 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-22.7 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -2598,7 +2728,7 @@
      "marketDependent": "calm",
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
       "traded on 1 of 20 test sessions (needs >= 8)",
       "one session carries it - without its best day it loses",
       "the market read is the calendar here: calm on 1 of 20 test sessions"
@@ -2610,39 +2740,203 @@
     },
     {
      "strategy": "event_reversal",
-     "segment": "sector:XLU|sig:rsi2_exhaustion",
-     "variant": "er:stop_sigma=1.0-target_sigma=0.5",
+     "segment": "side:short|sector:XLK",
+     "variant": "er:stop_sigma=1.0-target_sigma=1.0",
      "train": {
-      "n": 67,
-      "meanBps": 22.476,
-      "t": 2.34,
-      "sessions": 17,
-      "tCl": 1.24,
-      "df": 16,
-      "nEff": 19,
-      "posSessions": 10,
-      "dropBestBps": 16.705
+      "n": 80,
+      "meanBps": 41.225,
+      "t": 1.82,
+      "sessions": 32,
+      "tCl": 1.3,
+      "df": 31,
+      "nEff": 41,
+      "posSessions": 20,
+      "dropBestBps": 18.275
      },
      "test": {
-      "n": 33,
-      "meanBps": -36.312,
-      "t": -1.94,
-      "sessions": 9,
-      "tCl": -1.3,
-      "df": 8,
-      "nEff": 15,
-      "posSessions": 3,
-      "dropBestBps": -58.464
+      "n": 49,
+      "meanBps": 14.648,
+      "t": 0.38,
+      "sessions": 14,
+      "tCl": 0.24,
+      "df": 13,
+      "nEff": 19,
+      "posSessions": 9,
+      "dropBestBps": -28.436
      },
-     "p": 0.88444,
-     "pTrade": 0.97353,
+     "p": 0.40808,
+     "pTrade": 0.3514,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-36.3 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "stop_sigma": 1.0,
+      "target_sigma": 1.0
+     }
+    },
+    {
+     "strategy": "event_reversal",
+     "segment": "side:short|spx:flat",
+     "variant": "er:stop_sigma=1.0-target_sigma=0.5",
+     "train": {
+      "n": 762,
+      "meanBps": 10.599,
+      "t": 2.23,
+      "sessions": 28,
+      "tCl": 1.21,
+      "df": 27,
+      "nEff": 226,
+      "posSessions": 17,
+      "dropBestBps": 5.865
+     },
+     "test": {
+      "n": 476,
+      "meanBps": -2.937,
+      "t": -0.47,
+      "sessions": 17,
+      "tCl": -0.22,
+      "df": 16,
+      "nEff": 106,
+      "posSessions": 10,
+      "dropBestBps": -8.236
+     },
+     "p": 0.58706,
+     "pTrade": 0.68221,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-2.9 bps a trade out of sample (needs >= 0.5)",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "stop_sigma": 1.0,
+      "target_sigma": 0.5
+     }
+    },
+    {
+     "strategy": "event_reversal",
+     "segment": "side:short|sig:rsi2_exhaustion",
+     "variant": "er:stop_sigma=1.0-target_sigma=0.5",
+     "train": {
+      "n": 812,
+      "meanBps": 12.099,
+      "t": 2.62,
+      "sessions": 39,
+      "tCl": 1.2,
+      "df": 38,
+      "nEff": 169,
+      "posSessions": 20,
+      "dropBestBps": 7.222
+     },
+     "test": {
+      "n": 495,
+      "meanBps": 0.896,
+      "t": 0.15,
+      "sessions": 20,
+      "tCl": 0.07,
+      "df": 19,
+      "nEff": 94,
+      "posSessions": 13,
+      "dropBestBps": -3.621
+     },
+     "p": 0.47436,
+     "pTrade": 0.44049,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "stop_sigma": 1.0,
+      "target_sigma": 0.5
+     }
+    },
+    {
+     "strategy": "event_reversal",
+     "segment": "sig:rsi2_exhaustion",
+     "variant": "er:stop_sigma=1.0-target_sigma=0.5",
+     "train": {
+      "n": 812,
+      "meanBps": 12.099,
+      "t": 2.62,
+      "sessions": 39,
+      "tCl": 1.2,
+      "df": 38,
+      "nEff": 169,
+      "posSessions": 20,
+      "dropBestBps": 7.222
+     },
+     "test": {
+      "n": 495,
+      "meanBps": 0.896,
+      "t": 0.15,
+      "sessions": 20,
+      "tCl": 0.07,
+      "df": 19,
+      "nEff": 94,
+      "posSessions": 13,
+      "dropBestBps": -3.621
+     },
+     "p": 0.47436,
+     "pTrade": 0.44049,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "one session carries it - without its best day it loses"
+     ],
+     "params": {
+      "stop_sigma": 1.0,
+      "target_sigma": 0.5
+     }
+    },
+    {
+     "strategy": "event_reversal",
+     "segment": "tod:open|sig:rsi2_exhaustion",
+     "variant": "er:stop_sigma=1.0-target_sigma=0.5",
+     "train": {
+      "n": 812,
+      "meanBps": 12.099,
+      "t": 2.62,
+      "sessions": 39,
+      "tCl": 1.2,
+      "df": 38,
+      "nEff": 169,
+      "posSessions": 20,
+      "dropBestBps": 7.222
+     },
+     "test": {
+      "n": 495,
+      "meanBps": 0.896,
+      "t": 0.15,
+      "sessions": 20,
+      "tCl": 0.07,
+      "df": 19,
+      "nEff": 94,
+      "posSessions": 13,
+      "dropBestBps": -3.621
+     },
+     "p": 0.47436,
+     "pTrade": 0.44049,
+     "q": 1.0,
+     "regimeDependent": false,
+     "marketDependent": null,
+     "approved": false,
+     "reasons": [
+      "q 1.00 > 0.10 - could be luck among 66 tested",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -2683,7 +2977,7 @@
      "marketDependent": "calm",
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
       "traded on 1 of 20 test sessions (needs >= 8)",
       "one session carries it - without its best day it loses",
       "the market read is the calendar here: calm on 1 of 20 test sessions"
@@ -2695,85 +2989,44 @@
     },
     {
      "strategy": "event_reversal",
-     "segment": "spx:flat|sig:rsi2_exhaustion",
+     "segment": "sector:XLU|sig:rsi2_exhaustion",
      "variant": "er:stop_sigma=1.0-target_sigma=0.5",
      "train": {
-      "n": 630,
-      "meanBps": 10.859,
-      "t": 2.16,
-      "sessions": 27,
-      "tCl": 1.19,
-      "df": 26,
-      "nEff": 193,
-      "posSessions": 15,
-      "dropBestBps": 5.873
+      "n": 65,
+      "meanBps": 21.055,
+      "t": 2.18,
+      "sessions": 17,
+      "tCl": 1.12,
+      "df": 16,
+      "nEff": 17,
+      "posSessions": 10,
+      "dropBestBps": 14.626
      },
      "test": {
-      "n": 456,
-      "meanBps": -7.15,
-      "t": -1.19,
-      "sessions": 17,
-      "tCl": -0.57,
-      "df": 16,
-      "nEff": 106,
-      "posSessions": 10,
-      "dropBestBps": -12.463
+      "n": 32,
+      "meanBps": -31.119,
+      "t": -1.67,
+      "sessions": 8,
+      "tCl": -1.08,
+      "df": 7,
+      "nEff": 13,
+      "posSessions": 3,
+      "dropBestBps": -52.463
      },
-     "p": 0.71191,
-     "pTrade": 0.88216,
+     "p": 0.84206,
+     "pTrade": 0.95283,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-7.2 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-31.1 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
       "stop_sigma": 1.0,
       "target_sigma": 0.5
-     }
-    },
-    {
-     "strategy": "event_reversal",
-     "segment": "side:short|sector:XLK",
-     "variant": "er:stop_sigma=1.0-target_sigma=1.0",
-     "train": {
-      "n": 83,
-      "meanBps": 34.002,
-      "t": 1.54,
-      "sessions": 32,
-      "tCl": 1.07,
-      "df": 31,
-      "nEff": 40,
-      "posSessions": 19,
-      "dropBestBps": 10.584
-     },
-     "test": {
-      "n": 49,
-      "meanBps": 12.739,
-      "t": 0.33,
-      "sessions": 14,
-      "tCl": 0.21,
-      "df": 13,
-      "nEff": 19,
-      "posSessions": 9,
-      "dropBestBps": -30.835
-     },
-     "p": 0.41983,
-     "pTrade": 0.36966,
-     "q": 1.0,
-     "regimeDependent": false,
-     "marketDependent": null,
-     "approved": false,
-     "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "one session carries it - without its best day it loses"
-     ],
-     "params": {
-      "stop_sigma": 1.0,
-      "target_sigma": 1.0
      }
     },
     {
@@ -2782,35 +3035,35 @@
      "variant": "er:stop_sigma=1.0-target_sigma=0.5",
      "train": {
       "n": 84,
-      "meanBps": 13.592,
-      "t": 1.46,
+      "meanBps": 13.087,
+      "t": 1.42,
       "sessions": 19,
-      "tCl": 1.06,
+      "tCl": 1.02,
       "df": 18,
-      "nEff": 45,
+      "nEff": 43,
       "posSessions": 12,
-      "dropBestBps": 10.395
+      "dropBestBps": 9.762
      },
      "test": {
-      "n": 53,
-      "meanBps": -61.295,
-      "t": -4.29,
-      "sessions": 13,
-      "tCl": -2.52,
-      "df": 12,
-      "nEff": 18,
+      "n": 50,
+      "meanBps": -62.822,
+      "t": -4.33,
+      "sessions": 12,
+      "tCl": -2.44,
+      "df": 11,
+      "nEff": 16,
       "posSessions": 3,
-      "dropBestBps": -80.709
+      "dropBestBps": -83.992
      },
-     "p": 0.98667,
+     "p": 0.98357,
      "pTrade": 0.99999,
      "q": 1.0,
      "regimeDependent": false,
      "marketDependent": null,
      "approved": false,
      "reasons": [
-      "q 1.00 > 0.10 - could be luck among 53 tested",
-      "-61.3 bps a trade out of sample (needs >= 0.5)",
+      "q 1.00 > 0.10 - could be luck among 66 tested",
+      "-62.8 bps a trade out of sample (needs >= 0.5)",
       "one session carries it - without its best day it loses"
      ],
      "params": {
@@ -2819,222 +3072,222 @@
      }
     }
    ],
-   "tested": 9,
+   "tested": 13,
    "overall": {
     "er:stop_sigma=1.0-target_sigma=0.5": {
      "train": {
-      "n": 3023,
-      "meanBps": -26.824,
-      "t": -8.51,
+      "n": 2967,
+      "meanBps": -27.583,
+      "t": -8.65,
       "sessions": 40,
-      "tCl": -2.21,
+      "tCl": -2.24,
       "df": 39,
-      "nEff": 204,
-      "posSessions": 17,
-      "dropBestBps": -31.793
+      "nEff": 198,
+      "posSessions": 16,
+      "dropBestBps": -32.74
      },
      "test": {
-      "n": 1391,
-      "meanBps": -7.084,
-      "t": -1.84,
+      "n": 1398,
+      "meanBps": -6.58,
+      "t": -1.69,
       "sessions": 20,
-      "tCl": -0.52,
+      "tCl": -0.49,
       "df": 19,
-      "nEff": 114,
-      "posSessions": 7,
-      "dropBestBps": -15.193
+      "nEff": 117,
+      "posSessions": 8,
+      "dropBestBps": -14.574
      }
     },
     "er:stop_sigma=1.0-target_sigma=1.0": {
      "train": {
-      "n": 3029,
-      "meanBps": -33.782,
-      "t": -9.45,
+      "n": 2973,
+      "meanBps": -35.018,
+      "t": -9.69,
       "sessions": 40,
-      "tCl": -2.28,
+      "tCl": -2.33,
       "df": 39,
-      "nEff": 177,
-      "posSessions": 17,
-      "dropBestBps": -36.588
+      "nEff": 172,
+      "posSessions": 16,
+      "dropBestBps": -37.899
      },
      "test": {
-      "n": 1396,
-      "meanBps": -7.96,
-      "t": -1.81,
+      "n": 1403,
+      "meanBps": -7.487,
+      "t": -1.7,
       "sessions": 20,
-      "tCl": -0.45,
+      "tCl": -0.43,
       "df": 19,
-      "nEff": 87,
-      "posSessions": 5,
-      "dropBestBps": -19.706
+      "nEff": 89,
+      "posSessions": 6,
+      "dropBestBps": -19.101
      }
     },
     "er:stop_sigma=1.0-target_sigma=1.5": {
      "train": {
-      "n": 3029,
-      "meanBps": -36.081,
-      "t": -9.67,
+      "n": 2973,
+      "meanBps": -37.278,
+      "t": -9.88,
       "sessions": 40,
-      "tCl": -2.33,
+      "tCl": -2.37,
       "df": 39,
-      "nEff": 175,
-      "posSessions": 16,
-      "dropBestBps": -39.318
+      "nEff": 171,
+      "posSessions": 15,
+      "dropBestBps": -40.597
      },
      "test": {
-      "n": 1397,
-      "meanBps": -9.478,
-      "t": -2.08,
+      "n": 1404,
+      "meanBps": -8.827,
+      "t": -1.93,
       "sessions": 20,
-      "tCl": -0.5,
+      "tCl": -0.47,
       "df": 19,
-      "nEff": 82,
-      "posSessions": 7,
-      "dropBestBps": -21.92
+      "nEff": 84,
+      "posSessions": 8,
+      "dropBestBps": -21.11
      }
     },
     "er:stop_sigma=1.5-target_sigma=0.5": {
      "train": {
-      "n": 3023,
-      "meanBps": -29.872,
-      "t": -8.82,
+      "n": 2967,
+      "meanBps": -30.67,
+      "t": -8.95,
       "sessions": 40,
-      "tCl": -2.24,
+      "tCl": -2.26,
       "df": 39,
-      "nEff": 195,
-      "posSessions": 16,
-      "dropBestBps": -35.379
+      "nEff": 190,
+      "posSessions": 15,
+      "dropBestBps": -36.38
      },
      "test": {
-      "n": 1391,
-      "meanBps": -11.525,
-      "t": -2.8,
+      "n": 1398,
+      "meanBps": -10.806,
+      "t": -2.62,
       "sessions": 20,
-      "tCl": -0.78,
+      "tCl": -0.74,
       "df": 19,
-      "nEff": 109,
-      "posSessions": 6,
-      "dropBestBps": -20.405
+      "nEff": 112,
+      "posSessions": 7,
+      "dropBestBps": -19.537
      }
     },
     "er:stop_sigma=1.5-target_sigma=1.0": {
      "train": {
-      "n": 3029,
-      "meanBps": -38.241,
-      "t": -10.01,
+      "n": 2973,
+      "meanBps": -39.53,
+      "t": -10.24,
       "sessions": 40,
-      "tCl": -2.33,
+      "tCl": -2.38,
       "df": 39,
-      "nEff": 165,
-      "posSessions": 16,
-      "dropBestBps": -44.921
+      "nEff": 160,
+      "posSessions": 15,
+      "dropBestBps": -46.49
      },
      "test": {
-      "n": 1396,
-      "meanBps": -12.101,
-      "t": -2.61,
+      "n": 1403,
+      "meanBps": -11.439,
+      "t": -2.47,
       "sessions": 20,
-      "tCl": -0.64,
+      "tCl": -0.61,
       "df": 19,
-      "nEff": 85,
-      "posSessions": 5,
-      "dropBestBps": -24.574
+      "nEff": 86,
+      "posSessions": 6,
+      "dropBestBps": -23.751
      }
     },
     "er:stop_sigma=1.5-target_sigma=1.5": {
      "train": {
-      "n": 3029,
-      "meanBps": -41.295,
-      "t": -10.39,
+      "n": 2973,
+      "meanBps": -42.56,
+      "t": -10.59,
       "sessions": 40,
-      "tCl": -2.43,
+      "tCl": -2.46,
       "df": 39,
-      "nEff": 165,
-      "posSessions": 16,
-      "dropBestBps": -44.709
+      "nEff": 161,
+      "posSessions": 15,
+      "dropBestBps": -46.061
      },
      "test": {
-      "n": 1397,
-      "meanBps": -13.453,
-      "t": -2.82,
+      "n": 1404,
+      "meanBps": -12.615,
+      "t": -2.64,
       "sessions": 20,
-      "tCl": -0.68,
+      "tCl": -0.64,
       "df": 19,
-      "nEff": 80,
-      "posSessions": 6,
-      "dropBestBps": -26.599
+      "nEff": 82,
+      "posSessions": 7,
+      "dropBestBps": -25.572
      }
     },
     "er:stop_sigma=2.0-target_sigma=0.5": {
      "train": {
-      "n": 3023,
-      "meanBps": -30.945,
-      "t": -8.93,
+      "n": 2967,
+      "meanBps": -31.857,
+      "t": -9.08,
       "sessions": 40,
-      "tCl": -2.3,
+      "tCl": -2.34,
       "df": 39,
-      "nEff": 201,
-      "posSessions": 16,
-      "dropBestBps": -36.542
+      "nEff": 196,
+      "posSessions": 15,
+      "dropBestBps": -37.671
      },
      "test": {
-      "n": 1391,
-      "meanBps": -11.369,
-      "t": -2.74,
+      "n": 1398,
+      "meanBps": -10.595,
+      "t": -2.55,
       "sessions": 20,
-      "tCl": -0.75,
+      "tCl": -0.71,
       "df": 19,
-      "nEff": 105,
-      "posSessions": 7,
-      "dropBestBps": -20.129
+      "nEff": 108,
+      "posSessions": 8,
+      "dropBestBps": -19.199
      }
     },
     "er:stop_sigma=2.0-target_sigma=1.0": {
      "train": {
-      "n": 3029,
-      "meanBps": -39.867,
-      "t": -10.19,
+      "n": 2973,
+      "meanBps": -41.28,
+      "t": -10.44,
       "sessions": 40,
-      "tCl": -2.4,
+      "tCl": -2.45,
       "df": 39,
-      "nEff": 168,
-      "posSessions": 15,
-      "dropBestBps": -42.92
+      "nEff": 164,
+      "posSessions": 14,
+      "dropBestBps": -44.416
      },
      "test": {
-      "n": 1396,
-      "meanBps": -12.188,
-      "t": -2.62,
+      "n": 1403,
+      "meanBps": -11.47,
+      "t": -2.47,
       "sessions": 20,
-      "tCl": -0.63,
+      "tCl": -0.6,
       "df": 19,
-      "nEff": 82,
-      "posSessions": 5,
-      "dropBestBps": -24.574
+      "nEff": 83,
+      "posSessions": 6,
+      "dropBestBps": -23.687
      }
     },
     "er:stop_sigma=2.0-target_sigma=1.5": {
      "train": {
-      "n": 3029,
-      "meanBps": -43.143,
-      "t": -10.61,
+      "n": 2973,
+      "meanBps": -44.536,
+      "t": -10.83,
       "sessions": 40,
-      "tCl": -2.5,
+      "tCl": -2.55,
       "df": 39,
-      "nEff": 169,
-      "posSessions": 15,
-      "dropBestBps": -46.644
+      "nEff": 165,
+      "posSessions": 14,
+      "dropBestBps": -48.128
      },
      "test": {
-      "n": 1397,
-      "meanBps": -13.54,
-      "t": -2.82,
+      "n": 1404,
+      "meanBps": -12.646,
+      "t": -2.63,
       "sessions": 20,
-      "tCl": -0.67,
+      "tCl": -0.63,
       "df": 19,
-      "nEff": 78,
-      "posSessions": 6,
-      "dropBestBps": -26.599
+      "nEff": 80,
+      "posSessions": 7,
+      "dropBestBps": -25.508
      }
     }
    }
